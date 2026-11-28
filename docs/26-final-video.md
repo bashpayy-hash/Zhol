@@ -34,29 +34,33 @@
 
 > «Я бы еще добавил слайдик про радар, типа невзначай, а потом его развить в видосе… Про сайт, наверное, больше
 > расскажем видео одноминутном, потому что сказали, что… повторяться не надо» (владелец, 29 ноября 2026)
+>
+> «кратко видео, о чем надо говорить… есть сайт, есть радар. И… более фокус тогда о future plans… куда идем… Я могу
+> еще добавить историю, что вот когда я был на Сицилии, там не было воды» (владелец, 29 ноября 2026)
 
-Колода показывает радар одним слайдом. Видео показывает, как им пользуются, и команду, которая его сделала. Цифр из
-колоды (24 дня, 4 из 5, рынок, цены, суммы) в видео нет.
+Коротко, о чём видео: **почему нам не всё равно** (история с Сицилии) → **что уже есть** (сайт и радар, коротко) →
+**куда идём** (главная часть) → **кто мы и просьба**. Цифр из колоды (24 дня, 4 из 5, рынок, цены, суммы, июнь) в видео
+нет.
 
 Говорим своими голосами, по-английски. Около 145 слов — это минута в спокойном темпе. Снимаем на телефон
 горизонтально, 1080p, микрофон ближе ко рту, субтитры на английском вшиты в видео.
 
 | Время | Кто и где | Что говорим |
 |---|---|---|
-| 0:00–0:07 | Первый основатель на мосту над трассой или над путями, внизу идут фуры и поезд | «Every day, somewhere in Europe, a strike, a closed pass or a ferry held by the wind stops freight. Planners find out too late.» |
-| 0:07–0:28 | Второй за ноутбуком с zhol.live. Камера через плечо: в кадре и лицо, и экран. Он выбирает маршрут и открывает первое событие | «When Ignition began, zhol was an idea. Now it is live. I pick a route… here: a general strike in Italy on the fourth of December, seventy-six percent. It tells me what it costs a trip and the hour to decide. If the strike is called off, it updates.» |
-| 0:28–0:40 | Третий идёт мимо ворот транспортной компании или грузовой станции | «We wrote sixty-six letters to companies. Two answered. So now we go in person, through people carriers already trust, and change what does not work the same week.» |
-| 0:40–0:49 | Все трое вместе, у дороги или рельсов | «We are three friends from Kazakhstan, at Bocconi. Zhol means road in Kazakh.» |
-| 0:49–1:00 | Все трое в камеру | «Give us the stage on the seventeenth, and we will show you live what is coming on Europe’s roads next week.» Последний кадр — zhol.live. |
+| 0:00–0:12 | Алихан, крупно, на улице | «When I was in Sicily, there was no water. *[одна фраза — что видел сам]*. That is when I saw how much daily life depends on things arriving on time.» |
+| 0:12–0:24 | Второй за ноутбуком, камера через плечо: в кадре и лицо, и zhol.live | «So we built zhol. It is live at zhol.live. Its radar reads the news all day and tells the people who plan freight what can stop it, what it would cost, and by when to decide.» |
+| 0:24–0:46 | Третий идёт мимо ворот транспортной компании или грузовой станции | «Next, we go to carriers in person, starting in Northern Italy. Our WhatsApp line goes live, so a warning reaches the office in time. Then the rest of Europe: a network where every carrier that joins warns the others earlier.» |
+| 0:46–1:00 | Все трое вместе, у дороги или рельсов, в камеру | «We are three friends from Kazakhstan, at Bocconi. Zhol means road. Give us the stage on the seventeenth, and we will show you what is coming on Europe’s roads next week.» Последний кадр — zhol.live. |
 
-- **Радар в кадре — около 20 секунд, но всегда вместе с человеком.** Не запись экрана: камера через плечо, видно лицо
-  и руки. Экран должен читаться: масштаб браузера 125%, яркость на максимум, без бликов.
-- **Событие называем то, что радар покажет в день съёмки.** Пример выше — с zhol.live на 29 ноября: общая забастовка в
-  Италии 4 декабря, «Italy · All transport», 76%. Если наверху будет другое (паром в Мессинском проливе, снег на
-  Тарвизио), говорим про него; лучше не запрет для грузовиков, а забастовка, паром или поезд.
-- **Чего не делаем:** не пересказываем слайды и их цифры, не ставим голос ИИ, не прячемся за экраном. Не говорим
-  «накануне вечером».
-- **Если нужно короче:** убрать «and change what does not work the same week».
+- **История с Сицилии — только то, что было на самом деле.** Среднюю фразу говорит Алихан своими словами: что видел
+  сам (например, если воду привозили цистерны — сказать об этом). Не связываем засуху с перевозками, если связи не
+  было: последняя фраза («how much daily life depends on things arriving on time») верна в любом случае.
+- **Сайт и радар — коротко, 12 секунд.** Экран в кадре вместе с лицом, не запись экрана. Масштаб браузера 125%.
+- **Главное — куда идём:** перевозчики вживую на севере Италии → линия WhatsApp → вся Европа, сеть, где каждый новый
+  перевозчик предупреждает остальных раньше. Без сумм и дат из колоды.
+- **Чего не делаем:** не пересказываем слайды, не ставим голос ИИ, не прячемся за экраном. Не говорим «накануне
+  вечером».
+- **Если нужно короче:** убрать «It is live at zhol.live» — адрес и так на последнем кадре.
 
 ## Перед подачей
 
