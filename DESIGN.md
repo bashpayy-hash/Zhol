@@ -7,6 +7,21 @@
 
 ## Решения
 
+### 28 ноября 2026 · Почему Google Maps не догонит: закрытая сеть перевозчиков
+
+> «It's plans to grow into a network of niche information where like the companies like logistics companies exchange
+> their expectations, which is not going to be accessible by Google Maps because this information won't be public.»
+
+Широко: zhol растёт в сеть, где транспортные компании делятся тем, чего ждут на своих направлениях. Эти сведения не
+публичные, поэтому Google Maps их не увидит. Детали:
+- **Слайд 4 (Google Maps):** новая строка «Data»: у Google Maps — «Public, open to all», у zhol — «Private: what
+  carriers share». В тексте питча: «As carriers join, they share what they expect on their lanes. That stays private,
+  so Google Maps never sees it.»
+- **Слайд 5 (сеть):** в конце абзаца «Private by design: what carriers share stays in the network, so Google Maps cannot
+  see it»; в тексте питча — «It stays private».
+- **Бизнес-план:** на странице угроз «Slow to copy» теперь начинается с закрытой сети (PDF и документ Claude Docs).
+- **Честно:** обмен между офисами открывается с бетой, сейчас сообщения только принимаются — это на слайде осталось.
+
 ### 28 ноября 2026 · Слайд Google Maps: на планшетах настоящие экраны, у фуры нет лица
 
 > «Так, убери лицо с машины. Вот. И покажи, что типа у кого-то там жол, а у кого-то этот Google Maps на планшетах.

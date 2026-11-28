@@ -217,7 +217,7 @@ pages.append(page("", f"""
 <div class="cards three">
 <div class="card sage"><p class="k">1 · Where to start</p><h3>Offices with no such system</h3><p class="sm">Most offices with 6–100 vehicles plan in Excel and WhatsApp.</p></div>
 <div class="card sage"><p class="k">2 · Sell to them too</p><h3>The checked event layer as an API</h3><p class="sm">€3–5 a vehicle a month, wholesale, for transport software, telematics and freight exchanges.</p></div>
-<div class="card sage"><p class="k">3 · Slow to copy</p><h3>History, ledger, trust</h3><p class="sm">Events with their real outcomes, a savings ledger per customer, trust through associations.</p></div>
+<div class="card sage"><p class="k">3 · Slow to copy</p><h3>A private network</h3><p class="sm">What carriers share with each other is not public, so Google Maps cannot see it. Plus events with their real outcomes and trust through associations.</p></div>
 </div>
 <div class="panel"><p class="txt"><b>Honest weakness.</b> The calendar part is free elsewhere. Without the unplanned events, zhol would be a nice-to-have.</p></div>
 """, "threat"))
