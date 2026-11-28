@@ -4,11 +4,13 @@
     python -I scripts/receipts_booklet.py <folder with the downloaded PDFs> outreach/private/receipts [--detailed]
 
 Owner, 28 Nov 2026, on the first, detailed version: «можно не так детально, просто собрать все в один документ и
-чуть чуть написать в целом что про что, скажи что остальное пока что сейвим на будущее». So the default is short:
-one page that says what the money went on and that the rest is saved for later, then the documents.
+чуть чуть написать в целом что про что, скажи что остальное пока что сейвим на будущее», and then: «в чеках детально
+не расписывай, просто скажи сколько ушло и все, и просто прикрепляй чеки… суть в том чтобы показать фьючр спендинги».
+So the default is one page about the money: how much is spent (one line), what the rest is planned for (the point of
+the document), and then the receipts attached as they are, untouched.
 
 Writes into the output folder, which is git-ignored because the documents carry a name, an address and an email:
-  zhol-spending-2026-11.pdf      the short one: one page of words, then every counted document on its own page
+  zhol-spending-2026-11.pdf      the short one: one page (spent so far, the plan for the rest), then the originals
   zhol-receipts-2026-09-11.pdf   with --detailed: a summary with caveats, a register, every document under a label
   files/NN_date_service_amount_number.pdf   the originals, renamed so they sort by date
   register.csv                   the same register for a spreadsheet
@@ -51,6 +53,16 @@ DOCS = [
 USE = {"Claude": "Building the product, research, letters", "ChatGPT": "Research and checks",
        "Higgsfield": "Zholdas illustrations and scenes", "Netlify": "Site and radar hosting"}
 USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, two domains")
+
+# the short page: the grant, what is spent (rounded, the dollar part depends on the rate) and the plan for the rest
+GRANT, SPENT = 2000, 530                       # euros; the grant is the TEF evidence budget
+PLAN = [                                       # our estimate for December-March, to be adjusted as the pilots start
+    ("Meeting carriers in person", 450, "Train trips to carriers in Northern Italy and a logistics fair in Verona in March."),
+    ("A WhatsApp line for alerts", 150, "A business number and the messages of the first two pilots."),
+    ("Tools that run the product", 550, "AI, hosting, the pitch video and the last illustrations."),
+    ("Reserve", 320, "For what we cannot see yet."),
+]
+assert sum(a for _, a, _ in PLAN) == GRANT - SPENT
 FLAG = {"invoice": "Invoice, not a receipt", "other": "Another project", "out": "Not counted"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -130,7 +142,7 @@ def main() -> None:
     paid = lambda r: r["kind"] == "Receipt"
     shown = rows if detailed else counted
     frames = ""
-    for r in shown:
+    for r in (shown if detailed else []):
         for k, (pw, ph) in enumerate(r["pages"], 1):
             s, x, y, h = box(pw, ph)
             chip = f'<span class="chip {r["flag"]}">{FLAG[r["flag"]]}</span>' if r["flag"] and detailed else ""
@@ -172,16 +184,17 @@ def main() -> None:
 </table>
 <p class="foot">The number in the first column is the page label of the document and the start of its file name.</p>
 </section>'''
+    plan_rows = "".join(
+        f'<div class="pl"><p class="pl-a">€{a:,}</p><div><p class="pl-t">{t}</p><p class="sm">{d}</p></div></div>' for t, a, d in PLAN)
     intro_short = f'''<section>
-<p class="k">zhol · what we spent · September–November 2026</p>
-<h1>About €520–540 so far, all on software</h1>
-<p class="lead">No salaries, no office, no advertising. The {len(counted)} receipts and invoices follow, in date order.</p>
-<div class="tiles">{tiles_short}</div>
-<div class="sum one"><div class="tile"><p class="k">Total</p><p class="big">{money("EUR", eur)} + {money("USD", usd)}</p>
-<p class="sm">about €520–540, depending on the dollar rate on each payment day</p></div></div>
-<h2>The rest is saved for later</h2>
-<p class="lead">The rest of our €2,000 grant from the Tech Europe Foundation is kept for the next steps: visits to carriers, the WhatsApp line and the pilots.</p>
-<p class="foot">Four of the documents are invoices rather than receipts; a few earlier invoices are not in the set.</p>
+<p class="k">zhol · the grant: spent and planned · 28 November 2026</p>
+<h1>About €{SPENT} spent. About €{GRANT - SPENT:,} kept for what comes next.</h1>
+<div class="gbar"><div class="gspent" style="width:{SPENT / GRANT * 100:.1f}%"><p>€{SPENT}</p></div><p class="gleft">€{GRANT - SPENT:,} to spend</p></div>
+<p class="lead" style="margin-top:8pt"><b>Spent so far:</b> {money("EUR", eur)} + {money("USD", usd)}, all on software. The {len(counted)} receipts and invoices are attached after this page.</p>
+<h2>What the rest is for</h2>
+<p class="k" style="margin-bottom:4pt">Our plan for December–March · estimates</p>
+{plan_rows}
+<p class="foot">Out of the €{GRANT:,} grant from the Tech Europe Foundation. The plan is our estimate and will move as the pilots start.</p>
 </section>'''
     intro = intro_detailed if detailed else intro_short
     html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -199,6 +212,14 @@ h1 {{ font-size: 25pt; font-weight: 600; letter-spacing: -.6pt; line-height: 1.1
 .sum {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; margin-top: 10pt }}
 .sum .tile {{ background: #e3ebdd; border-color: #e3ebdd }} .sum .big {{ font-size: 15pt }}
 .sum.one {{ grid-template-columns: 1fr }} .sum.one .big {{ font-size: 20pt }}
+.lead b {{ color: #352b28 }}
+.gbar {{ position: relative; height: 46pt; border-radius: 10pt; background: #cddbc6; overflow: hidden; margin-top: 16pt; display: flex; align-items: center; justify-content: flex-end }}
+.gspent {{ position: absolute; left: 0; top: 0; height: 46pt; background: #a2311e; display: flex; align-items: center; justify-content: center }}
+.gspent p {{ font-size: 15pt; font-weight: 700; color: #fff }}
+.gleft {{ font-size: 18pt; font-weight: 700; letter-spacing: -.3pt; color: #352b28; margin-right: 16pt }}
+.pl {{ display: grid; grid-template-columns: 78pt 1fr; gap: 14pt; align-items: baseline; padding: 11pt 0; border-bottom: .8pt solid #e2dbcc }}
+.pl-a {{ font-size: 21pt; font-weight: 700; letter-spacing: -.5pt; color: #a2311e }}
+.pl-t {{ font-size: 13pt; font-weight: 600; color: #352b28; margin-bottom: 2pt }}
 h2 {{ font-size: 12pt; font-weight: 600; color: #352b28; margin: 18pt 0 6pt }}
 ol {{ padding-left: 14pt; font-size: 9.6pt; line-height: 1.42; display: flex; flex-direction: column; gap: 5pt }}
 ol b {{ color: #352b28 }}
@@ -236,12 +257,15 @@ section.doc {{ padding: {MARGIN}pt }}
     for r in shown:
         srcpdf = PdfReader(r["src"])
         for sp in srcpdf.pages:
+            if not detailed:               # just attach the receipt as it is
+                w.add_page(sp)
+                continue
             page = frames_pdf.pages[i]; i += 1
             s, x, y, _ = box(float(sp.mediabox.width), float(sp.mediabox.height))
             page.merge_transformed_page(sp, Transformation().scale(s).translate(x, y))
             w.add_page(page)
     assert i == len(frames_pdf.pages), (i, len(frames_pdf.pages))
-    w.add_metadata({"/Title": "zhol · what we spent, September–November 2026"})
+    w.add_metadata({"/Title": "zhol · the grant: spent and planned, 28 November 2026"})
     target = out / ("zhol-receipts-2026-09-11.pdf" if detailed else "zhol-spending-2026-11.pdf")
     with target.open("wb") as fh:
         w.write(fh)
