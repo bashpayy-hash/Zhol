@@ -238,6 +238,11 @@
    "scene": "Workshop 3 felt style; Zholdas kneels at the end of a small wooden footbridge over a river and lays its fourth plank; the planks are brick red, espresso, sage and ochre (meeting carriers, native sales, service, security); a road comes in from the left edge, and on the far bank a haulage yard with a warehouse and two trucks (the first paying offices). The strip runs off the left, right and bottom edges.",
    "processing": "gpt_image_2_6, transparent, 21:9, 2k; stray specks removed, empty sky cut, 2688x706 here, 1920x504 on the slide; the four card labels carry a small bar in the colour of their plank (#b3604f, #6b5046, #a29a72, #cc9b62); a green pill «June · first paying offices» above the warehouse",
    "options": "prize-options.jpg, the sheet shown to the owner on 28 Nov 2026: A container train, the seal checked (job 5b4b926a-e739-4172-a295-8f3f4873718d); B container train with a terminal (5309e698-d428-4b07-ad25-39303c6b56c4); C this bridge; D ferry loaded with four containers (993daf5e-2c52-4951-868a-b261ba620c75); E road with four stops to the yard (ac0428e2-c5ba-465a-90e7-5f239a027b5b). Only C is kept as a file; the others can be downloaded again by job id."
+  },
+  "radar-live-2026-11-29.png": {
+   "slide": "5, by the way, the radar is already live (in a browser frame drawn in HTML)",
+   "source": "a real screenshot of https://zhol.live/#radar, 29 Nov 2026, 00:36 CET, viewport 1200x800 at 2x; not generated",
+   "how": "Playwright through the session proxy, scrolled to the radar block; 2000x1333 JPEG on the slide, 1000 px in the light web PDF"
   }
  },
  "google_maps_icon": {

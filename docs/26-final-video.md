@@ -18,7 +18,7 @@
 Артефакт https://claude.ai/artifact/5hk8Ph1ZJNdYL2wFUEye26, PDF — `docs/zhol-final-pitch-2026-11.pdf`, лёгкая копия на
 сайте — https://zhol.live/d/zhol-final-pitch.pdf.
 
-1. Обложка. 2. Проблема. 3. Решение — что делает zhol. 4. Почему не Google Maps и конкуренты. 5. Сеть перевозчиков.
+1. Обложка. 2. Проблема. 3. Решение — что делает zhol. 4. Почему не Google Maps и конкуренты. 5. **Радар уже работает** — невзначай, настоящий снимок zhol.live (сеть перевозчиков осталась одной строкой).
 6. **За время Ignition: что построили и чему научились.** 7. Рынок. 8. Бизнес-модель. 9. Выход на рынок и план на год.
 10. **Грант €2 000: на что ушло.** 11. **Если выиграем: €10 000 за 6 месяцев.** 12. Команда и просьба.
 
@@ -32,20 +32,31 @@
 
 ## Видео: сценарий на 60 секунд
 
-Говорим своими голосами, по-английски. Около 140 слов — это минута в спокойном темпе. Снимаем на телефон горизонтально,
-1080p, микрофон ближе ко рту, субтитры на английском вшиты в видео. Экран ноутбука с радаром — не дольше 5 секунд.
+> «Я бы еще добавил слайдик про радар, типа невзначай, а потом его развить в видосе… Про сайт, наверное, больше
+> расскажем видео одноминутном, потому что сказали, что… повторяться не надо» (владелец, 29 ноября 2026)
+
+Колода показывает радар одним слайдом. Видео показывает, как им пользуются, и команду, которая его сделала. Цифр из
+колоды (24 дня, 4 из 5, рынок, цены, суммы) в видео нет.
+
+Говорим своими голосами, по-английски. Около 145 слов — это минута в спокойном темпе. Снимаем на телефон
+горизонтально, 1080p, микрофон ближе ко рту, субтитры на английском вшиты в видео.
 
 | Время | Кто и где | Что говорим |
 |---|---|---|
-| 0:00–0:08 | Первый основатель на мосту над трассой, внизу идут фуры | «Every day, somewhere in Europe, a strike, a closed pass or a ferry held by the wind stops freight. The people who plan it find out too late.» |
-| 0:08–0:20 | Второй у ноутбука с zhol.live, крупно лицо, на секунду экран | «When Ignition began, zhol was an idea. Today our radar reads hundreds of articles a day in four languages, and it saw Italy’s strikes 24 days ahead. When it is wrong, we publish that too.» |
-| 0:20–0:34 | Третий идёт мимо ворот транспортной компании или грузовой станции | «We wrote 66 letters to companies. Two answered. So we stopped writing and started going through the people carriers already trust. When something does not work, we change it the same week.» |
-| 0:34–0:48 | Все трое вместе, у дороги или рельсов | «We are three friends from Kazakhstan, at Bocconi. Zhol means road in Kazakh. We picked a problem we can see every day, an hour from Milan.» |
-| 0:48–0:60 | Все трое в камеру | «Give us the stage on the seventeenth, and we will show you live what is coming on Europe’s roads next week.» Последний кадр — zhol.live. |
+| 0:00–0:07 | Первый основатель на мосту над трассой или над путями, внизу идут фуры и поезд | «Every day, somewhere in Europe, a strike, a closed pass or a ferry held by the wind stops freight. Planners find out too late.» |
+| 0:07–0:28 | Второй за ноутбуком с zhol.live. Камера через плечо: в кадре и лицо, и экран. Он выбирает маршрут и открывает первое событие | «When Ignition began, zhol was an idea. Now it is live. I pick a route… here: a general strike in Italy on the fourth of December, seventy-six percent. It tells me what it costs a trip and the hour to decide. If the strike is called off, it updates.» |
+| 0:28–0:40 | Третий идёт мимо ворот транспортной компании или грузовой станции | «We wrote sixty-six letters to companies. Two answered. So now we go in person, through people carriers already trust, and change what does not work the same week.» |
+| 0:40–0:49 | Все трое вместе, у дороги или рельсов | «We are three friends from Kazakhstan, at Bocconi. Zhol means road in Kazakh.» |
+| 0:49–1:00 | Все трое в камеру | «Give us the stage on the seventeenth, and we will show you live what is coming on Europe’s roads next week.» Последний кадр — zhol.live. |
 
-- **Чего не делаем:** не пересказываем слайды, не читаем цифры рынка и цены, не ставим голос ИИ, не прячемся за
-  экраном. Не говорим «накануне вечером».
-- **Если нужно короче:** убрать вторую фразу третьего основателя.
+- **Радар в кадре — около 20 секунд, но всегда вместе с человеком.** Не запись экрана: камера через плечо, видно лицо
+  и руки. Экран должен читаться: масштаб браузера 125%, яркость на максимум, без бликов.
+- **Событие называем то, что радар покажет в день съёмки.** Пример выше — с zhol.live на 29 ноября: общая забастовка в
+  Италии 4 декабря, «Italy · All transport», 76%. Если наверху будет другое (паром в Мессинском проливе, снег на
+  Тарвизио), говорим про него; лучше не запрет для грузовиков, а забастовка, паром или поезд.
+- **Чего не делаем:** не пересказываем слайды и их цифры, не ставим голос ИИ, не прячемся за экраном. Не говорим
+  «накануне вечером».
+- **Если нужно короче:** убрать «and change what does not work the same week».
 
 ## Перед подачей
 
