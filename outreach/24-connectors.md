@@ -142,14 +142,15 @@
 ## 4. Карло в LinkedIn: приглашение в контакты (28 ноября 2026)
 
 Карло — ментор команды в TEF Ignition. Его почта пропала из чата в Teams, поэтому пишем приглашение в LinkedIn.
-Лимит записки к приглашению — 300 знаков, оба текста короче.
+Лимит записки к приглашению — 300 знаков, оба текста короче. Тон вежливый, не «Hi Carlo» (владелец, 28 ноября 2026:
+«хай карло звучит слишком кэжуал»).
 
-**English (267 знаков)**
+**English (277 знаков)**
 
-> Hi Carlo, I'm Alikhan from zhol, the Bocconi team you mentor at TEF Ignition. Your email got lost from our Teams chat, so I'm writing here to stay in touch. I'd love to send you a short update on what we have built and ask your advice on reaching carriers. Thank you!
+> Dear Carlo, I am Alikhan from zhol, the Bocconi team you are mentoring at TEF Ignition. Your email address was lost from our Teams chat, so I am writing to you here to stay in touch. I would be glad to send you a short update on our progress and ask for your advice. Thank you.
 
-**Italiano (285 знаков)**
+**Italiano (278 знаков)**
 
-> Ciao Carlo, sono Alikhan di zhol, il team Bocconi che segui come mentor a TEF Ignition. La tua email è sparita dalla nostra chat su Teams, quindi ti scrivo qui per restare in contatto. Vorrei mandarti un breve aggiornamento e chiederti un consiglio su come arrivare ai vettori. Grazie!
+> Gentile Carlo, sono Alikhan di zhol, il team Bocconi che segue come mentor a TEF Ignition. Il suo indirizzo email è sparito dalla nostra chat su Teams, quindi le scrivo qui per restare in contatto. Sarei lieto di inviarle un breve aggiornamento e chiederle un consiglio. Grazie.
 
 После того как примет — сообщение из раздела 1 и текст для пересылки из раздела 2.
