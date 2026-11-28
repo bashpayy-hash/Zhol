@@ -138,3 +138,18 @@
 | Мессинский пролив | `VIT-MIL`, `VIT-VR`, `CT-MUC` |
 
 Если направления компании нет в списке, шлём страницу ближайшего перехода и честно говорим, что её трассу добавим.
+
+## 4. Карло в LinkedIn: приглашение в контакты (28 ноября 2026)
+
+Карло — ментор команды в TEF Ignition. Его почта пропала из чата в Teams, поэтому пишем приглашение в LinkedIn.
+Лимит записки к приглашению — 300 знаков, оба текста короче.
+
+**English (267 знаков)**
+
+> Hi Carlo, I'm Alikhan from zhol, the Bocconi team you mentor at TEF Ignition. Your email got lost from our Teams chat, so I'm writing here to stay in touch. I'd love to send you a short update on what we have built and ask your advice on reaching carriers. Thank you!
+
+**Italiano (285 знаков)**
+
+> Ciao Carlo, sono Alikhan di zhol, il team Bocconi che segui come mentor a TEF Ignition. La tua email è sparita dalla nostra chat su Teams, quindi ti scrivo qui per restare in contatto. Vorrei mandarti un breve aggiornamento e chiederti un consiglio su come arrivare ai vettori. Grazie!
+
+После того как примет — сообщение из раздела 1 и текст для пересылки из раздела 2.
