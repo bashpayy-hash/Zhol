@@ -457,7 +457,7 @@ pages.append(page("", f"""
 </table>
 <p class="note" style="margin-top:16px">The euro total depends on the dollar rate on each payment day.</p>
 </div>
-<div class="panel" style="width:520px;flex:none"><p class="k">No other costs</p><p class="sm">No salaries, no office, no paid advertising.</p><p class="k" style="margin-top:12px">Gaps in the receipts</p><p class="sm">Netlify invoices 1, 3 and 9 and the first Higgsfield invoice are missing; two Higgsfield documents are invoices, not receipts. A March Claude receipt from another account is left out.</p></div>
+<div class="panel" style="width:520px;flex:none"><p class="k">No other costs</p><p class="sm">No salaries, no office, no paid advertising.</p><p class="k" style="margin-top:12px">Gaps in the receipts</p><p class="sm">Missing: Netlify invoices 1, 3 and 9, the first Higgsfield invoice, Claude’s October document. Four documents are invoices, not receipts. Netlify includes $14.99 for another project’s domain. A March Claude receipt from another account is left out.</p></div>
 </div>
 """, "spent"))
 
