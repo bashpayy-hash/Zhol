@@ -1,5 +1,5 @@
 {
- "what": "Scenes of the final pitch deck (artifact https://claude.ai/artifact/5hk8Ph1ZJNdYL2wFUEye26, PDF docs/zhol-final-pitch-2026-11.pdf; owner, 27 Nov 2026: «final pitch на все элементы бизнес-плана… чем это все отличается от Google Maps… solution именно заранее, именно для керриеров… мы хотим сделать network»). New scene types, used nowhere else: a mountain road tunnel portal, a hilltop radio mast above depots, a vineyard road. Zholdas looks at the viewer only on the cover and the last slide; on the network slide he talks into a walkie-talkie and looks at the depots. Owner, 27 Nov 2026, on the illustrations: «чё так по иллюстрациям слабо на третий воркшоп? … эталон был по иллюстрациям. Давай подстраивайся» — four more scenes and the Workshop 3 paper grain on every light slide. Owner, 27 Nov 2026: «не обязательно прям везде [Жолдас]… по-другому креативить… играть с пространством» — two scenes without the mascot (the network strip, the felt map), Zholdas on 5 of 13 slides. Owner, 27 Nov 2026: «Сделай, чтобы он был на 7 из 13» — Zholdas on 7 slides (cover, problem, what, proof, go-to-market, team, close), the world alone on 2 (network, market). Owner, 27 Nov 2026: «ты боишься… ставишься в правый угол… разнообразь… третий воркшоп… фундаментальный» — scenes now take different sides: cover right, problem left (mirrored), what across the top, network along the bottom, proof as a full-bleed night scene with Zholdas on the left, market map in the right corner, go-to-market from the left corner (mirrored), team in the right corner, close on the left (mirrored). Owner, 27 Nov 2026, on the cover: «лицевая иллюстрация, где он просто так plainly показывает часы… странноватые» — the cover is redrawn: Zholdas rides in the cab as the companion (what his name means) and points at the road ahead; he no longer poses with an object. The cover scene is on the left now, so the problem slide went back to the right. Owner, 27 Nov 2026, on the truck-cab cover: «Это тоже мне не нравится, как-то странно выглядит» — back to what worked on the Workshop 3 cover: Zholdas large, full body, in the landscape, with one simple action. He is a lookout now: one mitten shades his eyes and he looks ahead along the road. Owner, 28 Nov 2026: «иллюстрация с Жолдасом, который с лампой что-то там указывает… нуждается в переработке… мини-иллюстрация карты Европы выглядит максимально… ИИ слопно… функции… слишком как-то серо показаны, это должно бросаться в глаза» — the lantern band is replaced by a freight yard where Zholdas ties a red tag to a shipment; the generated felt map is replaced by a map drawn from data (build_map.py); the three functions are three loud colour tiles, and bold red verbs on the cover. Owner, 28 Nov 2026, on five slides: «иллюстрация скучная… слишком пусто и серьезно… тоже скучновато… с композицией неразбериха… поза у него скучная и не натуральная для расстроенного» — go-to-market: Zholdas on a cargo bicycle from yard to yard; use of funds: a light slide with four jars under four cards and a coin train, no mascot; team: he lays track just ahead of a waiting train; business model: one bar (saved against paid) and three cards; problem: he sits slumped on a bollard.",
+ "what": "Scenes of the final pitch deck (artifact https://claude.ai/artifact/5hk8Ph1ZJNdYL2wFUEye26, PDF docs/zhol-final-pitch-2026-11.pdf; owner, 27 Nov 2026: «final pitch на все элементы бизнес-плана… чем это все отличается от Google Maps… solution именно заранее, именно для керриеров… мы хотим сделать network»). New scene types, used nowhere else: a mountain road tunnel portal, a hilltop radio mast above depots, a vineyard road. Zholdas looks at the viewer only on the cover and the last slide; on the network slide he talks into a walkie-talkie and looks at the depots. Owner, 27 Nov 2026, on the illustrations: «чё так по иллюстрациям слабо на третий воркшоп? … эталон был по иллюстрациям. Давай подстраивайся» — four more scenes and the Workshop 3 paper grain on every light slide. Owner, 27 Nov 2026: «не обязательно прям везде [Жолдас]… по-другому креативить… играть с пространством» — two scenes without the mascot (the network strip, the felt map), Zholdas on 5 of 13 slides. Owner, 27 Nov 2026: «Сделай, чтобы он был на 7 из 13» — Zholdas on 7 slides (cover, problem, what, proof, go-to-market, team, close), the world alone on 2 (network, market). Owner, 27 Nov 2026: «ты боишься… ставишься в правый угол… разнообразь… третий воркшоп… фундаментальный» — scenes now take different sides: cover right, problem left (mirrored), what across the top, network along the bottom, proof as a full-bleed night scene with Zholdas on the left, market map in the right corner, go-to-market from the left corner (mirrored), team in the right corner, close on the left (mirrored). Owner, 27 Nov 2026, on the cover: «лицевая иллюстрация, где он просто так plainly показывает часы… странноватые» — the cover is redrawn: Zholdas rides in the cab as the companion (what his name means) and points at the road ahead; he no longer poses with an object. The cover scene is on the left now, so the problem slide went back to the right. Owner, 27 Nov 2026, on the truck-cab cover: «Это тоже мне не нравится, как-то странно выглядит» — back to what worked on the Workshop 3 cover: Zholdas large, full body, in the landscape, with one simple action. He is a lookout now: one mitten shades his eyes and he looks ahead along the road. Owner, 28 Nov 2026: «иллюстрация с Жолдасом, который с лампой что-то там указывает… нуждается в переработке… мини-иллюстрация карты Европы выглядит максимально… ИИ слопно… функции… слишком как-то серо показаны, это должно бросаться в глаза» — the lantern band is replaced by a freight yard where Zholdas ties a red tag to a shipment; the generated felt map is replaced by a map drawn from data (build_map.py); the three functions are three loud colour tiles, and bold red verbs on the cover. Owner, 28 Nov 2026, on five slides: «иллюстрация скучная… слишком пусто и серьезно… тоже скучновато… с композицией неразбериха… поза у него скучная и не натуральная для расстроенного» — go-to-market: Zholdas on a cargo bicycle from yard to yard; use of funds: a light slide with four jars under four cards and a coin train, no mascot; team: he lays track just ahead of a waiting train; business model: one bar (saved against paid) and three cards; problem: he sits slumped on a bollard. Programme founder, 28 Nov 2026 (relayed by the owner): «Consider the normal pitch 6-7 + the extra slides in guidelines. 10 is a good number, don't go over 12» — the deck is now 10 slides: cover, problem, what, Google Maps and the others (one table), network, proof, market, business model, go-to-market with the 12-month plan, team with use of funds and the ask. Zholdas on 6 of 10 (cover, problem, what, proof, go-to-market, close); sides alternate: cover left, problem right, what top, network bottom, proof left, market right, go-to-market left, close right. Owner, 28 Nov 2026, on the problem slide: «проебал пропорции, всегда принимай их во внимание» — every new picture is checked against the two references before it is shown: head about half his height, small body, short mitten arms to the hips, short legs, no elbows or knees.",
  "references": [
   "2a20bb83-5d2d-4aa3-be59-3efd48133274",
   "619e25b1-eeb6-4f66-831e-99b84ccde4b5"
@@ -19,7 +19,7 @@
    "first_try": "00252425-5ff9-4214-996c-b719b598daa3 (a truck drove across the middle of the road; redrawn with every truck in its lane)"
   },
   "close-vineyard.jpg": {
-   "slide": "14, thank you",
+   "slide": "10, team, use of funds, our ask and thank you (scene on the right, text on the left)",
    "higgsfield_image_job": "a27dec90-634b-4e78-ad5f-4380724c756a",
    "scene": "a vineyard road in northern Italy on a clear afternoon, a truck climbing it, a freight train in the valley; Zholdas sits on a dry-stone wall and waves to the viewer",
    "processing": "2688x1520 resized to 1920x1080 JPEG q84"
@@ -78,7 +78,7 @@
    "processing": "the scene on the left, the paper veil and the text column on the right"
   },
   "close-vineyard-left.jpg": {
-   "slide": "13, our ask",
+   "slide": "not used since the deck went to 10 slides (go-to-market already has its scene on the left)",
    "from": "close-vineyard.jpg mirrored",
    "processing": "Zholdas on the left, the ask and the QR on the right: the mirror of the cover"
   },
@@ -124,7 +124,7 @@
    "processing": "python design/final-pitch/build_map.py, then node design/final-pitch/render_map.js: 725x810 slide px at 2x, the top and left edges fade out"
   },
   "problem-quay-sit.jpg": {
-   "slide": "2, the problem",
+   "slide": "not used since 28 Nov 2026 (the owner: the proportions are lost; sitting on the bollard gave him long legs with knees and a long arm to the chin)",
    "higgsfield_image_job": "618432f8-f090-45f9-b180-bb4c8a4b400e",
    "scene": "the same windy quay with the ferry held; Zholdas sits slumped on a mooring bollard, chin on his mitten, a crumpled sheet in the other, looking at the ferry",
    "processing": "2688x1520 centre crop to 1920x1080 JPEG q88; full-bleed, text on the left"
@@ -135,22 +135,34 @@
    "scene": "the same quay; both mittens on his cap in dismay, the sheet of paper blowing away"
   },
   "gtm-bike.png": {
-   "slide": "10, go-to-market",
+   "slide": "9, go-to-market and the next 12 months",
    "higgsfield_image_job": "2ba9bca9-c4ad-4cfe-b8a5-bcb5c9f970e4",
    "scene": "a street of small haulage companies, trucks behind the gates; Zholdas rides a cargo bicycle loaded with rolled maps and folders",
    "processing": "transparent 2336x1744, the right 23% faded out so the road does not end in a cut; 1200x896 PNG, 880 px wide from the bottom-left corner"
   },
   "team-track.png": {
-   "slide": "12, team and the next 12 months",
+   "slide": "not used since the deck went to 10 slides (28 Nov 2026); team moved to the last slide",
    "higgsfield_image_job": "db2af98e-1ee2-40cc-a220-dc3bbbb99458",
    "scene": "a railway track under construction: Zholdas swings a mallet on a rail spike just ahead of a small waiting locomotive, sleepers stacked beside him (building fast)",
    "processing": "transparent 2336x1744 to 1200x896 PNG, 860 px wide in the bottom-right corner"
   },
   "money-jars.png": {
-   "slide": "11, when we raise",
+   "slide": "not used since the deck went to 10 slides (28 Nov 2026); use of funds moved to the last slide",
    "higgsfield_image_job": "dd34bd9e-cbea-4d19-85fe-a9cb231a4865",
    "scene": "no mascot: a wooden shelf with four jars of coins, a toy truck, a telephone, a radar dish and a padlock in front of them, a tiny train carrying coins",
    "processing": "transparent 21:9; rows 350-1063, the shelf mirrored 141 px to the right, scaled 0.679 so the jar centres (329, 740, 1161, 1595) sit under the four cards; 1920x485 PNG along the bottom"
+  },
+  "problem-quay-floor.jpg": {
+   "slide": "2, the problem",
+   "higgsfield_image_job": "73e631bf-a617-490c-a07a-dd7d5f2cee66",
+   "scene": "the same windy quay with the ferry held and trucks waiting; Zholdas sits flat on the wet stones the way a soft toy sits, short legs out in front, head hanging low under the cap, mitten arms limp, a crumpled sheet beside him",
+   "prompt_note": "the prompt states the proportions of the references in words (very big round head about half of his height, small torso, very short arms to the hips, very short legs with no knees; do not lengthen limbs, no elbows or knees) and picks a pose that such a body can do",
+   "processing": "2688x1520 centre crop to 1920x1080 JPEG q88; full-bleed, text on the left"
+  },
+  "problem-quay-floor-alt.jpg": {
+   "slide": "not used, kept as an option",
+   "higgsfield_image_job": "2344dfe7-8094-4846-a463-870fe5cb7974",
+   "scene": "the same prompt, head a little higher, trucks on both sides of him"
   }
  }
 }
