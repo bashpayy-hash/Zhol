@@ -54,16 +54,17 @@ DOCS = [
 ]
 USE = {"Claude": "Building the product, research, letters", "ChatGPT": "Research and checks",
        "Higgsfield": "Zholdas illustrations and scenes", "Netlify": "Site and radar hosting"}
-USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, two domains")
+USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, two domains (zhol.live and another project's)")
 
 # the short page: the grant, what is spent (rounded, the dollar part depends on the rate) and what the rest is for.
 # Owner, 28 Nov 2026: the yearly Claude plan counts too («туда тоже инклюдни»), and no amounts for the rest
 # («не развивай на то… насколько уйдет, мы же этого не знаем… meeting in person, expanding our team»).
 GRANT, SPENT = 2000, 720                       # euros; the grant is the TEF evidence budget
-PLAN = [
+PLAN = [   # in this order (owner, 28 Nov 2026: «в декабре планируется потратить и на Хиксфилд, и на Клод… контакт… хостинг… WhatsApp… реклама»)
+    ("December: Claude and Higgsfield", "The same two tools for one more month: building the product and Zholdas's scenes."),
     ("Meeting carriers in person", "Visits to traffic offices in Northern Italy, their associations and a logistics fair."),
-    ("Expanding our team", "People who speak the carriers’ language and whom carriers already trust."),
-    ("Keeping the service running", "The WhatsApp line for alerts, AI and hosting."),
+    ("A full hosting plan", "Hosting for the site and the radar as more offices use it."),
+    ("The WhatsApp line and first ads", "Running the alert line once it is connected, and small ads to planners."),
 ]
 FLAG = {"invoice": "Invoice, not a receipt", "other": "Another project", "out": "Not counted"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
