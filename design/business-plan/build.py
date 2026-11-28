@@ -187,12 +187,12 @@ pages.append(page("", f"""
 pages.append(page("dark", f"""
 {head("Evidence · forecast log, measured", "We keep score of our own forecasts.")}
 <div class="stats">
-<div class="stat"><p class="big">88</p><p class="txt">events tracked in 15 days, one snapshot a day, never edited after the fact</p></div>
+<div class="stat"><p class="big">92</p><p class="txt">events tracked in 16 days, one snapshot a day, never edited after the fact</p></div>
 <div class="stat"><p class="big">24 days</p><p class="txt">median notice before a strike began (17 strikes)</p></div>
-<div class="stat"><p class="big">4.5 days</p><p class="txt">median notice for storms and snow (24 events)</p></div>
+<div class="stat"><p class="big">5 days</p><p class="txt">median notice for storms and snow (26 events)</p></div>
 </div>
-<div class="box"><p class="txt"><b>First scored forecasts.</b> Italy’s strikes of 20–22 November were forecast at 94%, 75%, 64% and 59%, and all four happened: Brier score 0.09, where 0.25 is a coin toss. Four is too few: we call the radar calibrated after 30.</p></div>
-<p class="foot">Source: zhol forecast log, 13–27 November 2026 (data/radar_log, scored by zhol/radar/verify.py)</p>
+<div class="box"><p class="txt"><b>First scored forecasts.</b> Italy’s strikes of 20–22 November were forecast at 94%, 75%, 64% and 59%, and all four happened; an air strike forecast at 59% for 27 November did not. Brier score 0.14 over five, where 0.25 is a coin toss. Five is too few: we call the radar calibrated after 30.</p></div>
+<p class="foot">Source: zhol forecast log, 13–28 November 2026 (data/radar_log, scored by zhol/radar/verify.py)</p>
 """, "radar"))
 
 # 8 competition
