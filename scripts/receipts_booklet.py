@@ -1,10 +1,15 @@
 """One booklet of all spending documents, easy to leaf through (owner, 28 Nov 2026: «оформи все чеки чтобы их можно
 было удобно смотреть»).
 
-    python -I scripts/receipts_booklet.py <folder with the downloaded PDFs> outreach/private/receipts
+    python -I scripts/receipts_booklet.py <folder with the downloaded PDFs> outreach/private/receipts [--detailed]
+
+Owner, 28 Nov 2026, on the first, detailed version: «можно не так детально, просто собрать все в один документ и
+чуть чуть написать в целом что про что, скажи что остальное пока что сейвим на будущее». So the default is short:
+one page that says what the money went on and that the rest is saved for later, then the documents.
 
 Writes into the output folder, which is git-ignored because the documents carry a name, an address and an email:
-  zhol-receipts-2026-09-11.pdf   a summary, a register, then every document on its own page under a label
+  zhol-spending-2026-11.pdf      the short one: one page of words, then every counted document on its own page
+  zhol-receipts-2026-09-11.pdf   with --detailed: a summary with caveats, a register, every document under a label
   files/NN_date_service_amount_number.pdf   the originals, renamed so they sort by date
   register.csv                   the same register for a spreadsheet
 
@@ -45,6 +50,7 @@ DOCS = [
 ]
 USE = {"Claude": "Building the product, research, letters", "ChatGPT": "Research and checks",
        "Higgsfield": "Zholdas illustrations and scenes", "Netlify": "Site and radar hosting"}
+USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, two domains")
 FLAG = {"invoice": "Invoice, not a receipt", "other": "Another project", "out": "Not counted"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -85,6 +91,7 @@ def box(w: float, h: float) -> tuple[float, float, float, float]:
 
 def main() -> None:
     src, out = Path(sys.argv[1]), Path(sys.argv[2])
+    detailed = "--detailed" in sys.argv[3:]
     (out / "files").mkdir(parents=True, exist_ok=True)
     rows = []
     for i, (svc, date, kind, num, cur, amt, what, flag, piece) in enumerate(DOCS, 1):
@@ -121,49 +128,21 @@ def main() -> None:
         + f'</td><td class="d">{r["kind"]} {r["num"]}</td><td class="a">{money(r["cur"], r["amt"])}</td></tr>' for r in rows)
     eur, usd = total("EUR"), total("USD")
     paid = lambda r: r["kind"] == "Receipt"
+    shown = rows if detailed else counted
     frames = ""
-    for r in rows:
+    for r in shown:
         for k, (pw, ph) in enumerate(r["pages"], 1):
             s, x, y, h = box(pw, ph)
-            chip = f'<span class="chip {r["flag"]}">{FLAG[r["flag"]]}</span>' if r["flag"] else ""
+            chip = f'<span class="chip {r["flag"]}">{FLAG[r["flag"]]}</span>' if r["flag"] and detailed else ""
             pg = f' · page {k} of {len(r["pages"])}' if len(r["pages"]) > 1 else ""
+            line = f'{r["kind"]} {r["num"]} · {esc(r["what"])}{pg}' if detailed else f'{esc(r["what"])}{pg}'
             frames += (f'<section class="doc"><div class="strip"><p class="no">{r["no"]}</p><div><p class="t"><b>{r["svc"]}</b> · {day(r["date"])} · '
-                       f'{money(r["cur"], r["amt"])} {chip}</p><p class="s">{r["kind"]} {r["num"]} · {esc(r["what"])}{pg}</p></div></div>'
+                       f'{money(r["cur"], r["amt"])} {chip}</p><p class="s">{line}</p></div></div>'
                        f'<div class="sheet" style="left:{x:.2f}pt; top:{A4H - y - h:.2f}pt; width:{pw * s:.2f}pt; height:{h:.2f}pt"></div></section>')
-    html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
-@page {{ size: {A4W}pt {A4H}pt; margin: 0 }}
-* {{ margin: 0; box-sizing: border-box }}
-body {{ font-family: Inter, Arial, sans-serif; color: #554b45; -webkit-print-color-adjust: exact; print-color-adjust: exact }}
-section {{ width: {A4W}pt; height: {A4H}pt; position: relative; overflow: hidden; break-after: page; background: #f6f3ea; padding: {MARGIN}pt }}
-.k {{ font-size: 8.5pt; font-weight: 600; letter-spacing: .8pt; text-transform: uppercase; color: #a2311e }}
-h1 {{ font-size: 25pt; font-weight: 600; letter-spacing: -.6pt; line-height: 1.1; color: #352b28; margin: 6pt 0 4pt }}
-.lead {{ font-size: 11pt; line-height: 1.4 }}
-.tiles {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 16pt }}
-.tile {{ background: #fbf9f3; border: 1pt solid #e2dbcc; border-radius: 10pt; padding: 12pt 14pt }}
-.big {{ font-size: 22pt; font-weight: 700; letter-spacing: -.5pt; color: #352b28; margin: 2pt 0 }}
-.sm {{ font-size: 9pt; line-height: 1.35 }}
-.sum {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; margin-top: 10pt }}
-.sum .tile {{ background: #e3ebdd; border-color: #e3ebdd }} .sum .big {{ font-size: 15pt }}
-h2 {{ font-size: 12pt; font-weight: 600; color: #352b28; margin: 18pt 0 6pt }}
-ol {{ padding-left: 14pt; font-size: 9.6pt; line-height: 1.42; display: flex; flex-direction: column; gap: 5pt }}
-ol b {{ color: #352b28 }}
-table {{ width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-top: 12pt }}
-th {{ text-align: left; font-size: 7.4pt; letter-spacing: .6pt; text-transform: uppercase; color: #a2311e; border-bottom: 1.2pt solid #352b28; padding: 5pt 6pt }}
-td {{ padding: 6.5pt 6pt; border-bottom: .8pt solid #e2dbcc; vertical-align: top }} td b {{ color: #352b28 }}
-td.n {{ color: #a2311e; font-weight: 700 }} td.d {{ white-space: nowrap }} td.a, th.a {{ text-align: right; font-weight: 600; color: #352b28; white-space: nowrap }}
-tr.out td {{ color: #948774 }} tr.out td.a, tr.out td b {{ color: #948774 }}
-tr.tot td {{ border-bottom: 0; border-top: 1.2pt solid #352b28; font-weight: 700; color: #352b28 }}
-.chip {{ display: inline-block; font-size: 7pt; font-weight: 600; letter-spacing: .3pt; border-radius: 99pt; padding: 1.5pt 6pt; margin-left: 3pt; vertical-align: 1pt; background: #e3ebdd; color: #2f5f45; white-space: nowrap }}
-.chip.other, .chip.out {{ background: #f3ddd6; color: #a2311e }}
-.foot {{ position: absolute; left: {MARGIN}pt; bottom: 20pt; font-size: 7.6pt; color: #948774 }}
-section.doc {{ padding: {MARGIN}pt }}
-.strip {{ height: {STRIP}pt; display: flex; gap: 12pt; align-items: center; border-bottom: 1.2pt solid #352b28; padding-bottom: 8pt }}
-.strip .no {{ font-size: 26pt; font-weight: 700; letter-spacing: -.8pt; color: #a2311e; min-width: 40pt }}
-.strip .t {{ font-size: 12.5pt; color: #352b28 }} .strip .t b {{ font-weight: 700 }}
-.strip .s {{ font-size: 9pt; margin-top: 2pt }}
-.sheet {{ position: absolute; background: #fff; box-shadow: 0 0 0 .8pt #e2dbcc }}
-</style></head><body>
-<section>
+    tiles_short = "".join(
+        f'<div class="tile"><p class="k">{s}</p><p class="big">{money(by[s][0]["cur"], sum(r["amt"] for r in by[s]))}</p>'
+        f'<p class="sm">{USE_SHORT[s]}</p></div>' for s in USE)
+    intro_detailed = f'''<section>
 <p class="k">zhol · spending evidence · September–November 2026</p>
 <h1>{len(counted)} documents, about €520–540, all software</h1>
 <p class="lead">Every payment for the project so far, by service. No salaries, no office, no advertising. The euro total depends on the dollar rate on each payment day.</p>
@@ -192,7 +171,54 @@ section.doc {{ padding: {MARGIN}pt }}
 <tr class="tot"><td></td><td colspan="4">Total of the {len(counted)} counted documents</td><td class="a">{money("EUR", eur)} + {money("USD", usd)}</td></tr>
 </table>
 <p class="foot">The number in the first column is the page label of the document and the start of its file name.</p>
-</section>
+</section>'''
+    intro_short = f'''<section>
+<p class="k">zhol · what we spent · September–November 2026</p>
+<h1>About €520–540 so far, all on software</h1>
+<p class="lead">No salaries, no office, no advertising. The {len(counted)} receipts and invoices follow, in date order.</p>
+<div class="tiles">{tiles_short}</div>
+<div class="sum one"><div class="tile"><p class="k">Total</p><p class="big">{money("EUR", eur)} + {money("USD", usd)}</p>
+<p class="sm">about €520–540, depending on the dollar rate on each payment day</p></div></div>
+<h2>The rest is saved for later</h2>
+<p class="lead">The rest of our €2,000 grant from the Tech Europe Foundation is kept for the next steps: visits to carriers, the WhatsApp line and the pilots.</p>
+<p class="foot">Four of the documents are invoices rather than receipts; a few earlier invoices are not in the set.</p>
+</section>'''
+    intro = intro_detailed if detailed else intro_short
+    html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
+@page {{ size: {A4W}pt {A4H}pt; margin: 0 }}
+* {{ margin: 0; box-sizing: border-box }}
+body {{ font-family: Inter, Arial, sans-serif; color: #554b45; -webkit-print-color-adjust: exact; print-color-adjust: exact }}
+section {{ width: {A4W}pt; height: {A4H}pt; position: relative; overflow: hidden; break-after: page; background: #f6f3ea; padding: {MARGIN}pt }}
+.k {{ font-size: 8.5pt; font-weight: 600; letter-spacing: .8pt; text-transform: uppercase; color: #a2311e }}
+h1 {{ font-size: 25pt; font-weight: 600; letter-spacing: -.6pt; line-height: 1.1; color: #352b28; margin: 6pt 0 4pt }}
+.lead {{ font-size: 11pt; line-height: 1.4 }}
+.tiles {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 16pt }}
+.tile {{ background: #fbf9f3; border: 1pt solid #e2dbcc; border-radius: 10pt; padding: 12pt 14pt }}
+.big {{ font-size: 22pt; font-weight: 700; letter-spacing: -.5pt; color: #352b28; margin: 2pt 0 }}
+.sm {{ font-size: 9pt; line-height: 1.35 }}
+.sum {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; margin-top: 10pt }}
+.sum .tile {{ background: #e3ebdd; border-color: #e3ebdd }} .sum .big {{ font-size: 15pt }}
+.sum.one {{ grid-template-columns: 1fr }} .sum.one .big {{ font-size: 20pt }}
+h2 {{ font-size: 12pt; font-weight: 600; color: #352b28; margin: 18pt 0 6pt }}
+ol {{ padding-left: 14pt; font-size: 9.6pt; line-height: 1.42; display: flex; flex-direction: column; gap: 5pt }}
+ol b {{ color: #352b28 }}
+table {{ width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-top: 12pt }}
+th {{ text-align: left; font-size: 7.4pt; letter-spacing: .6pt; text-transform: uppercase; color: #a2311e; border-bottom: 1.2pt solid #352b28; padding: 5pt 6pt }}
+td {{ padding: 6.5pt 6pt; border-bottom: .8pt solid #e2dbcc; vertical-align: top }} td b {{ color: #352b28 }}
+td.n {{ color: #a2311e; font-weight: 700 }} td.d {{ white-space: nowrap }} td.a, th.a {{ text-align: right; font-weight: 600; color: #352b28; white-space: nowrap }}
+tr.out td {{ color: #948774 }} tr.out td.a, tr.out td b {{ color: #948774 }}
+tr.tot td {{ border-bottom: 0; border-top: 1.2pt solid #352b28; font-weight: 700; color: #352b28 }}
+.chip {{ display: inline-block; font-size: 7pt; font-weight: 600; letter-spacing: .3pt; border-radius: 99pt; padding: 1.5pt 6pt; margin-left: 3pt; vertical-align: 1pt; background: #e3ebdd; color: #2f5f45; white-space: nowrap }}
+.chip.other, .chip.out {{ background: #f3ddd6; color: #a2311e }}
+.foot {{ position: absolute; left: {MARGIN}pt; bottom: 20pt; font-size: 7.6pt; color: #948774 }}
+section.doc {{ padding: {MARGIN}pt }}
+.strip {{ height: {STRIP}pt; display: flex; gap: 12pt; align-items: center; border-bottom: 1.2pt solid #352b28; padding-bottom: 8pt }}
+.strip .no {{ font-size: 26pt; font-weight: 700; letter-spacing: -.8pt; color: #a2311e; min-width: 40pt }}
+.strip .t {{ font-size: 12.5pt; color: #352b28 }} .strip .t b {{ font-weight: 700 }}
+.strip .s {{ font-size: 9pt; margin-top: 2pt }}
+.sheet {{ position: absolute; background: #fff; box-shadow: 0 0 0 .8pt #e2dbcc }}
+</style></head><body>
+{intro}
 {frames}
 </body></html>'''
     (out / "frames.html").write_text(html, encoding="utf-8")
@@ -203,9 +229,11 @@ section.doc {{ padding: {MARGIN}pt }}
 
     frames_pdf = PdfReader(str(out / "frames.pdf"))
     w = PdfWriter()
-    w.add_page(frames_pdf.pages[0]); w.add_page(frames_pdf.pages[1])
-    i = 2
-    for r in rows:
+    lead = 2 if detailed else 1
+    for k in range(lead):
+        w.add_page(frames_pdf.pages[k])
+    i = lead
+    for r in shown:
         srcpdf = PdfReader(r["src"])
         for sp in srcpdf.pages:
             page = frames_pdf.pages[i]; i += 1
@@ -213,8 +241,8 @@ section.doc {{ padding: {MARGIN}pt }}
             page.merge_transformed_page(sp, Transformation().scale(s).translate(x, y))
             w.add_page(page)
     assert i == len(frames_pdf.pages), (i, len(frames_pdf.pages))
-    w.add_metadata({"/Title": "zhol · spending evidence, September–November 2026"})
-    target = out / "zhol-receipts-2026-09-11.pdf"
+    w.add_metadata({"/Title": "zhol · what we spent, September–November 2026"})
+    target = out / ("zhol-receipts-2026-09-11.pdf" if detailed else "zhol-spending-2026-11.pdf")
     with target.open("wb") as fh:
         w.write(fh)
     (out / "frames.html").unlink(); (out / "frames.pdf").unlink()
