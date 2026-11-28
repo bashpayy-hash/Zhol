@@ -8,6 +8,8 @@ Owner, 28 Nov 2026, on the first, detailed version: «можно не так д�
 не расписывай, просто скажи сколько ушло и все, и просто прикрепляй чеки… суть в том чтобы показать фьючр спендинги».
 So the default is one page about the money: how much is spent (one line), what the rest is planned for (the point of
 the document), and then the receipts attached as they are, untouched.
+Later the same day: the yearly Claude plan of March 2026 is counted («туда тоже инклюдни»), and the rest is described
+in words, without amounts («не развивай на то… насколько уйдет, мы же этого не знаем»).
 
 Writes into the output folder, which is git-ignored because the documents carry a name, an address and an email:
   zhol-spending-2026-11.pdf      the short one: one page (spent so far, the plan for the rest), then the originals
@@ -33,6 +35,7 @@ from pypdf import PdfReader, PdfWriter, Transformation
 
 # service, date, document, number, currency, amount, what it paid for, flag, a piece of the file name
 DOCS = [
+    ("Claude", "2026-03-03", "Receipt", "2576-7262-3958", "USD", 212.00, "Claude Pro for a year, 3 Mar 2026 – 3 Mar 2027", "", "Receipt-2576-7262-3958"),
     ("Claude", "2026-09-03", "Invoice", "9BF0758D-5139820", "EUR", 18.30, "Prepaid extra usage", "invoice", "Invoice-9BF0758D-5139820"),
     ("Netlify", "2026-09-06", "Receipt", "JKFHHL-00002", "USD", 9.00, "Monthly plan, 6 Sep – 5 Oct", "", "receipt-2026-09-06"),
     ("Claude", "2026-09-08", "Invoice", "9BF0758D-5439870", "EUR", 21.96, "Claude Pro, 8 Sep – 8 Oct", "invoice", "Invoice-9BF0758D-5439870"),
@@ -48,21 +51,20 @@ DOCS = [
     ("Higgsfield", "2026-11-09", "Invoice", "HFZOMIWF-0003", "USD", 129.00, "Ultra plan, 9 Nov – 9 Dec", "invoice", "invoice-in_1UZzPE"),
     ("Netlify", "2026-11-10", "Receipt", "JKFHHL-00011", "USD", 10.00, "1,000 build credits", "", "receipt-2026-11-10"),
     ("Netlify", "2026-11-13", "Receipt", "JKFHHL-00012", "USD", 10.00, "1,000 build credits", "", "receipt-2026-11-13"),
-    ("Claude", "2026-03-03", "Receipt", "2576-7262-3958", "USD", 212.00, "Claude Pro for a year, another account", "out", "Receipt-2576-7262-3958"),
 ]
 USE = {"Claude": "Building the product, research, letters", "ChatGPT": "Research and checks",
        "Higgsfield": "Zholdas illustrations and scenes", "Netlify": "Site and radar hosting"}
 USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, two domains")
 
-# the short page: the grant, what is spent (rounded, the dollar part depends on the rate) and the plan for the rest
-GRANT, SPENT = 2000, 530                       # euros; the grant is the TEF evidence budget
-PLAN = [                                       # our estimate for December-March, to be adjusted as the pilots start
-    ("Meeting carriers in person", 450, "Train trips to carriers in Northern Italy and a logistics fair in Verona in March."),
-    ("A WhatsApp line for alerts", 150, "A business number and the messages of the first two pilots."),
-    ("Tools that run the product", 550, "AI, hosting, the pitch video and the last illustrations."),
-    ("Reserve", 320, "For what we cannot see yet."),
+# the short page: the grant, what is spent (rounded, the dollar part depends on the rate) and what the rest is for.
+# Owner, 28 Nov 2026: the yearly Claude plan counts too («туда тоже инклюдни»), and no amounts for the rest
+# («не развивай на то… насколько уйдет, мы же этого не знаем… meeting in person, expanding our team»).
+GRANT, SPENT = 2000, 720                       # euros; the grant is the TEF evidence budget
+PLAN = [
+    ("Meeting carriers in person", "Visits to traffic offices in Northern Italy, their associations and a logistics fair."),
+    ("Expanding our team", "People who speak the carriers’ language and whom carriers already trust."),
+    ("Keeping the service running", "The WhatsApp line for alerts, AI and hosting."),
 ]
-assert sum(a for _, a, _ in PLAN) == GRANT - SPENT
 FLAG = {"invoice": "Invoice, not a receipt", "other": "Another project", "out": "Not counted"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -113,7 +115,7 @@ def main() -> None:
         alnum = lambda t: "".join(c for c in t if c.isalnum())               # some fonts give the hyphen back as another sign
         assert alnum(num) in alnum(text) and f"{amt:.2f}" in text, (f.name, num, amt)      # the register matches the document
         counted = flag != "out"
-        no = f"{i:02d}" if counted else "X1"
+        no = f"{i:02d}" if counted else "X1"                                   # nothing is left out since 28 Nov 2026
         name = f"{no}_{date}_{svc}_{amt:.2f}{cur}_{kind.lower()}-{num}.pdf"
         shutil.copyfile(f, out / "files" / name)
         rows.append(dict(no=no, svc=svc, date=date, kind=kind, num=num, cur=cur, amt=amt, what=what, flag=flag, file=name,
@@ -155,8 +157,8 @@ def main() -> None:
         f'<div class="tile"><p class="k">{s}</p><p class="big">{money(by[s][0]["cur"], sum(r["amt"] for r in by[s]))}</p>'
         f'<p class="sm">{USE_SHORT[s]}</p></div>' for s in USE)
     intro_detailed = f'''<section>
-<p class="k">zhol · spending evidence · September–November 2026</p>
-<h1>{len(counted)} documents, about €520–540, all software</h1>
+<p class="k">zhol · spending evidence · March–November 2026</p>
+<h1>{len(counted)} documents, about €{SPENT}, all software</h1>
 <p class="lead">Every payment for the project so far, by service. No salaries, no office, no advertising. The euro total depends on the dollar rate on each payment day.</p>
 <div class="tiles">{tiles}</div>
 <div class="sum">
@@ -170,7 +172,7 @@ def main() -> None:
 <li><b>Some numbers are missing:</b> Netlify invoices 00001, 00003 and 00009, and the first Higgsfield invoice (0001).</li>
 <li><b>One Claude month has no document:</b> the receipt of 2 November credits unused Claude Pro time up to 10 November, so a renewal around 8–10 October was paid, but its document is not here.</li>
 <li><b>One receipt is for another project:</b> Netlify, 6 November, the domain iitaly.net, $14.99. Without it Netlify is {money("USD", sum(r["amt"] for r in by["Netlify"] if r["flag"] != "other"))}.</li>
-<li><b>One receipt is left out of the totals:</b> Claude, 3 March 2026, $212.00, another account, before the project. It is the last page.</li>
+<li><b>One receipt is a yearly plan:</b> Claude Pro, 3 March 2026, $212.00, for a year that covers the project.</li>
 <li><b>One file came twice</b> (Netlify, 19 September). It is counted once.</li>
 </ol>
 <p class="foot">Pages: 1 summary · 2 register · from 3 every document on its own page, in date order. Originals, renamed, are in the folder “files”.</p>
@@ -185,16 +187,15 @@ def main() -> None:
 <p class="foot">The number in the first column is the page label of the document and the start of its file name.</p>
 </section>'''
     plan_rows = "".join(
-        f'<div class="pl"><p class="pl-a">€{a:,}</p><div><p class="pl-t">{t}</p><p class="sm">{d}</p></div></div>' for t, a, d in PLAN)
+        f'<div class="pl"><p class="pl-a">{k}</p><div><p class="pl-t">{t}</p><p class="sm">{d}</p></div></div>' for k, (t, d) in enumerate(PLAN, 1))
     intro_short = f'''<section>
 <p class="k">zhol · the grant: spent and planned · 28 November 2026</p>
 <h1>About €{SPENT} spent. About €{GRANT - SPENT:,} kept for what comes next.</h1>
 <div class="gbar"><div class="gspent" style="width:{SPENT / GRANT * 100:.1f}%"><p>€{SPENT}</p></div><p class="gleft">€{GRANT - SPENT:,} to spend</p></div>
 <p class="lead" style="margin-top:8pt"><b>Spent so far:</b> {money("EUR", eur)} + {money("USD", usd)}, all on software. The {len(counted)} receipts and invoices are attached after this page.</p>
 <h2>What the rest is for</h2>
-<p class="k" style="margin-bottom:4pt">Our plan for December–March · estimates</p>
 {plan_rows}
-<p class="foot">Out of the €{GRANT:,} grant from the Tech Europe Foundation. The plan is our estimate and will move as the pilots start.</p>
+<p class="foot">Out of the €{GRANT:,} grant from the Tech Europe Foundation. How much each part takes depends on the pilots.</p>
 </section>'''
     intro = intro_detailed if detailed else intro_short
     html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -217,7 +218,7 @@ h1 {{ font-size: 25pt; font-weight: 600; letter-spacing: -.6pt; line-height: 1.1
 .gspent {{ position: absolute; left: 0; top: 0; height: 46pt; background: #a2311e; display: flex; align-items: center; justify-content: center }}
 .gspent p {{ font-size: 15pt; font-weight: 700; color: #fff }}
 .gleft {{ font-size: 18pt; font-weight: 700; letter-spacing: -.3pt; color: #352b28; margin-right: 16pt }}
-.pl {{ display: grid; grid-template-columns: 78pt 1fr; gap: 14pt; align-items: baseline; padding: 11pt 0; border-bottom: .8pt solid #e2dbcc }}
+.pl {{ display: grid; grid-template-columns: 30pt 1fr; gap: 14pt; align-items: baseline; padding: 11pt 0; border-bottom: .8pt solid #e2dbcc }}
 .pl-a {{ font-size: 21pt; font-weight: 700; letter-spacing: -.5pt; color: #a2311e }}
 .pl-t {{ font-size: 13pt; font-weight: 600; color: #352b28; margin-bottom: 2pt }}
 h2 {{ font-size: 12pt; font-weight: 600; color: #352b28; margin: 18pt 0 6pt }}

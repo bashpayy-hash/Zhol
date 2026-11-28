@@ -444,20 +444,20 @@ pages.append(page("", f"""
 
 # 19 spent so far
 pages.append(page("", f"""
-{head("Spent so far · September–November 2026", "About €520–540 in three months, all on software.")}
+{head("Spent so far · up to November 2026", "About €700–740, all on software.")}
 <div class="row">
 <div class="grow">
 <table class="t">
 <tr><th>Service</th><th>What for</th><th class="num">Paid</th></tr>
-<tr><td>Claude</td><td>Building the product, research, letters</td><td class="num">€125.83</td></tr>
+<tr><td>Claude</td><td>Building the product, research, letters; one yearly plan</td><td class="num">€125.83 + $212.00</td></tr>
 <tr><td>ChatGPT</td><td>Research and checks</td><td class="num">€103.00</td></tr>
 <tr><td>Higgsfield</td><td>Zholdas illustrations and scenes</td><td class="num">$258.00</td></tr>
 <tr><td>Netlify</td><td>Site and radar hosting</td><td class="num">$77.98</td></tr>
-<tr class="hl"><td>Total</td><td>three months of software</td><td class="num">≈ €520–540</td></tr>
+<tr class="hl"><td>Total</td><td>software only</td><td class="num">≈ €700–740</td></tr>
 </table>
 <p class="note" style="margin-top:16px">The euro total depends on the dollar rate on each payment day.</p>
 </div>
-<div class="panel" style="width:520px;flex:none"><p class="k">No other costs</p><p class="sm">No salaries, no office, no paid advertising.</p><p class="k" style="margin-top:12px">Gaps in the receipts</p><p class="sm">Missing: Netlify invoices 1, 3 and 9, the first Higgsfield invoice, Claude’s October document. Four documents are invoices, not receipts. Netlify includes $14.99 for another project’s domain. A March Claude receipt from another account is left out.</p></div>
+<div class="panel" style="width:520px;flex:none"><p class="k">No other costs</p><p class="sm">No salaries, no office, no paid advertising.</p><p class="k" style="margin-top:12px">Gaps in the receipts</p><p class="sm">Missing: Netlify invoices 1, 3 and 9, the first Higgsfield invoice, Claude’s October document. Four documents are invoices, not receipts. Netlify includes $14.99 for another project’s domain. The yearly Claude plan of March 2026 covers the project months and is counted.</p></div>
 </div>
 """, "spent"))
 
