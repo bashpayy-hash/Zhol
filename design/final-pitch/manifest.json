@@ -226,11 +226,18 @@
    "how": "node design/final-pitch/screens.js writes gmaps2.png (300x400 at 3x) and zhol2.png (360x300 at 3x); it reads gmaps.svg (design/final-pitch/google-maps-icon.svg) and zhol-logo.png from its own folder. python3 design/final-pitch/put_screen.py <scene.png> <screen.png> <seed x> <seed y> <out.png>, the seed is a point inside the blank screen (worker 580,1510; Zholdas 1320,1480 in the 2048 px edited images)."
   },
   "prize-train.png": {
-   "slide": "11, if we win · €10,000 in six months, bottom strip",
+   "slide": "not used since 28 Nov 2026 (the owner: «слишком по детский»; replaced by prize-bridge.png)",
    "higgsfield_image_job": "5ba015ae-5d40-41d8-874c-01d5f6fb22a7",
    "alt_job": "38fcc150-edd5-4308-b570-82454ac3d739 (smaller train, platform with a bench; not used)",
    "scene": "Workshop 3 felt style; a freight train of four wagons runs to the right toward a small haulage yard with a green flag on a hill (the first paying offices); the wagons carry a toy truck, a telephone, a radar dish and a padlock (carriers, native sales, service, security), each with a heap of gold coins; Zholdas pours a sack of coins into the first wagon. The strip runs off the left, right and bottom edges.",
    "processing": "gpt_image_2_6, transparent, 21:9, 2k; stray specks removed, empty sky cut (top 336 px), 1920x583 on the slide; HTML badges 1–4 over the wagons at x 508/802/1071/1335 match the four cards, a green pill «June · first paying offices» under the yard"
+  },
+  "prize-bridge.png": {
+   "slide": "11, if we win · €10,000 in six months, bottom strip",
+   "higgsfield_image_job": "b0451c64-952a-46a5-8a81-5bb6a1d81705",
+   "scene": "Workshop 3 felt style; Zholdas kneels at the end of a small wooden footbridge over a river and lays its fourth plank; the planks are brick red, espresso, sage and ochre (meeting carriers, native sales, service, security); a road comes in from the left edge, and on the far bank a haulage yard with a warehouse and two trucks (the first paying offices). The strip runs off the left, right and bottom edges.",
+   "processing": "gpt_image_2_6, transparent, 21:9, 2k; stray specks removed, empty sky cut, 2688x706 here, 1920x504 on the slide; the four card labels carry a small bar in the colour of their plank (#b3604f, #6b5046, #a29a72, #cc9b62); a green pill «June · first paying offices» above the warehouse",
+   "options": "prize-options.jpg, the sheet shown to the owner on 28 Nov 2026: A container train, the seal checked (job 5b4b926a-e739-4172-a295-8f3f4873718d); B container train with a terminal (5309e698-d428-4b07-ad25-39303c6b56c4); C this bridge; D ferry loaded with four containers (993daf5e-2c52-4951-868a-b261ba620c75); E road with four stops to the yard (ac0428e2-c5ba-465a-90e7-5f239a027b5b). Only C is kept as a file; the others can be downloaded again by job id."
   }
  },
  "google_maps_icon": {
