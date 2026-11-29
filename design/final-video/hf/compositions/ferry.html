@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #ferry-cam { position: absolute; inset: 0; }
+    #ferry-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="ferry" data-width="1920" data-height="1080">
+    <div id="ferry-cam" class="cam"><img id="ferry-img" class="clip" data-start="0" data-duration="5" src="assets/04-ferry-held.jpg" alt=""></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ferry-cam", { scale: 1.09, x: 42 }, { scale: 1.09, x: -42, duration: 5, ease: "power2.inOut" }, 0);
+    window.__timelines["ferry"] = tl;
+  </script>
+</template>

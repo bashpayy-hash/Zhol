@@ -13,3 +13,6 @@ node_modules/
 outreach/private/
 *.egg-info/
 /*.png
+
+# HyperFrames working files: snapshots, render cache, edit history (design/final-video/hf)
+design/final-video/hf/.hyperframes/

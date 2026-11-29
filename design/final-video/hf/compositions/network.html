@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #network-cam { position: absolute; inset: 0; }
+    #network-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="network" data-width="1920" data-height="1080">
+    <div id="network-cam" class="cam"><img id="network-img" class="clip" data-start="0" data-duration="7" src="assets/08-network.jpg" alt=""></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#network-cam", { scale: 1.09, x: -42 }, { scale: 1.09, x: 42, duration: 7, ease: "power2.inOut" }, 0);
+    window.__timelines["network"] = tl;
+  </script>
+</template>

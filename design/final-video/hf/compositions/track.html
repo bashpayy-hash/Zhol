@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #track-cam { position: absolute; inset: 0; }
+    #track-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="track" data-width="1920" data-height="1080">
+    <div id="track-cam" class="cam"><img id="track-img" class="clip" data-start="0" data-duration="3" src="assets/07-building-the-line.jpg" alt=""></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#track-cam", { scale: 1.09, x: 42 }, { scale: 1.09, x: -42, duration: 3, ease: "power2.inOut" }, 0);
+    window.__timelines["track"] = tl;
+  </script>
+</template>
