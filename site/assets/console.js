@@ -22,7 +22,7 @@
   const day = s => new Date(s + "T12:00:00").toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" });
   const when = s => new Date(s).toLocaleString(LOC, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
   const hhmm = s => new Date(s).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
-  const arrow = x => x ? x.replace(" -> ", " – ") : x;
+  const arrow = x => x ? x.replace(" -> ", "\u00a0– ") : x;   // the dash stays at the end of a line, never starts one
   const MODE = { rail: T("Rail", "Ferrovia"), sea: T("Sea and ports", "Mare e porti"), air: T("Air", "Aereo"), all: T("All transport", "Tutti i trasporti") };
   const RADAR = IT ? "/it/radar" : "/radar";
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -121,7 +121,7 @@
       box.append(nums);
       const best = el("p", "rc-best");
       const via = arrow((IT && im.plan.via_it) || im.plan.via);
-      best.append(el("b", null, T("Best plan: ", "Piano migliore: ")), document.createTextNode(((IT && im.plan.it) || im.plan.en) + (via ? " · " + via : "")));
+      best.append(el("b", null, T("Best plan: ", "Piano migliore: ")), document.createTextNode((((IT && im.plan.it) || im.plan.en) + (via ? " · " + via : "")).replace(/\([^)]{1,18}\)/g, d => d.replace(/ /g, "\u00a0")).replace(/\b[A-Za-zà-ü]{3} \d{1,2} [A-Za-zà-ü]{3}(?: \d{1,2}:\d{2})?/g, d => d.replace(/ /g, "\u00a0"))));
       box.append(best);
       const ld = im.lead;
       if (ld && ld.decide_by && ahead(ld.decide_by)) {

@@ -2312,3 +2312,25 @@ dialog.ex.closing::backdrop { animation: sheet-fade 300ms var(--ease-color) reve
 .what-card > .kicker { align-self: flex-start; padding: 6px 14px; border-radius: var(--r-pill); background: var(--red); color: #fff; font-size: clamp(18px, 1.7vw, 21px); }
 .what-card:nth-child(2) > .kicker { background: var(--espresso); color: #fff; }
 .what-card:nth-child(3) > .kicker { background: #2f6b4a; color: #fff; }
+
+/* Even text on phones and tablets (owner, 29 Nov 2026: «на мобильной версии чуть-чуть есть неровности… где-то текст
+   неровный»). Paragraphs never end on one lonely word; short labels split into even lines. */
+p, li, dd, dt, figcaption, blockquote, label, legend { text-wrap: pretty; }
+.kicker, .badges b, .badges span, .bento-num { text-wrap: balance; }
+/* the whole tile is the tap target, so a one-line title no longer sits in a 44 px box with air above and below */
+.blocks.tiles-mode .block-q, .blocks.tiles-mode .block.bento-b .block-q { min-height: 0; align-items: flex-start; }
+/* badges: the title starts on the same line in every badge of a row */
+.badges li { justify-content: flex-start; }
+/* consent: the box sits on the first line of its text */
+.asst-check { align-items: flex-start; }
+.asst-check input { flex: none; margin-top: 2px; }
+/* Google Maps and zhol side by side: each row starts at the same height in both columns */
+.vsm { grid-template-rows: repeat(11, auto); }
+.vsm-col { display: grid; grid-row: span 11; grid-template-rows: subgrid; align-content: start; }
+.vsm dl { display: contents; }
+@media (max-width: 760px) {
+  /* centred lines look ragged on a phone: the heading and the note start on the left like every other section */
+  .vsm-head { align-items: flex-start; text-align: left; }
+  .vsm-note { text-align: left; }
+}
+.vsm, .vsm-col { row-gap: 0; }
