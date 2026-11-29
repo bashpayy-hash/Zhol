@@ -7,6 +7,20 @@
 
 ## Решения
 
+### 29 ноября 2026 · Видео: сначала почему, потом мягкая просьба; Бреннер объясняем
+
+> «эти… спрашивать, типа give me like a place, вот так вот в лоб. Like we have to show why they have to before we
+> actually… articulate that… и типа от Brenner, не все знают, что такое Brenner, скажи… one of the main… in the
+> Alps»
+
+Широко: конец видео теперь объясняет, зачем нам сцена, и только потом приглашает. Детали (`docs/26-final-video.md`):
+- **Почему:** «Every carrier who joins makes the warnings earlier for everyone. That is why the stage matters: the more
+  people hear about zhol, the better it works.»
+- **Просьба мягче:** «I’m Alikhan, zhol means road, and on the seventeenth, me and my team want to show you it working,
+  live.»
+- **Бреннер:** «the Brenner Pass, one of the busiest crossings in the Alps».
+- **Чтобы уложиться в минуту,** часть про сайт сжата в одну фразу.
+
 ### 29 ноября 2026 · Просьба в видео: «me and my team»
 
 > «с просьбой скажи me and my team»

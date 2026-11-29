@@ -41,16 +41,23 @@
 
 **Коротко.** Концепт не объясняем заново — его объясняет колода. Видео: живая проблема (Сицилия) → почему Европа
 (размером с США или Китай, но десятки стран) → что **уже работает** на сайте, на живых примерах → дальше **сеть и
-WhatsApp**. В кадре только Алихан, в начале и в конце. Около 140–155 слов.
+WhatsApp**. В кадре только Алихан, в начале и в конце. Около 155–160 слов: в спокойном темпе это чуть больше минуты, поэтому говорить живо; если не укладываетесь — убрать «Not in some distant desert» и «holidays».
 
 | Часть | Говорит Алихан | Что будет на экране (делаем позже) |
 |---|---|---|
-| Сицилия, ~10 с | «When I was in Sicily, in *[город]*, there was no water. Not in some distant desert: on an island millions of tourists visit every year.» | Алихан в кадре |
+| Сицилия, ~9 с | «When I was in Sicily, in *[город]*, there was no water. Not in some distant desert: on an island millions of tourists visit.» | Алихан в кадре |
 | (по желанию) ~5 с | «In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”» | Цитата карточкой с источником: Il Post, 21 Oct 2026 |
 | Европа, ~8 с | «Europe is the size of the US or China, but it is split into dozens of countries, each with its own rules, holidays and strikes.» | США, Китай и Европа в одном масштабе по Natural Earth: США и Китай одним цветом, Европа — десятками |
-| Что уже работает, ~17 с | «So we built zhol, and it already works. Today it shows a general strike in Italy this Friday. It reads the operators’ own pages, like Trenitalia and the Fréjus tunnel, not just the news. And anyone can tell it what they saw, in their own words.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
-| Сеть и WhatsApp, ~13 с | «Next comes the network. A driver stuck at the Brenner sends one WhatsApp. Once a second office confirms it, every office with trucks on that road gets one message, before they leave.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
-| Просьба, ~7 с | «I’m Alikhan. Zhol means road. Give me and my team the stage on the seventeenth.» | Алихан в кадре, подпись с именем, zhol.live |
+| Что уже работает, ~13 с | «So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and anyone can tell it what they saw.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
+| Сеть и WhatsApp, ~14 с | «Next comes the network. A driver stuck at the Brenner Pass, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
+| Почему сцена, ~10 с | «Every carrier who joins makes the warnings earlier for everyone. That is why the stage matters: the more people hear about zhol, the better it works.» | Карта: от одного офиса сообщения расходятся ко всё большему числу офисов |
+| Просьба, ~7 с | «I’m Alikhan, zhol means road, and on the seventeenth, me and my team want to show you it working, live.» | Алихан в кадре, подпись с именем, zhol.live |
+
+**Почему просьба в конце мягкая** (владелец, 29 ноября: «в лоб… give me like a place… we have to show why they have
+to before we actually… articulate that»): сначала причина — сеть становится лучше с каждым, кто о ней узнал, поэтому
+нам важна сцена; потом приглашение показать вживую, а не «дайте место». **Бреннер** объясняем словами (владелец:
+«не все знают, что такое Brenner»): «one of the busiest crossings in the Alps» — это правда, по Бреннеру идёт больше
+всего грузовиков через Альпы.
 
 **Что из этого правда сегодня (проверено 29 ноября):**
 - **Забастовка на радаре** — «Fri 4 Dec · General strike in Italy · All transport · 76%» на zhol.live. В день съёмки
