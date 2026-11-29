@@ -45,21 +45,24 @@ DOCS = [
     ("Higgsfield", "2026-10-10", "Invoice", "HFZOMIWF-0002", "USD", 129.00, "Ultra plan, 9 Oct – 9 Nov", "invoice", "invoice-in_1UOkcs"),
     ("Claude", "2026-11-02", "Receipt", "2241-7177-5664", "EUR", 85.57, "Claude Max, 2 Nov – 2 Dec", "", "Receipt-2241-7177-5664"),
     ("Netlify", "2026-11-02", "Receipt", "JKFHHL-00006", "USD", 5.00, "500 build credits", "", "receipt-2026-11-02"),
-    ("Netlify", "2026-11-06", "Receipt", "JKFHHL-00007", "USD", 14.99, "Domain iitaly.net, to Nov 2027", "other", "receipt-2026-11-06"),
+    ("Netlify", "2026-11-06", "Receipt", "JKFHHL-00007", "USD", 14.99, "Domain iitaly.net, to Nov 2027", "out", "receipt-2026-11-06"),   # another project: not counted, not uploaded (owner, 29 Nov 2026)
     ("Netlify", "2026-11-07", "Receipt", "JKFHHL-00008", "USD", 9.00, "Monthly plan, 6 Nov – 5 Dec", "", "receipt-2026-11-07"),
     ("Netlify", "2026-11-08", "Receipt", "JKFHHL-00010", "USD", 5.99, "Domain zhol.live, to Nov 2027", "", "receipt-2026-11-08"),
     ("Higgsfield", "2026-11-09", "Invoice", "HFZOMIWF-0003", "USD", 129.00, "Ultra plan, 9 Nov – 9 Dec", "invoice", "invoice-in_1UZzPE"),
     ("Netlify", "2026-11-10", "Receipt", "JKFHHL-00011", "USD", 10.00, "1,000 build credits", "", "receipt-2026-11-10"),
     ("Netlify", "2026-11-13", "Receipt", "JKFHHL-00012", "USD", 10.00, "1,000 build credits", "", "receipt-2026-11-13"),
+    # uploaded on 29 Nov 2026 (owner: «а вот эти ресипты были использованы?»)
+    ("Netlify", "2026-11-15", "Receipt", "JKFHHL-00013", "USD", 10.00, "1,000 build credits", "", "receipt-2026-11-15"),
+    ("Netlify", "2026-11-20", "Receipt", "JKFHHL-00014", "USD", 20.00, "Base plan, 20 Nov – 19 Dec, 3,000 credits a month", "", "receipt-2026-11-20"),
 ]
 USE = {"Claude": "Building the product, research, letters", "ChatGPT": "Research and checks",
        "Higgsfield": "Zholdas illustrations and scenes", "Netlify": "Site and radar hosting"}
-USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, two domains (zhol.live and another project's)")
+USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, the full plan from 20 Nov, the zhol.live domain")
 
 # the short page: the grant, what is spent (rounded, the dollar part depends on the rate) and what the rest is for.
 # Owner, 28 Nov 2026: the yearly Claude plan counts too («туда тоже инклюдни»), and no amounts for the rest
 # («не развивай на то… насколько уйдет, мы же этого не знаем… meeting in person, expanding our team»).
-GRANT, SPENT = 2000, 720                       # euros; the grant is the TEF evidence budget
+GRANT, SPENT = 2000, 740                       # euros; the grant is the TEF evidence budget (17 counted, 29 Nov 2026)
 PLAN = [   # in this order (owner, 28 Nov 2026: «в декабре планируется потратить и на Хиксфилд, и на Клод… контакт… хостинг… WhatsApp… реклама»)
     ("December: Claude and Higgsfield", "The same two tools for one more month: building the product and Zholdas's scenes."),
     ("Meeting carriers in person", "Visits to traffic offices in Northern Italy, their associations and a logistics fair."),
