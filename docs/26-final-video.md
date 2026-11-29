@@ -31,47 +31,45 @@
   экспертом хотя бы один раз, чтобы доказать компаниям, что их данные в сохранности, €1 500. Цель — первые платящие
   офисы к июню (владелец, 29 ноября).
 
-## Видео: сценарий на 60 секунд
+## Видео: сценарий на 60 секунд — версия 3 (только текст; кадры и монтаж — когда владелец скажет)
 
-> «в видео буду только я… сделай это такой более динамичным… ты повторяешь в сценарии то, что было в питче, а там
-> говорится, что… не рекомендуется повторять… нужно говорить более про будущие планы, более детальнее» (владелец,
-> 29 ноября 2026)
->
-> Раньше: «снимать придется только в кабинете, так что начну с лица и продолж[у] иллюстрациями»; «Europe is a nice
-> place… US is as big as Europe, China is as big as Europe…»; «когда я был на Сицилии, там не было воды».
+> «пока что подожди с переделкой видоса… мы заново объясняем концепт, хотя он вроде бы понятен… нужно описать
+> проблему… US and China slice with Europe… мы начинаем с Сицилии. Мы показываем real life problem… in a touristy
+> place, in… one of the biggest cities in Italy… then… what exactly does a WhatsApp and… focus on the network… we
+> should focus more on the website, show exactly what it is… нужно сказать то, что не было сказано, то, что вот
+> что-то делается, что-то работает» (владелец, 29 ноября 2026)
 
-**Коротко.** В кадре только Алихан, в начале и в конце, в кабинете. Середина — быстрые кадры под его голос: карта,
-сайт, а дальше главное — что будет дальше, по шагам: «This winter», «By spring», «Then», «One day». Из колоды не
-повторяем ни цифр (24 дня, 4 из 5, рынок, цены, суммы €10 000, «15 офисов к концу 2027»), ни устройства сети.
-Колода говорит «что и сколько», видео — «что я буду делать и куда мы идём».
+**Коротко.** Концепт не объясняем заново — его объясняет колода. Видео: живая проблема (Сицилия) → почему Европа
+(размером с США или Китай, но десятки стран) → что **уже работает** на сайте, на живых примерах → дальше **сеть и
+WhatsApp**. В кадре только Алихан, в начале и в конце. Около 140–155 слов.
 
-Около 150 слов, своим голосом, по-английски. Проект — `design/final-video/hf/` (HyperFrames), субтитры —
-`design/final-video/zhol-video.srt`.
-
-| Время | На экране | Говорит Алихан |
+| Часть | Говорит Алихан | Что будет на экране (делаем позже) |
 |---|---|---|
-| 0:00–0:07 | **Алихан в кадре**, кабинет | «When I was in Sicily, there was no water. *[одна фраза — что видел сам]*.» |
-| 0:07–0:15 | Карта Европы собирается по странам, загораются переходы | «Europe is the size of the US or China, but split into dozens of countries with their own rules and strikes.» |
-| 0:15–0:20 | Три экрана zhol.live, быстрые смены | «So my team and I built a radar that sees it coming. It is already live.» |
-| 0:20–0:22 | Крупно: «Here is what’s next.» | «Here is what’s next.» |
-| 0:22–0:29 | «This winter» на весь экран → Жолдас на велосипеде | «This winter, I go office by office along the Brenner and Fréjus roads, next to the people who plan the trucks.» |
-| 0:29–0:35 | «By spring» → телефон, приходит сообщение zhol в WhatsApp (пример) | «By spring, their first warning arrives as one WhatsApp: what is coming, what it costs, and what to do.» |
-| 0:35–0:41 | «Then» → Италия загорается, потом страны вокруг одна за другой | «Then Austria, Germany and the rest of Europe, by road, rail and sea.» |
-| 0:41–0:47 | «One day» → Жолдас на горной дороге | «One day, checking zhol before a shipment should feel as normal as checking the weather before a trip.» |
-| 0:47–0:57 | **Алихан в кадре**, подпись «Alikhan · Founder, zhol» | «I’m Alikhan, from Kazakhstan, and zhol means road. Give us the stage on the seventeenth, and I’ll show you what’s coming next week.» |
-| 0:57–1:00 | zhol, три функции, zhol.live, Жолдас у виноградника | — |
+| Сицилия, ~10 с | «When I was in Sicily, in *[город]*, there was no water. Not in some distant desert: on an island millions of tourists visit every year.» | Алихан в кадре |
+| (по желанию) ~5 с | «In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”» | Цитата карточкой с источником: Il Post, 21 Oct 2026 |
+| Европа, ~8 с | «Europe is the size of the US or China, but it is split into dozens of countries, each with its own rules, holidays and strikes.» | США, Китай и Европа в одном масштабе по Natural Earth: США и Китай одним цветом, Европа — десятками |
+| Что уже работает, ~17 с | «So we built zhol, and it already works. Today it shows a general strike in Italy this Friday. It reads the operators’ own pages, like Trenitalia and the Fréjus tunnel, not just the news. And anyone can tell it what they saw, in their own words.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
+| Сеть и WhatsApp, ~13 с | «Next comes the network. A driver stuck at the Brenner sends one WhatsApp. Once a second office confirms it, every office with trucks on that road gets one message, before they leave.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
+| Просьба, ~7 с | «I’m Alikhan. Zhol means road. Give us the stage on the seventeenth.» | Алихан в кадре, подпись с именем, zhol.live |
 
-- **История с Сицилии — только то, что было на самом деле.** Среднюю фразу говорите своими словами. Засуху с
-  перевозками не связываем, если связи не было.
-- **Цифры сверены:** Европа как континент — около 10 млн км², США — 9,8, Китай — 9,6. Австралию (7,7) не называем.
-  Что США и Китай «лучше управляют логистикой», не говорим: проверить нечем.
-- **Планы — те же, что в колоде и в бизнес-плане**, только словами и от первого лица: зимой — встречи в компаниях на
-  трассах Бреннер и Фрежюс, к весне — первые предупреждения в WhatsApp, дальше — Австрия, Германия и остальная Европа.
-  «One day» — мечта словами, без сроков («Скромно», CLAUDE.md).
-- **Кабинет:** лицо к окну, телефон на уровне глаз, горизонтально, 1080p, микрофон ближе ко рту, по 2–3 дубля каждой
-  фразы. Середину начитать тем же телефоном в тихой комнате — одним файлом или по фразам.
-- **Чего не делаем:** голос ИИ, музыка от ИИ, пересказ слайдов. Не говорим «накануне вечером».
-- **Если не укладываетесь:** убрать «It is already live».
+**Что из этого правда сегодня (проверено 29 ноября):**
+- **Забастовка на радаре** — «Fri 4 Dec · General strike in Italy · All transport · 76%» на zhol.live. В день съёмки
+  назвать то, что радар показывает в этот день.
+- **Страницы операторов** — агент читает страницы Trenitalia, тоннелей Монблан и Фрежюс и дозирования в Тироле; 29
+  ноября со страницы Trenitalia на радар попали 2 события.
+- **«Tell the radar»** — на сайте можно написать своими словами или приложить документ; Жолдас, наш помощник, читает и
+  показывает, что понял; на радар событие попадает, когда его подтвердит второй офис или наша команда.
+- **WhatsApp** — подписка на маршруты уже открыта; рассылка только проверенных событий — следующий шаг, поэтому про
+  сеть говорим «Next comes».
+
+**Чего в видео нет:** цифр колоды (24 дня, 4 из 5, рынок, цены, €10 000, 15 офисов), устройства zhol «оценивает /
+предупреждает / обновляет» заново, голоса ИИ, «накануне вечером».
+- **Сицилия:** «one of Italy’s biggest cities» говорить, только если это Палермо или Катания. Засуху с перевозками не
+  связываем; связь с перевозками даёт строка про Витторию (источник есть на сайте, страница story).
+- **Европа:** континент ≈ 10 млн км², США 9,8, Китай 9,6 — «the size of the US or China» верно; Австралию не называем.
+
+Предыдущая версия (по шагам «This winter / By spring / Then / One day») собрана в `design/final-video/hf/`; её не
+переделываем, пока владелец не скажет.
 
 ## Чем монтировать (проверено 29 ноября 2026)
 
