@@ -264,7 +264,7 @@
    "processing": "transparent PNG 1000x629, shown at 1150x723 from the bottom-right corner"
   },
   "problem-rola.jpg": {
-   "slide": "2, the problem and what zhol does (since 29 Nov 2026)",
+   "slide": "replaced on 30 Nov 2026 by problem-rola-strap.jpg (the owner: «поза… какая-то awkward»)",
    "higgsfield_image_job": "168213bc-2f9d-40f3-8b5c-bb886d43a92a",
    "scene": "photo of a plush toy in a realistic Alpine miniature: high on the mountainside a pass road closed by a barrier, a queue of trucks stands in light snow under a dark cloud; down in the sunny valley at a rail terminal trucks drive up a ramp onto the flat wagons of a freight train; Zholdas on the platform waves the next truck on like a ground marshal",
    "settings": "gpt_image_2_6, high, 2k, 16:9, both references; the prompt asks for a real photo of a plush toy in a miniature diorama, natural light, not a children's book",
@@ -286,6 +286,18 @@
    "slide": "not used, kept as an option",
    "higgsfield_image_job": "3fc7d7dc-0353-4c2f-8a14-3b07d5aa6519",
    "scene": "the same prompt; both look toward the viewer"
+  },
+  "problem-rola-strap.jpg": {
+   "slide": "2, the problem (since 30 Nov 2026)",
+   "higgsfield_image_job": "29c70def-0d07-4336-b486-18a4d130d54c",
+   "scene": "the same Alpine rail terminal and closed pass as problem-rola.jpg; Zholdas, side-on, pulls a yellow ratchet strap tight to tie a truck wheel down to its wagon, looking at the strap",
+   "settings": "gpt_image_2_6, high, 2k, 16:9; references: problem-rola.jpg (job 168213bc) and both mascot references; the prompt keeps the scene and changes only the pose",
+   "processing": "2688x1520 resized to 1920x1080 JPEG q88; full-bleed, paper veil and text on the left"
+  },
+  "problem-rola-strap-alt.jpg": {
+   "slide": "not used, kept as an option",
+   "higgsfield_image_job": "da7c4abd-73c0-4cf2-8dbe-8d90a7e8b978",
+   "scene": "the same; Zholdas further right, looking toward the viewer"
   }
  },
  "google_maps_icon": {

@@ -162,7 +162,7 @@ pages.append(page("", f"""
 <div class="stat"><p class="k">World · TAM, estimate</p><p class="mid">≈ €2bn</p><p class="sm">Europe ≈ €230M: 6.2M EU trucks × 24.6% on international work × €144 a year. That is 16% of Europe’s transport software spend; the same share of ≈ €13.5bn worldwide gives €1.6–2.6bn</p></div>
 <div class="stat"><p class="k">From Italy · SAM</p><p class="mid">€18.6M</p><p class="sm">26,260 hauliers with 6–100 vehicles (national register, March 2025) × 1 in 5 with weekly lanes abroad, plus ≈800 forwarders: 6,050 offices × €3,080</p></div>
 <div class="stat"><p class="k">Beachhead</p><p class="mid">≈ 2,350</p><p class="sm">offices in Lombardy, Veneto, Emilia-Romagna, Piemonte and Trentino-Alto Adige; range 1,170–3,500 at 10–30%</p></div>
-<div class="stat"><p class="k">First 12 months · target</p><p class="mid mid red">30 offices</p><p class="sm">paying by the end of 2027, about €80k a year: 1 in 200 of the offices we can serve</p></div>
+<div class="stat"><p class="k">First 12 months · target</p><p class="mid mid red">30 offices</p><p class="sm">paying by the end of 2027: 1 in 200 of the offices we can serve</p></div>
 </div>
 <div class="panel sage"><p class="txt"><b>The weakest number is ours:</b> that 1 in 5 small firms has weekly lanes abroad. Interviews test it first. Europe’s transport software market is about €1.4bn (Berg Insight, 2025); the world figure assumes carriers elsewhere spend the same share on this layer.</p></div>
 """, "market"))
