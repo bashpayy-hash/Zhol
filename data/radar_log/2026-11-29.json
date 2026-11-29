@@ -1,8 +1,8 @@
 {
  "date": "2026-11-29",
- "built_at": "2026-11-29T03:27+01:00",
+ "built_at": "2026-11-29T05:18+01:00",
  "reader": "heuristic",
- "articles_read": 769,
+ "articles_read": 720,
  "items": [
   {
    "key": "ban|AT,IT|2026-12-08",
@@ -275,6 +275,21 @@
    "decide_h": 5.0
   },
   {
+   "key": "blockade|FR|undated",
+   "id": "b03a3eee5d",
+   "group": "news",
+   "kind": "blockade",
+   "title": "Possible blockade in France",
+   "start": null,
+   "end": null,
+   "p": 0.253,
+   "stage": "threat",
+   "basis": "news",
+   "first_published": "2026-11-26",
+   "outlets": 5,
+   "decide_h": null
+  },
+  {
    "key": "closure|IT|undated",
    "id": "89fb54c2cd",
    "group": "news",
@@ -282,10 +297,10 @@
    "title": "Possible closure in Italy",
    "start": null,
    "end": null,
-   "p": 0.297,
+   "p": 0.22,
    "stage": "threat",
    "basis": "news",
-   "first_published": "2026-11-15",
+   "first_published": "2026-11-04",
    "outlets": 5,
    "decide_h": null
   },
@@ -297,41 +312,11 @@
    "title": "Possible port or ferry strike in France",
    "start": null,
    "end": null,
-   "p": 0.283,
+   "p": 0.192,
    "stage": "threat",
    "basis": "news",
    "first_published": "2026-10-30",
    "outlets": 5,
-   "decide_h": null
-  },
-  {
-   "key": "blockade|FR|undated",
-   "id": "cfab18b05d",
-   "group": "news",
-   "kind": "blockade",
-   "title": "Possible blockade in France",
-   "start": null,
-   "end": null,
-   "p": 0.253,
-   "stage": "threat",
-   "basis": "news",
-   "first_published": "2026-11-25",
-   "outlets": 5,
-   "decide_h": null
-  },
-  {
-   "key": "strike|ES|2026-12-20",
-   "id": "8a1c8e6ebb",
-   "group": "news",
-   "kind": "strike",
-   "title": "Possible strike in Spain",
-   "start": "2026-12-20",
-   "end": "2026-12-24",
-   "p": 0.113,
-   "stage": "tension",
-   "basis": "news",
-   "first_published": "2026-11-24",
-   "outlets": 1,
    "decide_h": null
   },
   {
