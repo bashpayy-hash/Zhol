@@ -162,7 +162,7 @@ pages.append(page("", f"""
 <div class="stat"><p class="k">World · TAM, estimate</p><p class="mid">≈ €2bn</p><p class="sm">Europe ≈ €230M: 6.2M EU trucks × 24.6% on international work × €144 a year. That is 16% of Europe’s transport software spend; the same share of ≈ €13.5bn worldwide gives €1.6–2.6bn</p></div>
 <div class="stat"><p class="k">From Italy · SAM</p><p class="mid">€18.6M</p><p class="sm">26,260 hauliers with 6–100 vehicles (national register, March 2025) × 1 in 5 with weekly lanes abroad, plus ≈800 forwarders: 6,050 offices × €3,080</p></div>
 <div class="stat"><p class="k">Beachhead</p><p class="mid">≈ 2,350</p><p class="sm">offices in Lombardy, Veneto, Emilia-Romagna, Piemonte and Trentino-Alto Adige; range 1,170–3,500 at 10–30%</p></div>
-<div class="stat"><p class="k">First 12 months · target</p><p class="mid mid red">15 offices</p><p class="sm">paying by the end of 2027, about €35k a year: 1 in 400 of the offices we can serve</p></div>
+<div class="stat"><p class="k">First 12 months · target</p><p class="mid mid red">30 offices</p><p class="sm">paying by the end of 2027, about €80k a year: 1 in 200 of the offices we can serve</p></div>
 </div>
 <div class="panel sage"><p class="txt"><b>The weakest number is ours:</b> that 1 in 5 small firms has weekly lanes abroad. Interviews test it first. Europe’s transport software market is about €1.4bn (Berg Insight, 2025); the world figure assumes carriers elsewhere spend the same share on this layer.</p></div>
 """, "market"))
@@ -341,7 +341,7 @@ pages.append(page("", f"""
 <tr><th>When</th><th>Who</th><th class="num">A month</th></tr>
 <tr><td>2027</td><td>Part-time reviewer of events, ≈1 h a day</td><td class="num">in €900</td></tr>
 <tr><td>From Jul 2027</td><td>Founders’ stipends, each</td><td class="num">€1,000</td></tr>
-<tr><td>After the first 15 offices</td><td>Two Italian sales people, then an engineer</td><td class="num">after the pilots</td></tr>
+<tr><td>After the first 30 offices</td><td>Two Italian sales people, then an engineer</td><td class="num">after the pilots</td></tr>
 </table>
 <p class="sm" style="margin-top:14px;color:var(--muted)">We plan one year at a time: later hires are sized from what the pilots measure.</p>
 </div>
@@ -412,19 +412,19 @@ pages.append(page("", f"""
 <div style="width:1100px">
 <table class="t tight">
 <tr><th>2027</th><th class="num">Offices, end</th><th class="num">Revenue</th><th class="num">Costs</th><th class="num">Cash, end</th></tr>
-<tr><td>Jan–Mar</td><td class="num">4</td><td class="num">€1.4k</td><td class="num">€9.4k</td><td class="num">−€6.1k</td></tr>
-<tr><td>Apr–Jun</td><td class="num">8</td><td class="num">€3.3k</td><td class="num">€7.0k</td><td class="num">−€9.9k</td></tr>
-<tr><td>Jul–Sep</td><td class="num">12</td><td class="num">€5.2k</td><td class="num">€16.2k</td><td class="num">−€20.8k</td></tr>
-<tr class="hl"><td>Oct–Dec</td><td class="num">15</td><td class="num">€7.8k</td><td class="num">€16.3k</td><td class="num">−€29.2k</td></tr>
+<tr><td>Jan–Mar</td><td class="num">8</td><td class="num">€2.7k</td><td class="num">€12.1k</td><td class="num">−€7.4k</td></tr>
+<tr><td>Apr–Jun</td><td class="num">16</td><td class="num">€7.6k</td><td class="num">€9.8k</td><td class="num">−€9.7k</td></tr>
+<tr><td>Jul–Sep</td><td class="num">23</td><td class="num">€13.3k</td><td class="num">€19.1k</td><td class="num">−€15.5k</td></tr>
+<tr class="hl"><td>Oct–Dec</td><td class="num">30</td><td class="num">€18.5k</td><td class="num">€19.3k</td><td class="num">−€16.3k</td></tr>
 </table>
 </div>
 <div class="row" style="width:1180px">
 <div class="tile grow"><p class="k">1 · Carriers</p><p class="sm">Visits, associations and trade fairs to win the first offices.</p></div>
 <div class="tile grow"><p class="k">2 · Native sales</p><p class="sm">Italians whom carriers trust, in their language.</p></div>
-<div class="tile grow"><p class="k">3 · Service</p><p class="sm">The radar, a person’s check of alerts, hosting.</p></div>
+<div class="tile grow"><p class="k">3 · Platform</p><p class="sm">AI that reads every source, a person’s check.</p></div>
 <div class="tile grow"><p class="k">4 · Security</p><p class="sm">Specialists keep carriers’ shared data safe.</p></div>
 </div>
-<p class="note" style="width:1100px"><b>How much:</b> in the model, year one costs about €30k more than it earns. The real round is sized after the pilots.</p>
+<p class="note" style="width:1100px"><b>How much:</b> in the model, year one costs about €18k more than it earns. The real round is sized after the pilots.</p>
 """, "funding"))
 
 # 18 sensitivity
@@ -432,14 +432,14 @@ pages.append(page("", f"""
 {head("Financial plan · what if we are wrong", "In year one, offices won and the cost to win them matter most.")}
 <table class="t tight">
 <tr><th>Scenario, first 12 months</th><th class="num">Offices, end</th><th class="num">A year of revenue, end</th><th class="num">Costs</th><th class="num">Cash, end</th></tr>
-<tr class="hl"><td>Base case</td><td class="num">15</td><td class="num">€34.6k</td><td class="num">€48.9k</td><td class="num">−€29.2k</td></tr>
-<tr><td>Price −33%, €8 a vehicle</td><td class="num">15</td><td class="num">€29.5k</td><td class="num">€48.9k</td><td class="num">−€30.4k</td></tr>
-<tr><td>Price +25%, €15 a vehicle</td><td class="num">15</td><td class="num">€38.5k</td><td class="num">€48.9k</td><td class="num">−€28.4k</td></tr>
-<tr><td>Churn 4% a month</td><td class="num">15</td><td class="num">€34.6k</td><td class="num">€49.8k</td><td class="num">−€29.6k</td></tr>
-<tr><td>30% fewer offices</td><td class="num">10</td><td class="num">€19.2k</td><td class="num">€45.1k</td><td class="num">−€32.2k</td></tr>
-<tr><td>€1,200 to win an office</td><td class="num">15</td><td class="num">€34.6k</td><td class="num">€59.2k</td><td class="num">−€39.6k</td></tr>
+<tr class="hl"><td>Base case</td><td class="num">30</td><td class="num">€80.9k</td><td class="num">€60.4k</td><td class="num">−€16.3k</td></tr>
+<tr><td>Price −33%, €8 a vehicle</td><td class="num">30</td><td class="num">€60.3k</td><td class="num">€60.3k</td><td class="num">−€24.5k</td></tr>
+<tr><td>Price +25%, €15 a vehicle</td><td class="num">30</td><td class="num">€96.3k</td><td class="num">€60.4k</td><td class="num">−€10.1k</td></tr>
+<tr><td>Churn 4% a month</td><td class="num">30</td><td class="num">€80.9k</td><td class="num">€62.1k</td><td class="num">−€16.8k</td></tr>
+<tr><td>30% fewer offices</td><td class="num">21</td><td class="num">€53.1k</td><td class="num">€53.5k</td><td class="num">−€24.4k</td></tr>
+<tr><td>€1,200 to win an office</td><td class="num">30</td><td class="num">€80.9k</td><td class="num">€81.0k</td><td class="num">−€36.9k</td></tr>
 </table>
-<p class="txt">Winning fewer offices nearly halves the revenue; a doubled cost to win one adds <b>about €10k</b> to the year. So introductions and associations, which make an office cheaper to win, come first, and interviews test the price.</p>
+<p class="txt">Winning 30% fewer offices cuts a third of the revenue; a doubled cost to win one adds <b>about €20k</b> to the year. So introductions and associations, which make an office cheaper to win, come first, and interviews test the price.</p>
 """, "sensitivity"))
 
 # 19 spent so far
@@ -482,12 +482,12 @@ pages.append(page("", f"""
 def timeline_svg():
     items = [("Final TEF pitch", "the video, due 1 December", "2026-12-01", "2026-12-01", False),
              ("Alerts go out; beta opens", "WhatsApp line and email work on their own", "2026-12-01", "2027-01-31", False),
-             ("8 interviews and replays", "2 offices share a past month; we show what we’d flag", "2026-12-07", "2027-01-31", False),
-             ("2 live pilots", "≥80% of alerts useful; a check under 90 s an event", "2027-02-01", "2027-03-31", False),
-             ("First 2 paying offices", "founding price, case study, reference call", "2027-03-31", "2027-03-31", False),
+             ("30 interviews and replays", "offices share a past month; we show what we’d flag", "2026-12-07", "2027-02-28", False),
+             ("12 live pilots", "≥80% of alerts useful; a check under 90 s an event", "2027-02-01", "2027-03-31", False),
+             ("First 6 paying offices", "founding price, case study, reference call", "2027-03-31", "2027-03-31", False),
              ("First funding", "sized after the pilots; none raised so far", "2027-04-01", "2027-06-30", False),
              ("South–North and ferries", "blockades, ferries, the Strait of Messina", "2027-07-01", "2027-09-30", False),
-             ("15 paying offices", "the model’s target for 2027", "2027-12-31", "2027-12-31", True)]
+             ("30 paying offices", "the model’s target for 2027", "2027-12-31", "2027-12-31", True)]
     from datetime import date
     d = lambda s: date.fromisoformat(s).toordinal()
     lo, hi = d("2026-12-01"), d("2028-01-01")
@@ -528,7 +528,7 @@ def timeline_svg():
 
 
 pages.append(page("", f"""
-{head("Milestones · next 12 months", "Pilots first, then 15 paying offices in 2027.")}
+{head("Milestones · next 12 months", "Pilots first, then 30 paying offices in 2027.")}
 {timeline_svg()}
 """, "milestones"))
 

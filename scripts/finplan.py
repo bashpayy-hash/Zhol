@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSUMPTIONS = {
     "start": "2027-01",
     "months": 36,
-    "offices_end_of_year": {2027: 15, 2028: 80, 2029: 250},   # targets from the go-to-market plan
+    "offices_end_of_year": {2027: 30, 2028: 80, 2029: 250},   # targets from the go-to-market plan
     "churn_month": 0.025,
     "arpa_standard": 257.0,         # EUR a month per office: ~20 trucks at EUR 12, some on the performance plan
     "arpa_founding": 160.0,         # first 10 offices: EUR 8 per truck for their first 12 months
@@ -109,7 +109,7 @@ def run(a: dict) -> dict:
     need = int(math.ceil(max(0, -low["cash"]) * 1.25 / 5000.0) * 5000)
     end_2027 = next(r["cash"] for r in reversed(rows) if r["month"].startswith("2027"))
     first = int(math.ceil(max(0, -end_2027) * 1.25 / 5000.0) * 5000)
-    tranches = [{"when": "2027", "amount": first, "for": "pilots, the first 15 offices, founders' stipends from July"},
+    tranches = [{"when": "2027", "amount": first, "for": "pilots, the first 30 offices, founders' stipends from July"},
                 {"when": "early 2028", "amount": max(0, need - first), "for": "two Italian sales hires and the first engineer"}]
     years = {}
     for r in rows:

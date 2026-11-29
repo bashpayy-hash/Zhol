@@ -245,7 +245,7 @@
    "how": "Playwright through the session proxy, scrolled to the radar block; 2000x1333 JPEG on the slide, 1000 px in the light web PDF"
   },
   "problem-quay-flag.jpg": {
-   "slide": "2, the problem and what zhol does (since 29 Nov 2026)",
+   "slide": "retired on 29 Nov 2026, file removed (the owner: «слишком детская… более продуманный концепт»; «иллюстрация в самом конце довольно странная»)",
    "why": "owner, 29 Nov 2026: «если мы объединяем 2 слайда, то там, где он грустный, нужно как-то поменять коннотацию»",
    "higgsfield_image_job": "913fa37e-c3f6-4a44-8240-82df02263a1e",
    "scene": "Workshop 3 felt style; the same windy harbour quay, a felt ferry held at the pier with its ramp raised, felt waves, a wind sock stretched by the wind, trucks waiting in a row; Zholdas, calm and smiling, plants a small brick-red pennant flag between the quay stones by the road, a warning for the vehicles still on their way",
@@ -254,14 +254,38 @@
    "processing": "2688x1520 resized to 1920x1080 JPEG q88; full-bleed, the paper veil and the text on the left"
   },
   "problem-quay-flag-alt.jpg": {
-   "slide": "not used, kept as an option",
+   "slide": "retired on 29 Nov 2026, file removed (the owner: «слишком детская… более продуманный концепт»; «иллюстрация в самом конце довольно странная»)",
    "higgsfield_image_job": "44e2fd46-beb1-4ae4-95b2-218b462ba959",
    "scene": "the same prompt; a wider quay road, the ferry further back"
   },
   "network-mast.png": {
-   "slide": "10, the network, with the team in one line and the thanks (since 29 Nov 2026)",
+   "slide": "retired on 29 Nov 2026, file removed (the owner: «слишком детская… более продуманный концепт»; «иллюстрация в самом конце довольно странная»)",
    "scene": "a green hill in the bottom-right corner: Zholdas talks into a walkie-talkie next to a small wooden radio mast; below, a truck depot, a rail siding and a harbour, each building with the same little antenna",
    "processing": "transparent PNG 1000x629, shown at 1150x723 from the bottom-right corner"
+  },
+  "problem-rola.jpg": {
+   "slide": "2, the problem and what zhol does (since 29 Nov 2026)",
+   "higgsfield_image_job": "168213bc-2f9d-40f3-8b5c-bb886d43a92a",
+   "scene": "photo of a plush toy in a realistic Alpine miniature: high on the mountainside a pass road closed by a barrier, a queue of trucks stands in light snow under a dark cloud; down in the sunny valley at a rail terminal trucks drive up a ramp onto the flat wagons of a freight train; Zholdas on the platform waves the next truck on like a ground marshal",
+   "settings": "gpt_image_2_6, high, 2k, 16:9, both references; the prompt asks for a real photo of a plush toy in a miniature diorama, natural light, not a children's book",
+   "processing": "2688x1520 resized to 1920x1080 JPEG q88; full-bleed, paper veil and text on the left"
+  },
+  "problem-rola-alt.jpg": {
+   "slide": "not used, kept as an option",
+   "higgsfield_image_job": "ad881795-fc85-44a6-96c2-08fdc0a3df92",
+   "scene": "the same prompt; Zholdas closer and larger"
+  },
+  "network-restarea.jpg": {
+   "slide": "10, the network, with the team in one line and the thanks (since 29 Nov 2026)",
+   "higgsfield_image_job": "3e2b7d2a-dff6-4b51-8d47-412bbd24f198",
+   "scene": "photo of plush toys in a realistic miniature: a truck rest area on an Alpine motorway, trucks of different hauliers side by side; Zholdas holds a tablet low, its screen toward them, and a driver from another company (navy beanie, mustard work jacket) points at it, as if adding what he saw on the road; the motorway and a freight train run along the valley",
+   "settings": "gpt_image_2_6, high, 2k, 16:9, both references",
+   "processing": "2688x1520 resized to 1920x1080 JPEG q88; full-bleed, scene on the left, the paper veil and the text on the right"
+  },
+  "network-restarea-alt.jpg": {
+   "slide": "not used, kept as an option",
+   "higgsfield_image_job": "3fc7d7dc-0353-4c2f-8a14-3b07d5aa6519",
+   "scene": "the same prompt; both look toward the viewer"
   }
  },
  "google_maps_icon": {
