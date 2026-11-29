@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #open-cam { position: absolute; inset: 0; }
+    #open-v { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #open-card { position: absolute; inset: 0; background: #ded8cc; padding: 380px 140px 0; }
+    #open-card p { margin: 0; }
+    #open-card .k { font-size: 32px; font-weight: 700; color: #b3402c; }
+    #open-card .t { margin-top: 18px; font-size: 64px; font-weight: 700; color: #2b211c; letter-spacing: -0.02em; }
+    #open-card .s { margin-top: 22px; font-size: 32px; color: #7a6c62; }
+  </style>
+  <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
+    <div id="open-cam" class="clip" data-start="0" data-duration="7">
+      <div id="open-card"><p class="k">FILM THIS · YOUR CLIP GOES HERE</p><p class="t">Alikhan, on camera in the office: Sicily</p><p class="s">Face lit by the window, phone at eye level, landscape, 1080p.</p></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#open-cam", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.inOut" }, 3.50);
+    window.__timelines["open"] = tl;
+  </script>
+</template>

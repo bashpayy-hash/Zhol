@@ -1,46 +1,50 @@
-"""Writes the HyperFrames project of the one-minute TEF video (owner, 29 Nov 2026: «подключи Hyperframes»).
+"""Writes the HyperFrames project of the one-minute TEF video.
 
-Faces at the start and the end (placeholder cards until the team's clips arrive), the felt scenes, a Europe map drawn
-from our own data, three real screens of zhol.live and the English subtitles, in the zhol look: paper #f6f3ea, brick
-red, espresso, sage, Inter. Run from this folder: python3 build.py, then the HyperFrames check, snapshot and render.
-To put a filmed clip in, save it as assets/face-alikhan.mp4 or assets/face-team.mp4 and set FACE_CLIPS = True.
+Owner, 29 Nov 2026: «в видео буду только я… сделай это более динамичным… ты повторяешь в сценарии то, что было в
+питче… нужно говорить более про будущие планы, более детальнее». So: Alikhan alone on camera at the start and the end;
+in between short beats with whip cuts, full-screen words for each step of the plan («This winter», «By spring»,
+«Then», «One day»), the Europe map assembling and then lighting up from Italy outwards, three real screens of
+zhol.live, one WhatsApp arriving, and calm captions. The look is zhol: paper #f6f3ea, brick red, espresso, sage, Inter.
+The motion of the full-screen words, the arriving message and the name card follows the HyperFrames registry items
+caption-kinetic-slam, chat-message and lt-kicker-name, rebuilt in this style.
+
+Run from this folder: python3 build.py, then the HyperFrames check, snapshot and render. A filmed clip saved as
+assets/face-open.mp4 or assets/face-close.mp4 replaces its placeholder card on the next build.
 """
 import json
 import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FACE_CLIPS = os.path.exists(os.path.join(HERE, "assets", "face-alikhan.mp4"))
 GSAP = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>'
-PAPER, INK, RED, ESP, SAGE = "#f6f3ea", "#2b211c", "#b3402c", "#3a2b25", "#2f6b4a"
+PAPER, INK, RED, ESP, SAGE, MUTED = "#f6f3ea", "#2b211c", "#b3402c", "#3a2b25", "#2f6b4a", "#7a6c62"
 
-# id, start, duration, kind, source, the direction of the camera drift
+# id, start, duration, kind, options
 SCENES = [
-    ("face1", 0, 8, "face", "face-alikhan", 0),
-    ("europe", 8, 5, "still", "02-europe-road.jpg", 1),
-    ("map", 13, 7, "map", None, 0),
-    ("ferry", 20, 5, "still", "04-ferry-held.jpg", -1),
-    ("site", 25, 11, "site", None, 0),
-    ("bike", 36, 4, "still", "06-meeting-carriers.jpg", 1),
-    ("track", 40, 3, "still", "07-building-the-line.jpg", -1),
-    ("network", 43, 7, "still", "08-network.jpg", 1),
-    ("face3", 50, 7, "face", "face-team", 0),
-    ("end", 57, 3, "end", None, 0),
+    ("open", 0, 7, "face", {"clip": "face-open", "card": "Alikhan, on camera in the office: Sicily"}),
+    ("europe", 7, 8, "map", {}),
+    ("radar", 15, 5, "site", {}),
+    ("next", 20, 2, "words", {"words": ["Here is", "what’s next."]}),
+    ("winter", 22, 7, "still", {"img": "06-meeting-carriers.jpg", "dir": 1, "slam": "This winter", "chip": "This winter · in person"}),
+    ("spring", 29, 6, "chat", {"slam": "By spring"}),
+    ("then", 35, 6, "grow", {"slam": "Then"}),
+    ("oneday", 41, 6, "still", {"img": "02-europe-road.jpg", "dir": -1, "slam": "One day", "chip": "One day"}),
+    ("close", 47, 10, "face", {"clip": "face-close", "card": "Alikhan, on camera in the office: the ask", "name": True}),
+    ("end", 57, 3, "end", {}),
 ]
 TOTAL = 60
 
-# the spoken lines with their planned time (the voice is recorded later; then the groups follow the transcript)
+# the spoken lines with their planned time; once the voice is recorded the groups follow the real speech
 CUES = [
-    (0.4, 7.6, "When I was in Sicily, there was no water. [one line: what you saw]"),
-    (8.2, 12.8, "Europe has some of the happiest countries in the world."),
-    (13.2, 19.8, "But it is about the size of the US or China, split into dozens of countries with their own rules and strikes."),
-    (20.2, 24.8, "Freight loses time and money in between. Any help counts."),
-    (25.2, 26.8, "So we built zhol."),
-    (26.8, 35.8, "Its radar reads the news all day and tells the people who plan freight what can stop it, what it would cost, and by when to decide."),
-    (36.2, 39.8, "Next, we meet carriers in Northern Italy"),
-    (40.0, 42.8, "and open our WhatsApp line."),
-    (43.2, 49.8, "Then the rest of Europe: a network where every carrier that joins warns the others earlier, and keeps their data safe."),
-    (50.2, 56.8, "We are three friends from Kazakhstan, at Bocconi. Zhol means road. Give us the stage on the seventeenth."),
+    (0.4, 6.8, "When I was in Sicily, there was no water. [one line: what you saw]"),
+    (7.2, 14.8, "Europe is the size of the US or China, but split into dozens of countries with their own rules and strikes."),
+    (15.2, 19.8, "So my team and I built a radar that sees it coming. It is already live."),
+    (20.1, 21.9, "Here is what’s next."),
+    (22.2, 28.8, "This winter, I go office by office along the Brenner and Fréjus roads, next to the people who plan the trucks."),
+    (29.2, 34.8, "By spring, their first warning arrives as one WhatsApp: what is coming, what it costs, and what to do."),
+    (35.2, 40.8, "Then Austria, Germany and the rest of Europe, by road, rail and sea."),
+    (41.2, 46.8, "One day, checking zhol before a shipment should feel as normal as checking the weather before a trip."),
+    (47.3, 56.8, "I’m Alikhan, from Kazakhstan, and zhol means road. Give us the stage on the seventeenth, and I’ll show you what’s coming next week."),
 ]
 
 
@@ -62,55 +66,124 @@ def scene_file(sid, body, style, script):
 """
 
 
-def still(sid, dur, src, direction):
-    # a slow sideways camera move, easing both ways; the picture is a little larger than the frame so its edges never show
-    x0, x1 = -42 * direction, 42 * direction
-    body = f"""    <div id="{sid}-cam" class="cam"><img id="{sid}-img" class="clip" data-start="0" data-duration="{dur}" src="assets/{src}" alt=""></div>"""
+def whip_in(sel, d=1, at=0.0):
+    """The arrival half of a whip: the frame lands from the side, blurred, and sharpens (motion.md: Whip)."""
+    return f'    tl.fromTo("{sel}", {{ xPercent: {12 * d}, filter: "blur(16px)" }}, {{ xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }}, {at});'
+
+
+def whip_out(sel, d=1, at=0.0):
+    return f'    tl.to("{sel}", {{ xPercent: {-12 * d}, filter: "blur(16px)", duration: 0.2, ease: "power3.in" }}, {at});'
+
+
+def slam(sid, word, mode, at=0.0, hold=0.75):
+    """A full-screen word on paper before the scene (caption-kinetic-slam): four entrances, one per beat."""
+    entry = [
+        '{ y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "back.out(1.7)" }',
+        '{ x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.2, ease: "expo.out" }',
+        '{ x: 300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.2, ease: "expo.out" }',
+        '{ scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)" }',
+    ][mode % 4]
+    body = f'    <div id="{sid}-slam" class="slam"><p id="{sid}-slam-w">{word}</p></div>'
+    style = f"""    #{sid}-slam {{ position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: {PAPER}; }}
+    #{sid}-slam-w {{ margin: 0; font-size: 190px; font-weight: 900; letter-spacing: -0.045em; color: {INK}; }}"""
+    script = f"""    tl.fromTo("#{sid}-slam-w", {entry}, {at});
+    tl.to("#{sid}-slam", {{ xPercent: -100, duration: 0.24, ease: "power3.in" }}, {at + hold});"""
+    return body, style, script
+
+
+def chip(sid, text, at):
+    body = f'    <p id="{sid}-chip" class="chip">{text}</p>'
+    style = f"""    #{sid}-chip {{ position: absolute; left: 96px; top: 84px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px;
+      background: {RED}; color: #fff; font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }}"""
+    script = f'    tl.fromTo("#{sid}-chip", {{ x: -40, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }}, {at});'
+    return body, style, script
+
+
+def still(sid, dur, o, k):
+    s_body, s_style, s_script = slam(sid, o["slam"], k)
+    c_body, c_style, c_script = chip(sid, o["chip"], 1.15)
+    x0, x1 = -40 * o["dir"], 40 * o["dir"]
+    body = f"""    <div id="{sid}-cam"><img id="{sid}-img" class="clip" data-start="0" data-duration="{dur}" src="assets/{o['img']}" alt=""></div>
+{c_body}
+{s_body}"""
     style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
-    #{sid}-img {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }}"""
-    script = f"""    tl.fromTo("#{sid}-cam", {{ scale: 1.09, x: {x0} }}, {{ scale: 1.09, x: {x1}, duration: {dur}, ease: "power2.inOut" }}, 0);"""
+    #{sid}-img {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }}
+{c_style}
+{s_style}"""
+    script = f"""    tl.fromTo("#{sid}-cam", {{ scale: 1.1, x: {x0} }}, {{ scale: 1.1, x: {x1}, duration: {dur}, ease: "power2.inOut" }}, 0);
+{s_script}
+{c_script}
+{whip_out(f"#{sid}-cam", o["dir"], dur - 0.2)}"""
     return scene_file(sid, body, style, script)
 
 
-def face(sid, dur, name):
-    if FACE_CLIPS and os.path.exists(os.path.join(HERE, "assets", name + ".mp4")):
-        body = f"""    <video id="{sid}-clip" class="clip" data-start="0" data-duration="{dur}" src="assets/{name}.mp4" playsinline data-has-audio="true"></video>"""
-        style = f"""    #{sid}-clip {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }}"""
-        script = ""
+def face(sid, dur, o):
+    clip = os.path.join(HERE, "assets", o["clip"] + ".mp4")
+    if os.path.exists(clip):
+        body = f'    <div id="{sid}-cam"><video id="{sid}-v" class="clip" data-start="0" data-duration="{dur}" src="assets/{o["clip"]}.mp4" playsinline data-has-audio="true"></video></div>'
     else:
-        body = f"""    <div id="{sid}-cam"><img id="{sid}-img" class="clip" data-start="0" data-duration="{dur}" src="assets/{name}.jpg" alt=""></div>"""
-        style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
-    #{sid}-img {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }}"""
-        script = f"""    tl.fromTo("#{sid}-cam", {{ opacity: 0.92 }}, {{ opacity: 1, duration: {dur}, ease: "none" }}, 0);"""
+        body = f"""    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
+      <div id="{sid}-card"><p class="k">FILM THIS · YOUR CLIP GOES HERE</p><p class="t">{o['card']}</p><p class="s">Face lit by the window, phone at eye level, landscape, 1080p.</p></div>
+    </div>"""
+    style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
+    #{sid}-v {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }}
+    #{sid}-card {{ position: absolute; inset: 0; background: #ded8cc; padding: 380px 140px 0; }}
+    #{sid}-card p {{ margin: 0; }}
+    #{sid}-card .k {{ font-size: 32px; font-weight: 700; color: {RED}; }}
+    #{sid}-card .t {{ margin-top: 18px; font-size: 64px; font-weight: 700; color: {INK}; letter-spacing: -0.02em; }}
+    #{sid}-card .s {{ margin-top: 22px; font-size: 32px; color: {MUTED}; }}"""
+    # a gentle punch-in halfway, so a long talking shot breathes (motion.md: punch-ins inside a scene)
+    script = f"""    tl.fromTo("#{sid}-cam", {{ scale: 1 }}, {{ scale: 1.06, duration: 0.5, ease: "power2.inOut" }}, {dur / 2:.2f});"""
+    if o.get("name"):
+        body += f"""
+    <div id="{sid}-lt"><p id="{sid}-lt-k">Founder · zhol</p><p id="{sid}-lt-n">Alikhan</p><i id="{sid}-lt-line"></i></div>"""
+        style += f"""
+    #{sid}-lt {{ position: absolute; left: 110px; bottom: 250px; z-index: 10; }}
+    #{sid}-lt-k {{ margin: 0; display: inline-block; padding: 6px 14px; border-radius: 8px; background: {RED}; color: #fff; font-size: 30px; font-weight: 700; }}
+    #{sid}-lt-n {{ margin: 10px 0 0; font-size: 72px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; }}
+    #{sid}-lt-line {{ display: block; width: 280px; height: 6px; margin-top: 8px; border-radius: 3px; background: {SAGE}; transform-origin: left center; }}"""
+        script += f"""
+    tl.fromTo("#{sid}-lt-k", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "back.out(2)" }}, 0.3);
+    tl.fromTo("#{sid}-lt-n", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }}, 0.5);
+    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power4.out" }}, 0.7);
+    tl.to("#{sid}-lt", {{ y: -16, opacity: 0, duration: 0.32, ease: "power2.in" }}, 4.3);"""
     return scene_file(sid, body, style, script)
 
 
-def map_scene(sid, dur):
-    """Europe from Natural Earth (site/data/europe-map.json): the countries arrive one after another from the Alps
-    outwards, each in its own tone, then the crossings the radar watches light up in red."""
+def europe_paths(sid):
     data = json.load(open(os.path.join(HERE, "..", "..", "..", "site", "data", "europe-map.json")))
     pts = {c["id"]: set(re.findall(r"-?\d+\.?\d*,-?\d+\.?\d*", c["d"])) for c in data["countries"]}
     ids = [c["id"] for c in data["countries"]]
     nb = {i: {j for j in ids if j != i and len(pts[i] & pts[j]) >= 2} for i in ids}
+    return data, pts, nb
+
+
+def centre_dist(pts, cid, cx, cy):
+    xs = [float(p.split(",")[0]) for p in pts[cid]]
+    ys = [float(p.split(",")[1]) for p in pts[cid]]
+    return (sum(xs) / len(xs) - cx) ** 2 + (sum(ys) / len(ys) - cy) ** 2
+
+
+def svg_frame():
+    w = 1000
+    h = w * 1080 / 1920
+    return f"0 {400 - h / 2 - 10:.1f} {w} {h:.1f}"
+
+
+def map_scene(sid, dur, o):
+    """Europe from Natural Earth (site/data/europe-map.json): the countries snap in from the Alps outwards, each in its
+    own tone and never the same as a neighbour, then the crossings the radar watches pop in red."""
+    data, pts, nb = europe_paths(sid)
     outside = {"DZ", "MA", "TN", "TR", "RU", "BY", "UA", "MD", "IS"}
     tones = ["#ead9bd", "#d9e2cf", "#e4cdb8", "#f0e6d2", "#d6dccb"]
     colour = {}
-    for a in sorted(ids, key=lambda x: -len(nb[x])):
+    for a in sorted(pts, key=lambda x: -len(nb[x])):
         colour[a] = "#ece7dc" if a in outside else next(t for t in tones if t not in {colour.get(b) for b in nb[a]})
-    # order: by distance from the Alps (Brenner), so the patchwork spreads from where zhol starts
-    cx, cy = 547, 405
-    def centre(c):
-        xs = [float(p.split(",")[0]) for p in pts[c["id"]]]
-        ys = [float(p.split(",")[1]) for p in pts[c["id"]]]
-        return (sum(xs) / len(xs) - cx) ** 2 + (sum(ys) / len(ys) - cy) ** 2
-    order = sorted(data["countries"], key=centre)
-    paths = "\n".join(f'        <path id="{sid}-c{k}" class="cty" d="{c["d"]}" fill="{colour[c["id"]]}"/>' for k, c in enumerate(order))
-    dots = "\n".join(f'        <circle id="{sid}-d{k}" class="dot" cx="{p["x"]}" cy="{p["y"]}" r="6" />' for k, p in enumerate(data["places"].values()))
-    w = 1000
-    h = w * 1080 / 1920
-    y0 = 400 - h / 2 - 10
+    order = sorted(data["countries"], key=lambda c: centre_dist(pts, c["id"], 547, 405))
+    paths = "\n".join(f'        <path class="cty" d="{c["d"]}" fill="{colour[c["id"]]}"/>' for c in order)
+    dots = "\n".join(f'        <circle class="dot" cx="{p["x"]}" cy="{p["y"]}" r="6"/>' for p in data["places"].values())
     body = f"""    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
-      <svg id="{sid}-svg" width="1920" height="1080" viewBox="0 {y0:.1f} {w} {h:.1f}" xmlns="http://www.w3.org/2000/svg">
+      <svg id="{sid}-svg" width="1920" height="1080" viewBox="{svg_frame()}" xmlns="http://www.w3.org/2000/svg">
         <rect x="-50" y="-50" width="1100" height="1000" fill="#dfe8e2"/>
         <g stroke="#fffaf0" stroke-width="1.6" stroke-linejoin="round">
 {paths}
@@ -122,17 +195,54 @@ def map_scene(sid, dur):
     </div>"""
     style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
     #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
-    .dot {{ transform-box: fill-box; transform-origin: center; }}"""
+    #{sid}-svg .dot {{ transform-box: fill-box; transform-origin: center; }}"""
     n, m = len(order), len(data["places"])
-    script = f"""    tl.fromTo("#{sid}-svg .cty", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.35, ease: "power2.out", stagger: {2.2 / n:.3f} }}, 0.2);
-    tl.fromTo("#{sid}-svg .dot", {{ scale: 0, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)", stagger: {1.6 / m:.3f} }}, 2.9);
-    tl.fromTo("#{sid}-cam", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {dur}, ease: "power2.inOut" }}, 0);"""
+    script = f"""    tl.fromTo("#{sid}-svg .cty", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "expo.out", stagger: {1.4 / n:.3f} }}, 0.1);
+    tl.fromTo("#{sid}-svg .dot", {{ scale: 0, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)", stagger: {1.3 / m:.3f} }}, 2.2);
+    tl.fromTo("#{sid}-cam", {{ scale: 1.12 }}, {{ scale: 1.0, duration: 2.0, ease: "power3.out" }}, 0);
+    tl.to("#{sid}-cam", {{ scale: 1.05, duration: {dur - 2.2:.1f}, ease: "power2.inOut" }}, 2.0);
+{whip_out(f"#{sid}-cam", 1, dur - 0.2)}"""
     return scene_file(sid, body, style, script)
 
 
-def site_scene(sid, dur):
-    """The real site in a browser window: the radar, an event opened with its plan, Zholdas the assistant."""
-    shots = [("a", "site-a-radar.jpg", 0, 4.2), ("b", "site-b-event.jpg", 4.2, 3.6), ("c", "site-c-ask.jpg", 7.8, dur - 7.8)]
+def grow_scene(sid, dur, o):
+    """Then the rest of Europe: Italy lights first in brick, then every other European country turns sage, nearest
+    first, so the network spreads out of Italy across the map."""
+    s_body, s_style, s_script = slam(sid, o["slam"], 2)
+    data, pts, nb = europe_paths(sid)
+    outside = {"DZ", "MA", "TN", "TR", "RU", "BY", "UA", "MD", "IS"}
+    italy = next(c for c in data["countries"] if c["id"] == "IT")
+    xs = [float(p.split(",")[0]) for p in pts["IT"]]
+    ys = [float(p.split(",")[1]) for p in pts["IT"]]
+    cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+    rest = sorted([c for c in data["countries"] if c["id"] not in outside and c["id"] != "IT"], key=lambda c: centre_dist(pts, c["id"], cx, cy))
+    others = [c for c in data["countries"] if c["id"] in outside]
+    paths = "\n".join(f'        <path class="out" d="{c["d"]}" fill="#ece7dc"/>' for c in others)
+    paths += "\n" + "\n".join(f'        <path class="eu" d="{c["d"]}" fill="#e9e3d6"/>' for c in rest)
+    paths += f'\n        <path id="{sid}-it" d="{italy["d"]}" fill="#e9e3d6"/>'
+    body = f"""    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
+      <svg id="{sid}-svg" width="1920" height="1080" viewBox="{svg_frame()}" xmlns="http://www.w3.org/2000/svg">
+        <rect x="-50" y="-50" width="1100" height="1000" fill="#dfe8e2"/>
+        <g stroke="#fffaf0" stroke-width="1.6" stroke-linejoin="round">
+{paths}
+        </g>
+      </svg>
+    </div>
+{s_body}"""
+    style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
+    #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
+{s_style}"""
+    script = f"""{s_script}
+    tl.fromTo("#{sid}-it", {{ attr: {{ fill: "#e9e3d6" }} }}, {{ attr: {{ fill: "#d98b72" }}, duration: 0.4, ease: "power2.out" }}, 1.1);
+    tl.fromTo("#{sid}-svg .eu", {{ attr: {{ fill: "#e9e3d6" }} }}, {{ attr: {{ fill: "#b9d0b4" }}, duration: 0.3, ease: "power2.out", stagger: {2.6 / len(rest):.3f} }}, 1.6);
+    tl.fromTo("#{sid}-cam", {{ scale: 1.18 }}, {{ scale: 1.0, duration: {dur - 1.2:.1f}, ease: "power2.inOut", transformOrigin: "56% 62%" }}, 1.0);
+{whip_out(f"#{sid}-cam", -1, dur - 0.2)}"""
+    return scene_file(sid, body, style, script)
+
+
+def site_scene(sid, dur, o):
+    """Three real screens of zhol.live in a browser window, cut on the beat with a blur swap."""
+    shots = [("a", "site-a-radar.jpg", 0, 1.8), ("b", "site-b-event.jpg", 1.8, 1.6), ("c", "site-c-ask.jpg", 3.4, dur - 3.4)]
     imgs = "\n".join(f'        <img id="{sid}-{k}" class="clip shot" data-start="{a}" data-duration="{d:.1f}" src="assets/{src}" alt="">' for k, src, a, d in shots)
     body = f"""    <div id="{sid}-win">
       <div id="{sid}-bar" data-layout-ignore><i></i><i></i><i></i><p>zhol.live</p></div>
@@ -147,19 +257,77 @@ def site_scene(sid, dur):
     #{sid}-bar p {{ margin: 0 auto; transform: translateX(-34px); padding: 5px 30px; border-radius: 999px; background: #fbf9f3; font-size: 20px; font-weight: 700; color: #6b5f55; }}
     #{sid}-view {{ position: relative; width: 1460px; height: 913px; overflow: hidden; }}
     #{sid}-view .shot {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; object-fit: cover; object-position: top; }}"""
-    script = f"""    tl.fromTo("#{sid}-win", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }}, 0);
-    tl.fromTo("#{sid}-b", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }}, 4.2);
-    tl.fromTo("#{sid}-c", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }}, 7.8);
-    tl.fromTo("#{sid}-view", {{ scale: 1 }}, {{ scale: 1.04, duration: 3.8, ease: "power2.inOut", transformOrigin: "30% 40%" }}, 0.2);
-    tl.to("#{sid}-view", {{ scale: 1, duration: 0.3, ease: "power2.inOut" }}, 4.05);"""
+    script = f"""{whip_in(f"#{sid}-win", 1, 0)}
+    tl.fromTo("#{sid}-b", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }}, 1.8);
+    tl.fromTo("#{sid}-c", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }}, 3.4);
+    tl.fromTo("#{sid}-view", {{ scale: 1 }}, {{ scale: 1.06, duration: {dur - 0.4:.1f}, ease: "power2.inOut", transformOrigin: "40% 35%" }}, 0.2);
+{whip_out(f"#{sid}-win", 1, dur - 0.2)}"""
     return scene_file(sid, body, style, script)
 
 
-def end_scene(sid, dur):
+def words_scene(sid, dur, o):
+    """«Here is what’s next.» built word by word, the last word in red (motion.md: per word, no translate)."""
+    spans = "".join(f'<span class="w{" red" if i == len(o["words"]) - 1 else ""}">{w}</span>' for i, w in enumerate(o["words"]))
+    body = f'    <div id="{sid}-line" class="clip" data-start="0" data-duration="{dur}"><p id="{sid}-p">{spans}</p></div>'
+    style = f"""    #{sid}-line {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }}
+    #{sid}-p {{ margin: 0; font-size: 150px; font-weight: 900; letter-spacing: -0.045em; color: {INK}; }}
+    #{sid}-p .w {{ display: inline-block; margin: 0 0.12em; }}
+    #{sid}-p .red {{ color: {RED}; }}"""
+    script = f"""    tl.fromTo("#{sid}-p .w", {{ opacity: 0, filter: "blur(10px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: 0.28 }}, 0.1);
+    tl.to("#{sid}-line", {{ xPercent: -100, duration: 0.24, ease: "power3.in" }}, {dur - 0.24:.2f});"""
+    return scene_file(sid, body, style, script)
+
+
+def chat_scene(sid, dur, o):
+    """By spring: one WhatsApp from zhol arrives on a phone (chat-message: scale 0.75, alpha 0.6 to 1, 0.12 s, from
+    the sender's corner). The words are the site's own sample alert."""
+    s_body, s_style, s_script = slam(sid, o["slam"], 1)
+    body = f"""    <div id="{sid}-stage" class="clip" data-start="0" data-duration="{dur}">
+      <div id="{sid}-copy"><p class="k">By spring</p><p class="h">One WhatsApp,<br>only when it matters.</p></div>
+      <div id="{sid}-phone">
+        <div id="{sid}-top"><b>zhol</b><span>alerts for your routes</span></div>
+        <div id="{sid}-chat">
+          <div id="{sid}-typing" class="typing"><i></i><i></i><i></i></div>
+          <div id="{sid}-msg" class="msg"><p>Strike on Friday on your route to München.</p><p>2 of 3 loads can leave. For the third: the plan, and what it costs.</p><span>example · 07:42</span></div>
+        </div>
+      </div>
+    </div>
+{s_body}"""
+    style = f"""    #{sid}-stage {{ position: absolute; inset: 0; }}
+    #{sid}-copy {{ position: absolute; left: 150px; top: 330px; width: 760px; }}
+    #{sid}-copy p {{ margin: 0; }}
+    #{sid}-copy .k {{ display: inline-block; padding: 10px 24px; border-radius: 999px; background: {RED}; color: #fff; font-size: 34px; font-weight: 700; }}
+    #{sid}-copy .h {{ margin-top: 26px; font-size: 76px; line-height: 1.05; font-weight: 900; letter-spacing: -0.035em; color: {INK}; }}
+    #{sid}-phone {{ position: absolute; right: 230px; top: 70px; width: 560px; height: 800px; border-radius: 64px; background: #efe9dc; border: 14px solid {ESP}; overflow: hidden; }}
+    #{sid}-top {{ display: flex; align-items: baseline; gap: 14px; padding: 46px 34px 22px; background: {SAGE}; color: #fff; }}
+    #{sid}-top b {{ font-size: 40px; font-weight: 900; letter-spacing: -0.03em; }}
+    #{sid}-top span {{ font-size: 22px; opacity: .85; }}
+    #{sid}-chat {{ position: relative; padding: 40px 30px; }}
+    #{sid}-chat .typing {{ display: inline-flex; gap: 8px; padding: 18px 22px; border-radius: 22px; background: #fffdf8; }}
+    #{sid}-chat .typing i {{ width: 12px; height: 12px; border-radius: 50%; background: #b9ada0; }}
+    #{sid}-chat .msg {{ position: absolute; left: 30px; top: 40px; width: 430px; padding: 22px 26px 16px; border-radius: 6px 26px 26px 26px; background: #fffdf8;
+      box-shadow: 0 10px 24px -14px rgba(60, 40, 20, .4); transform-origin: left top; }}
+    #{sid}-chat .msg p {{ margin: 0 0 10px; font-size: 29px; line-height: 1.32; color: {INK}; }}
+    #{sid}-chat .msg p:first-child {{ font-weight: 700; color: {RED}; }}
+    #{sid}-chat .msg span {{ display: block; text-align: right; font-size: 20px; color: {MUTED}; }}
+{s_style}"""
+    script = f"""{s_script}
+    tl.fromTo("#{sid}-copy", {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }}, 1.05);
+    tl.fromTo("#{sid}-phone", {{ y: 80, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }}, 1.15);
+    tl.fromTo("#{sid}-typing i", {{ y: 0 }}, {{ y: -8, duration: 0.25, ease: "power2.inOut", stagger: 0.1, yoyo: true, repeat: 3 }}, 1.6);
+    tl.to("#{sid}-typing", {{ opacity: 0, duration: 0.1 }}, 2.7);
+    tl.fromTo("#{sid}-msg", {{ scale: 0.75, opacity: 0.6 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "power2.out" }}, 2.75);
+    tl.set("#{sid}-msg", {{ visibility: "visible" }}, 2.75);
+    tl.set("#{sid}-msg", {{ visibility: "hidden" }}, 0);
+{whip_out(f"#{sid}-stage", 1, dur - 0.2)}"""
+    return scene_file(sid, body, style, script)
+
+
+def end_scene(sid, dur, o):
     body = f"""    <div id="{sid}-cam"><img id="{sid}-bg" class="clip" data-start="0" data-duration="{dur}" src="assets/close-vineyard.jpg" alt=""></div>
     <div id="{sid}-card">
       <img id="{sid}-logo" src="assets/zhol-logo.png" alt="zhol">
-      <div id="{sid}-fx"><span id="{sid}-f1" class="r">Estimates the risk</span><span id="{sid}-f2" class="e">Warns in advance</span><span id="{sid}-f3" class="g">Updates in real time</span></div>
+      <div id="{sid}-fx"><span class="r">Estimates the risk</span><span class="e">Warns in advance</span><span class="g">Updates in real time</span></div>
       <p id="{sid}-url">zhol.live</p>
     </div>"""
     style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
@@ -171,20 +339,20 @@ def end_scene(sid, dur):
     #{sid}-fx span {{ padding: 10px 22px; border-radius: 999px; font-size: 30px; font-weight: 700; color: #fff; }}
     #{sid}-fx .r {{ background: {RED}; }} #{sid}-fx .e {{ background: {ESP}; }} #{sid}-fx .g {{ background: {SAGE}; }}
     #{sid}-url {{ margin: 0; font-size: 64px; font-weight: 700; letter-spacing: -0.03em; color: {INK}; }}"""
-    script = f"""    tl.fromTo("#{sid}-cam", {{ scale: 1.06, x: 20 }}, {{ scale: 1.06, x: -20, duration: {dur}, ease: "power2.inOut" }}, 0);
-    tl.fromTo("#{sid}-card", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }}, 0.1);
-    tl.fromTo("#{sid}-logo", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }}, 0.25);
-    tl.fromTo("#{sid}-fx span", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out", stagger: 0.1 }}, 0.5);
-    tl.fromTo("#{sid}-url", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }}, 0.9);"""
+    script = f"""{whip_in(f"#{sid}-cam", 1, 0)}
+    tl.fromTo("#{sid}-card", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }}, 0.15);
+    tl.fromTo("#{sid}-logo", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }}, 0.25);
+    tl.fromTo("#{sid}-fx span", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out", stagger: 0.1 }}, 0.45);
+    tl.fromTo("#{sid}-url", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }}, 0.85);"""
     return scene_file(sid, body, style, script)
 
 
 def groups(text, a, b, size=6):
-    """Calm captions: groups of up to six words, broken at sentence ends, time shared by length."""
+    """Calm captions: up to six words, broken at sentence ends, never two words alone, time shared by length."""
     words, out, cur = text.split(), [], []
     for w in words:
         cur.append(w)
-        if len(cur) >= size or re.search(r"[.:;?!]$", w):
+        if len(cur) >= size or re.search(r"[.:;?!,]$", w) and len(cur) >= 3:
             out.append(cur)
             cur = []
     if cur:
@@ -202,8 +370,7 @@ def groups(text, a, b, size=6):
 
 
 def captions(sid):
-    items, script = [], []
-    n = 0
+    items, script, n = [], [], 0
     for a, b, text in CUES:
         for ga, gb, g in groups(text, a, b):
             items.append(f'    <div id="{sid}-g{n}" class="grp"><span>{g}</span></div>')
@@ -213,22 +380,35 @@ def captions(sid):
             n += 1
     style = f"""    #root {{ background: transparent !important; }}
     .grp {{ position: absolute; left: 0; right: 0; bottom: 96px; text-align: center; opacity: 0; }}
-    .grp span {{ display: inline-block; padding: 12px 28px 14px; border-radius: 18px; background: rgba(58, 43, 37, .88);
+    .grp span {{ display: inline-block; padding: 12px 28px 14px; border-radius: 18px; background: rgba(58, 43, 37, .9);
       color: {PAPER}; font-size: 46px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }}"""
     return scene_file(sid, "\n".join(items), style, "\n".join(script))
 
 
+def srt():
+    def stamp(t):
+        ms = round(t * 1000)
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    return "\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(CUES, 1))
+
+
 def main():
+    makers = {"still": still, "face": face, "map": map_scene, "grow": grow_scene, "site": site_scene, "words": words_scene,
+              "chat": chat_scene, "end": end_scene}
+    comp = os.path.join(HERE, "compositions")
+    for f in os.listdir(comp):   # scenes of the earlier cut that this one no longer mounts
+        if f.endswith(".html") and f[:-5] not in {s[0] for s in SCENES} | {"subs"}:
+            os.replace(os.path.join(comp, f), os.path.join(HERE, ".hyperframes", "old-" + f)) if os.path.isdir(os.path.join(HERE, ".hyperframes")) else None
     hosts = []
-    for sid, start, dur, kind, src, d in SCENES:
-        html = {"still": lambda: still(sid, dur, src, d), "face": lambda: face(sid, dur, src), "map": lambda: map_scene(sid, dur),
-                "site": lambda: site_scene(sid, dur), "end": lambda: end_scene(sid, dur)}[kind]()
-        open(os.path.join(HERE, "compositions", sid + ".html"), "w").write(html)
+    for k, (sid, start, dur, kind, o) in enumerate(SCENES):
+        html = makers[kind](sid, dur, o, k) if kind == "still" else makers[kind](sid, dur, o)
+        open(os.path.join(comp, sid + ".html"), "w").write(html)
         hosts.append(f'      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{start}" '
                      f'data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>')
-    open(os.path.join(HERE, "compositions", "subs.html"), "w").write(captions("subs"))
+    open(os.path.join(comp, "subs.html"), "w").write(captions("subs"))
     hosts.append(f'      <div id="subs" data-composition-id="subs" data-composition-src="compositions/subs.html" data-start="0" '
-                 f'data-duration="{TOTAL}" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index: 20"></div>')
+                 f'data-duration="{TOTAL}" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index: 40"></div>')
+    open(os.path.join(HERE, "..", "zhol-video.srt"), "w").write(srt())
     index = f"""<!doctype html>
 <html lang="en">
   <head>
@@ -254,7 +434,7 @@ def main():
 </html>
 """
     open(os.path.join(HERE, "index.html"), "w").write(index)
-    print("scenes", len(SCENES), "faces from clips" if FACE_CLIPS else "faces as placeholder cards")
+    print("scenes", len(SCENES), "cues", len(CUES), "words", sum(len(c[2].split()) for c in CUES))
 
 
 if __name__ == "__main__":

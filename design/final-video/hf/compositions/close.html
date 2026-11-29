@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #close-cam { position: absolute; inset: 0; }
+    #close-v { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #close-card { position: absolute; inset: 0; background: #ded8cc; padding: 380px 140px 0; }
+    #close-card p { margin: 0; }
+    #close-card .k { font-size: 32px; font-weight: 700; color: #b3402c; }
+    #close-card .t { margin-top: 18px; font-size: 64px; font-weight: 700; color: #2b211c; letter-spacing: -0.02em; }
+    #close-card .s { margin-top: 22px; font-size: 32px; color: #7a6c62; }
+    #close-lt { position: absolute; left: 110px; bottom: 250px; z-index: 10; }
+    #close-lt-k { margin: 0; display: inline-block; padding: 6px 14px; border-radius: 8px; background: #b3402c; color: #fff; font-size: 30px; font-weight: 700; }
+    #close-lt-n { margin: 10px 0 0; font-size: 72px; font-weight: 900; letter-spacing: -0.03em; color: #2b211c; }
+    #close-lt-line { display: block; width: 280px; height: 6px; margin-top: 8px; border-radius: 3px; background: #2f6b4a; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="close-cam" class="clip" data-start="0" data-duration="10">
+      <div id="close-card"><p class="k">FILM THIS · YOUR CLIP GOES HERE</p><p class="t">Alikhan, on camera in the office: the ask</p><p class="s">Face lit by the window, phone at eye level, landscape, 1080p.</p></div>
+    </div>
+    <div id="close-lt"><p id="close-lt-k">Founder · zhol</p><p id="close-lt-n">Alikhan</p><i id="close-lt-line"></i></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#close-cam", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.inOut" }, 5.00);
+    tl.fromTo("#close-lt-k", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(2)" }, 0.3);
+    tl.fromTo("#close-lt-n", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 0.5);
+    tl.fromTo("#close-lt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, 0.7);
+    tl.to("#close-lt", { y: -16, opacity: 0, duration: 0.32, ease: "power2.in" }, 4.3);
+    window.__timelines["close"] = tl;
+  </script>
+</template>

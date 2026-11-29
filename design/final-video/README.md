@@ -13,10 +13,13 @@ place in the video.
   where the face shots and the screen recording go): `python3 design/final-video/build_draft.py <out_dir>`.
   Frames 01, 05 and 09 are filmed by the team.
 
-## HyperFrames version (29 Nov 2026)
+## HyperFrames version — the main one (29 Nov 2026)
 
-`hf/` is the same minute as a HyperFrames project (plugin `hyperframes@hyperframes`, CLI 0.9.106): `python3 build.py`
-writes `index.html` and one scene per file in `hf/compositions/`; the map assembles country by country from
-`site/data/europe-map.json` and lights the crossings; the site part is three real screens of zhol.live (radar, an
-event opened, Zholdas the assistant); calm captions in groups of up to six words. Put the filmed clips in
-`hf/assets/face-alikhan.mp4` and `hf/assets/face-team.mp4`, run `build.py` again and render.
+`hf/` is the video as a HyperFrames project (plugin `hyperframes@hyperframes`, CLI 0.9.106). Only Alikhan is on camera,
+at the start and the end; in between, quick beats about what comes next: «This winter», «By spring», «Then»,
+«One day». `python3 hf/build.py` writes `hf/index.html`, one scene per file in `hf/compositions/` and
+`zhol-video.srt`; then the HyperFrames check, snapshot and render. The map assembles from `site/data/europe-map.json`
+and later lights up from Italy across Europe; the site part is three real screens of zhol.live; the WhatsApp message
+is the site's own sample, marked «example». Put the filmed clips in `hf/assets/face-open.mp4` (Sicily) and
+`hf/assets/face-close.mp4` (the ask), run `build.py` again and render. The flat frames and `build_draft.py` above are
+the earlier, simpler cut.

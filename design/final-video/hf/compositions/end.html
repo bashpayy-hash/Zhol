@@ -15,17 +15,17 @@
     <div id="end-cam"><img id="end-bg" class="clip" data-start="0" data-duration="3" src="assets/close-vineyard.jpg" alt=""></div>
     <div id="end-card">
       <img id="end-logo" src="assets/zhol-logo.png" alt="zhol">
-      <div id="end-fx"><span id="end-f1" class="r">Estimates the risk</span><span id="end-f2" class="e">Warns in advance</span><span id="end-f3" class="g">Updates in real time</span></div>
+      <div id="end-fx"><span class="r">Estimates the risk</span><span class="e">Warns in advance</span><span class="g">Updates in real time</span></div>
       <p id="end-url">zhol.live</p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#end-cam", { scale: 1.06, x: 20 }, { scale: 1.06, x: -20, duration: 3, ease: "power2.inOut" }, 0);
-    tl.fromTo("#end-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.1);
-    tl.fromTo("#end-logo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.25);
-    tl.fromTo("#end-fx span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out", stagger: 0.1 }, 0.5);
-    tl.fromTo("#end-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.9);
+    tl.fromTo("#end-cam", { xPercent: 12, filter: "blur(16px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0);
+    tl.fromTo("#end-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.15);
+    tl.fromTo("#end-logo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.25);
+    tl.fromTo("#end-fx span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out", stagger: 0.1 }, 0.45);
+    tl.fromTo("#end-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.85);
     window.__timelines["end"] = tl;
   </script>
 </template>
