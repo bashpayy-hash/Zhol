@@ -22,7 +22,7 @@
 Артефакт https://claude.ai/artifact/5hk8Ph1ZJNdYL2wFUEye26, PDF — `docs/zhol-final-pitch-2026-11.pdf`, лёгкая копия на
 сайте — https://zhol.live/d/zhol-final-pitch.pdf.
 
-1. Обложка. 2. **Проблема и что делает zhol.** 3. Почему не Google Maps. 4. Радар уже работает. 5. **За время
+1. Обложка (три функции: «Estimates the risk, warns in advance, updates in real time»). 2. **Проблема**: пять причин и три цифры (29 ноября: «убери… estimates warns… это все на первом слайде»). 3. Почему не Google Maps. 4. Радар уже работает. 5. **За время
 Ignition.** 6. Рынок. 7. Бизнес-модель. 8. Выход на рынок и план на год. 9. **Грант и €10 000 на одном слайде.**
 10. **Сеть**: каждый новый перевозчик делает предупреждения раньше для всех; внизу одной строкой команда («We are Alikhan,
 Inkara and Tomiris, three friends from Kazakhstan at Bocconi. Zhol means road.») и «Thank you for your attention ·
