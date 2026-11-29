@@ -2324,13 +2324,54 @@ p, li, dd, dt, figcaption, blockquote, label, legend { text-wrap: pretty; }
 /* consent: the box sits on the first line of its text */
 .asst-check { align-items: flex-start; }
 .asst-check input { flex: none; margin-top: 2px; }
-/* Google Maps and zhol side by side: each row starts at the same height in both columns */
-.vsm { grid-template-rows: repeat(11, auto); }
-.vsm-col { display: grid; grid-row: span 11; grid-template-rows: subgrid; align-content: start; }
-.vsm dl { display: contents; }
-@media (max-width: 760px) {
-  /* centred lines look ragged on a phone: the heading and the note start on the left like every other section */
-  .vsm-head { align-items: flex-start; text-align: left; }
-  .vsm-note { text-align: left; }
+
+/* Google Maps and zhol: one table across the whole section (owner, 29 Nov 2026: «там же больше пространства, ты можешь
+   нормально все это оформить, а так сейчас оно как-то вырвиглазно выглядит»). The labels once, on the left and quiet;
+   Google Maps plain; zhol one sage column from the logo to the last row. Scenes sit under their own column. */
+.vsm-head { align-items: flex-start; text-align: left; max-width: none; margin: 0; }
+.vsm-note { max-width: 64ch; margin: 0; text-align: left; }
+.vst { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.vst th, .vst td { text-align: left; vertical-align: top; }
+.vst thead td { width: 18%; }
+.vst thead th.them { width: 36%; }
+.vst thead th.us { width: 46%; }
+.vst thead th { padding: 22px 26px 18px; vertical-align: bottom; }
+.vst thead th.them { padding-left: 0; }
+.vst thead th.us { background: var(--sage-card); border-radius: 24px 24px 0 0; }
+.vst thead th.us img { display: block; height: 40px; width: auto; }
+.vst-g { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.vst tbody th { padding: 20px 16px 18px 0; border-top: 1px solid var(--card-line); font-size: 12.5px; line-height: 1.6; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.vst tbody td { padding: 17px 26px 17px 0; border-top: 1px solid var(--card-line); font-size: 19px; line-height: 1.4; }
+.vst td.them { color: var(--ink-2); }
+.vst td.us { padding-left: 26px; background: var(--sage-card); color: var(--ink); font-weight: 600; border-top-color: rgba(47, 95, 69, .16); }
+.vst tbody tr:last-child td.us { border-radius: 0 0 24px 24px; padding-bottom: 26px; }
+/* "when": how far ahead each one sees, as a short bar and a full one */
+.vst-bar { position: relative; display: block; max-width: 260px; height: 6px; margin-top: 10px; border-radius: 3px; background: rgba(53, 43, 40, .09); overflow: hidden; }
+.vst-bar::after { content: ""; position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.vst-bar.gm::after { left: 82%; right: 0; background: #8796a8; }
+.vst-bar.z::after { left: 0; right: 0; background: var(--sage-ink); }
+/* the two scenes stand on the bottom edge, each under its own column, and never reach the text */
+.vsmaps { --sc: clamp(210px, 23vw, 350px); padding-bottom: calc(var(--sc) * .82) !important; }
+.vsm-scene { width: var(--sc); }
+@media (max-width: 1100px) { .vsmaps { padding-bottom: calc(var(--sc) * .98) !important; } }
+@media (max-width: 760px) { .vsmaps { --sc: 44vw; } .vsm-scene { width: var(--sc); } }
+/* on a phone: Google Maps and zhol stay side by side, each label sits over the Google Maps line, zhol stays one column */
+@media (max-width: 640px) {
+  .vst, .vst thead, .vst tbody { display: block; width: 100%; }
+  .vst tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  .vst thead td { display: none; }
+  .vst thead th, .vst thead th.them, .vst thead th.us { width: auto; padding: 14px 14px 10px; }
+  .vst thead th.them { padding-left: 0; }
+  .vst thead th.us { border-radius: 18px 18px 0 0; }
+  .vst thead th.us img { height: 28px; }
+  .vst-g { font-size: 16px; gap: 8px; }
+  .vst-g svg { width: 16px; height: 23px; }
+  .vst tbody th { grid-column: 1; grid-row: 1; padding: 12px 10px 2px 0; font-size: 10.5px; line-height: 16px; }
+  .vst tbody td.them { grid-column: 1; grid-row: 2; border-top: 0; padding: 0 12px 13px 0; font-size: 15px; }
+  .vst tbody td.us { grid-column: 2; grid-row: 1 / span 2; padding: 30px 14px 13px; font-size: 15px; }
+  .vst tbody tr:last-child td.us { border-radius: 0 0 18px 18px; padding-bottom: 16px; }
+  .vst-bar { max-width: none; margin-top: 8px; }
 }
-.vsm, .vsm-col { row-gap: 0; }
+/* on a sage band (the competition answer) the zhol column turns paper, so it still stands out */
+.slide.sage .vst thead th.us, .slide.sage .vst td.us { background: var(--paper); }
+.slide.sage .vst td.us { border-top-color: var(--card-line); }
