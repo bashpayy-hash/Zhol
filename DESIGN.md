@@ -7,6 +7,18 @@
 
 ## Решения
 
+### 29 ноября 2026 · Видео: кто именно сообщает, где Бреннер, в конце — вся команда
+
+> «Во фразе anyone can tell, what do you mean by that?… надо более специфик… И Brenner… specify… И… в конце говори
+> не то, что я… только Алихан… вся… all… show»
+
+Детали (`docs/26-final-video.md`):
+- **Кто сообщает:** вместо «anyone can tell it what they saw» — «drivers and dispatchers can report what they see, in
+  their own words» (так и устроено на сайте: своими словами или документом).
+- **Бреннер:** «the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps».
+- **Конец — вся команда:** «We are Alikhan, Inkara and Tomiris, zhol means road, and on the seventeenth we want to show
+  you it working, live.» В кадре Алихан, на экране подписи с тремя именами.
+
 ### 29 ноября 2026 · Видео: сначала почему, потом мягкая просьба; Бреннер объясняем
 
 > «эти… спрашивать, типа give me like a place, вот так вот в лоб. Like we have to show why they have to before we
