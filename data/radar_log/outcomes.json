@@ -83,6 +83,13 @@
   "start": "2026-11-27",
   "title": "Fréjus road tunnel closed France to Italy for 45 minutes."
  },
+ "closure|frejus|2026-11-28": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-11-29",
+  "start": "2026-11-28",
+  "title": "Fréjus tunnel closed France to Italy for 45 minutes."
+ },
  "closure|montblanc|2026-11-16": {
   "happened": null,
   "how": "open",
@@ -312,6 +319,13 @@
   "how": "open",
   "resolved_on": "2026-11-28",
   "start": "2026-11-27",
+  "title": "Strong wind on the Strait of Messina"
+ },
+ "weather|messina_strait|2026-11-28": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-11-29",
+  "start": "2026-11-28",
   "title": "Strong wind on the Strait of Messina"
  },
  "weather|montblanc|2026-11-18": {
