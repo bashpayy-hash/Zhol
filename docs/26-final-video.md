@@ -50,7 +50,7 @@ WhatsApp**. В кадре только Алихан, в начале и в ко�
 | Европа, ~8 с | «Europe is the size of the US or China, but it is split into dozens of countries, each with its own rules, holidays and strikes.» | США, Китай и Европа в одном масштабе по Natural Earth: США и Китай одним цветом, Европа — десятками |
 | Что уже работает, ~17 с | «So we built zhol, and it already works. Today it shows a general strike in Italy this Friday. It reads the operators’ own pages, like Trenitalia and the Fréjus tunnel, not just the news. And anyone can tell it what they saw, in their own words.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
 | Сеть и WhatsApp, ~13 с | «Next comes the network. A driver stuck at the Brenner sends one WhatsApp. Once a second office confirms it, every office with trucks on that road gets one message, before they leave.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
-| Просьба, ~7 с | «I’m Alikhan. Zhol means road. Give us the stage on the seventeenth.» | Алихан в кадре, подпись с именем, zhol.live |
+| Просьба, ~7 с | «I’m Alikhan. Zhol means road. Give me and my team the stage on the seventeenth.» | Алихан в кадре, подпись с именем, zhol.live |
 
 **Что из этого правда сегодня (проверено 29 ноября):**
 - **Забастовка на радаре** — «Fri 4 Dec · General strike in Italy · All transport · 76%» на zhol.live. В день съёмки
