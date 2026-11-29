@@ -48,14 +48,32 @@
 Говорим своими голосами, по-английски. Около 140 слов вместе с вашей фразой о Сицилии — это минута в спокойном темпе. Снимаем на телефон
 горизонтально, 1080p, микрофон ближе ко рту, субтитры на английском вшиты в видео.
 
-| Время | Кто и где | Что говорим |
-|---|---|---|
-| 0:00–0:08 | Алихан, крупно, на улице | «When I was in Sicily, there was no water. *[одна фраза — что видел сам]*.» |
-| 0:08–0:24 | Алихан идёт вдоль дороги или путей | «Europe has some of the happiest countries in the world. But it is about the size of the US or China, split into dozens of countries with their own rules and strikes. Freight loses time and money in between. Any help counts.» |
-| 0:24–0:36 | **Голос второго поверх экрана:** запись zhol.live — радар, выбор маршрута, событие; Жолдас на первом экране и кнопка «Ask Zholdas». В конце на секунду сам второй за ноутбуком | «So we built zhol. Its radar reads the news all day and tells the people who plan freight what can stop it, what it would cost, and by when to decide.» |
-| 0:36–0:50 | Третий идёт мимо ворот транспортной компании или грузовой станции | «Next, we meet carriers in Northern Italy and open our WhatsApp line. Then the rest of Europe: a network where every carrier that joins warns the others earlier, and keeps their data safe.» |
-| 0:50–1:00 | Все трое вместе, у дороги или рельсов, в камеру | «We are three friends from Kazakhstan, at Bocconi. Zhol means road. Give us the stage on the seventeenth.» Последний кадр — zhol.live. |
+> «снимать придется только в кабинете, так что начну с лица и продолж[у] иллюстрациями» (владелец, 29 ноября 2026)
 
+**Офисная версия.** Лица — в начале и в конце, в кабинете. Середина — сцены с Жолдасом, карта и запись сайта, поверх них
+ваши голоса. Готовые кадры 16:9 — `design/final-video/` (номер файла = место в ролике), субтитры —
+`design/final-video/zhol-video.srt`, черновая сборка на минуту с пометками, где лица и запись экрана, —
+`python3 design/final-video/build_draft.py <папка>`. В видео только сцены, которых нет в колоде и на сайте, и карта из
+своих данных.
+
+| Время | Что на экране | Что говорим |
+|---|---|---|
+| 0:00–0:08 | **Алихан в кадре**, кабинет | «When I was in Sicily, there was no water. *[одна фраза — что видел сам]*.» |
+| 0:08–0:13 | `02-europe-road.jpg` — Жолдас идёт по горной дороге у моря | «Europe has some of the happiest countries in the world.» |
+| 0:13–0:20 | `03-countries-map.png` — карта Европы по контурам Natural Earth, каждая страна своим цветом, красные точки — переходы, за которыми следит радар | «But it is about the size of the US or China, split into dozens of countries with their own rules and strikes.» |
+| 0:20–0:25 | `04-ferry-held.jpg` — паром стоит из-за ветра, Жолдас растерян | «Freight loses time and money in between. Any help counts.» |
+| 0:25–0:36 | **Запись экрана zhol.live:** радар, выбор маршрута, событие, Жолдас и «Ask Zholdas» | «So we built zhol. Its radar reads the news all day and tells the people who plan freight what can stop it, what it would cost, and by when to decide.» |
+| 0:36–0:40 | `06-meeting-carriers.jpg` — Жолдас едет на велосипеде к транспортным компаниям | «Next, we meet carriers in Northern Italy» |
+| 0:40–0:43 | `07-building-the-line.jpg` — Жолдас прокладывает рельсы | «and open our WhatsApp line.» |
+| 0:43–0:50 | `08-network.jpg` — двор, станция и порт с одной антенной | «Then the rest of Europe: a network where every carrier that joins warns the others earlier, and keeps their data safe.» |
+| 0:50–0:57 | **Все трое в кадре**, кабинет | «We are three friends from Kazakhstan, at Bocconi. Zhol means road. Give us the stage on the seventeenth.» |
+| 0:57–1:00 | `10-end-card.png` — zhol, три функции, zhol.live, Жолдас машет у виноградника | — |
+
+- **Кабинет:** лицо к окну (свет спереди), телефон на уровне глаз на стопке книг, горизонтально, 1080p, микрофон или
+  наушники с микрофоном ближе ко рту, за спиной спокойный фон. Каждую фразу — 2–3 дубля.
+- **Голос поверх сцен** записывает тот, кто говорит эту часть, тем же телефоном в тихой комнате.
+- **На иллюстрациях** — медленное приближение (5% за кадр), без вращений и вспышек. Субтитры: Inter, кремовые буквы на
+  тёмно-коричневой плашке внизу, не больше двух строк.
 - **История с Сицилии — только то, что было на самом деле.** Среднюю фразу Алихан говорит своими словами: что видел
   сам. Засуху с перевозками не связываем, если связи не было.
 - **Европа — как сказал владелец, но в цифрах точно.** Европа как континент — около 10 млн км², США — 9,8, Китай —
@@ -65,7 +83,7 @@
   нечем. Говорим то, что точно отличает Европу: десятки стран, у каждой свои правила и забастовки.
 - **Голос поверх экрана — свой, не ИИ.** Так просят гайдлайны TEF. Команда при этом в кадре в остальных сценах, а в
   конце этой сцены второй на секунду появляется за ноутбуком.
-- **Жолдас — с сайта:** живая сцена первого экрана и кнопка «Ask Zholdas». Новых картинок для видео не нужно.
+- **Жолдас в записи сайта** — живая сцена первого экрана и кнопка «Ask Zholdas».
 - **Чего не делаем:** не пересказываем слайды, не прячемся за экраном. Не говорим «накануне вечером».
 - **Если нужно короче:** убрать «Any help counts».
 
