@@ -16,15 +16,17 @@
 ## Колода: 10 слайдов (29 ноября 2026)
 
 > «там сказали… 10 это оптимально… можно как-то совместить 2 и 3… эти 2 спендинга… 10 и 11 можно объединить… концовку
-> вообще в целом не надо. Просто… thank you for attention в конце… снизу где-то»; затем «Нет, не 9… надо 10» (владелец)
+> вообще в целом не надо. Просто… thank you for attention в конце… снизу где-то»; затем «Нет, не 9… надо 10»; «про команду… особо
+> не надо… просто команду можно в конце… меншнуть» (владелец)
 
 Артефакт https://claude.ai/artifact/5hk8Ph1ZJNdYL2wFUEye26, PDF — `docs/zhol-final-pitch-2026-11.pdf`, лёгкая копия на
 сайте — https://zhol.live/d/zhol-final-pitch.pdf.
 
 1. Обложка. 2. **Проблема и что делает zhol.** 3. Почему не Google Maps. 4. Радар уже работает. 5. **За время
 Ignition.** 6. Рынок. 7. Бизнес-модель. 8. Выход на рынок и план на год. 9. **Грант и €10 000 на одном слайде.**
-10. **Команда** (Alikhan — customer discovery, Inkara — workflow and prototype, Tomiris — pilots and measurement) и
-внизу «Thank you for your attention · zhol.live». Просьбы в конце нет.
+10. **Сеть**: каждый новый перевозчик делает предупреждения раньше для всех; внизу одной строкой команда («We are Alikhan,
+Inkara and Tomiris, three friends from Kazakhstan at Bocconi. Zhol means road.») и «Thank you for your attention ·
+zhol.live». Отдельного слайда команды нет («просто команду можно в конце… меншнуть», 29 ноября). Просьбы в конце нет.
 
 - **Июня больше нет:** вместо «first paying offices by June» — плашка «Paying offices · step by step» («будет, но не
   сразу»).

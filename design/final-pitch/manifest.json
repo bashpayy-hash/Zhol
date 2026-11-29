@@ -19,7 +19,7 @@
    "first_try": "00252425-5ff9-4214-996c-b719b598daa3 (a truck drove across the middle of the road; redrawn with every truck in its lane)"
   },
   "close-vineyard.jpg": {
-   "slide": "10, team, use of funds, our ask and thank you (scene on the right, text on the left)",
+   "slide": "not used since 29 Nov 2026 (no separate team slide; the team is one line on the network slide)",
    "higgsfield_image_job": "a27dec90-634b-4e78-ad5f-4380724c756a",
    "scene": "a vineyard road in northern Italy on a clear afternoon, a truck climbing it, a freight train in the valley; Zholdas sits on a dry-stone wall and waves to the viewer",
    "processing": "2688x1520 resized to 1920x1080 JPEG q84"
@@ -153,7 +153,7 @@
    "processing": "transparent 21:9; rows 350-1063, the shelf mirrored 141 px to the right, scaled 0.679 so the jar centres (329, 740, 1161, 1595) sit under the four cards; 1920x485 PNG along the bottom"
   },
   "problem-quay-floor.jpg": {
-   "slide": "2, the problem",
+   "slide": "not used since 29 Nov 2026 (the owner: once problem and solution share a slide, the sad mood does not fit)",
    "higgsfield_image_job": "73e631bf-a617-490c-a07a-dd7d5f2cee66",
    "scene": "the same windy quay with the ferry held and trucks waiting; Zholdas sits flat on the wet stones the way a soft toy sits, short legs out in front, head hanging low under the cap, mitten arms limp, a crumpled sheet beside him",
    "prompt_note": "the prompt states the proportions of the references in words (very big round head about half of his height, small torso, very short arms to the hips, very short legs with no knees; do not lengthen limbs, no elbows or knees) and picks a pose that such a body can do",
@@ -243,6 +243,25 @@
    "slide": "5, by the way, the radar is already live (in a browser frame drawn in HTML)",
    "source": "a real screenshot of https://zhol.live/#radar, 29 Nov 2026, 00:36 CET, viewport 1200x800 at 2x; not generated",
    "how": "Playwright through the session proxy, scrolled to the radar block; 2000x1333 JPEG on the slide, 1000 px in the light web PDF"
+  },
+  "problem-quay-flag.jpg": {
+   "slide": "2, the problem and what zhol does (since 29 Nov 2026)",
+   "why": "owner, 29 Nov 2026: «если мы объединяем 2 слайда, то там, где он грустный, нужно как-то поменять коннотацию»",
+   "higgsfield_image_job": "913fa37e-c3f6-4a44-8240-82df02263a1e",
+   "scene": "Workshop 3 felt style; the same windy harbour quay, a felt ferry held at the pier with its ramp raised, felt waves, a wind sock stretched by the wind, trucks waiting in a row; Zholdas, calm and smiling, plants a small brick-red pennant flag between the quay stones by the road, a warning for the vehicles still on their way",
+   "prompt_note": "proportions stated in words (very big round head about half of his height, small torso, very short arms to the hips, very short legs with no knees); he looks at the flag, not at the viewer",
+   "settings": "gpt_image_2_6, high, 2k, 16:9, both references as image_references",
+   "processing": "2688x1520 resized to 1920x1080 JPEG q88; full-bleed, the paper veil and the text on the left"
+  },
+  "problem-quay-flag-alt.jpg": {
+   "slide": "not used, kept as an option",
+   "higgsfield_image_job": "44e2fd46-beb1-4ae4-95b2-218b462ba959",
+   "scene": "the same prompt; a wider quay road, the ferry further back"
+  },
+  "network-mast.png": {
+   "slide": "10, the network, with the team in one line and the thanks (since 29 Nov 2026)",
+   "scene": "a green hill in the bottom-right corner: Zholdas talks into a walkie-talkie next to a small wooden radio mast; below, a truck depot, a rail siding and a harbour, each building with the same little antenna",
+   "processing": "transparent PNG 1000x629, shown at 1150x723 from the bottom-right corner"
   }
  },
  "google_maps_icon": {
