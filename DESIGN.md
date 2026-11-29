@@ -7,6 +7,17 @@
 
 ## Решения
 
+### 29 ноября 2026 · Видео: конец без конкретики; не всё время в кадре — по гайдлайнам можно
+
+> «Просто не говори сейчас специально things, just say like we look forward to like make some difference. Да, а там в
+> целом по гайдлайнам, кстати, можно… применять то, что… мы не всегда будем в кадре.»
+
+Детали (`docs/26-final-video.md`):
+- **Конец:** «Every carrier who joins makes the warnings earlier for everyone.» → «We are Alikhan, Inkara and Tomiris.
+  Zhol means road, and we look forward to making a difference on Europe’s roads.» Без «stage», «seventeenth» и «show you».
+- **Гайдлайны перечитаны:** «make sure you appear on camera, not just slides or product demo» — значит, в кадре нужно
+  появиться, но не всё время; середина — карта, сайт, сцены.
+
 ### 29 ноября 2026 · Видео: кто именно сообщает, где Бреннер, в конце — вся команда
 
 > «Во фразе anyone can tell, what do you mean by that?… надо более специфик… И Brenner… specify… И… в конце говори

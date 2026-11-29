@@ -41,7 +41,7 @@
 
 **Коротко.** Концепт не объясняем заново — его объясняет колода. Видео: живая проблема (Сицилия) → почему Европа
 (размером с США или Китай, но десятки стран) → что **уже работает** на сайте, на живых примерах → дальше **сеть и
-WhatsApp**. В кадре только Алихан, в начале и в конце. Около 155–160 слов: в спокойном темпе это чуть больше минуты, поэтому говорить живо; если не укладываетесь — убрать «Not somewhere far away» и «it reads the operators’ own pages».
+WhatsApp**. В кадре только Алихан, в начале и в конце. Около 150 слов — минута в бодром темпе; если не укладываетесь — убрать «Not somewhere far away» и «it reads the operators’ own pages».
 
 | Часть | Говорит Алихан | Что будет на экране (делаем позже) |
 |---|---|---|
@@ -50,14 +50,18 @@ WhatsApp**. В кадре только Алихан, в начале и в ко�
 | Европа, ~8 с | «Europe is the size of the US or China, but split into dozens of countries, each with its own rules and strikes.» | США, Китай и Европа в одном масштабе по Natural Earth: США и Китай одним цветом, Европа — десятками |
 | Что уже работает, ~13 с | «So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and drivers and dispatchers can report what they see, in their own words.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
 | Сеть и WhatsApp, ~14 с | «Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
-| Почему сцена, ~10 с | «Every carrier who joins makes the warnings earlier for everyone. That is why the stage matters: the more people hear about zhol, the better it works.» | Карта: от одного офиса сообщения расходятся ко всё большему числу офисов |
-| Просьба, ~7 с | «We are Alikhan, Inkara and Tomiris, zhol means road, and on the seventeenth we want to show you it working, live.» | Алихан в кадре, подписи с тремя именами, zhol.live |
+| Сеть растёт, ~4 с | «Every carrier who joins makes the warnings earlier for everyone.» | Карта: от одного офиса сообщения расходятся ко всё большему числу офисов |
+| Конец, ~7 с | «We are Alikhan, Inkara and Tomiris. Zhol means road, and we look forward to making a difference on Europe’s roads.» | Алихан в кадре, подписи с тремя именами, zhol.live |
 
-**Почему просьба в конце мягкая** (владелец, 29 ноября: «в лоб… give me like a place… we have to show why they have
-to before we actually… articulate that»): сначала причина — сеть становится лучше с каждым, кто о ней узнал, поэтому
-нам важна сцена; потом приглашение показать вживую, а не «дайте место». **Бреннер** объясняем словами (владелец:
-«не все знают, что такое Brenner»): «one of the busiest crossings in the Alps» — это правда, по Бреннеру идёт больше
-всего грузовиков через Альпы.
+**Конец — без просьбы и без конкретики** (владелец, 29 ноября: «в лоб… give me like a place…»; затем «Просто не
+говори сейчас специально things, just say like we look forward to… make some difference»): называем всю команду и
+говорим, что хотим изменить что-то на дорогах Европы. **Бреннер** объясняем словами: «between Italy and Austria, one
+of the busiest crossings in the Alps» — по Бреннеру через Альпы идёт больше всего грузовиков.
+
+**В кадре не всё время — можно.** Гайдлайны TEF: «make sure you appear on camera, not just slides or product demo»
+и «Be creative, be bold, make it yours». То есть Алихан должен появиться в кадре, а середина может быть картой,
+сайтом и сценами. Ещё они просят показать «why you're the team to bet on, how much you care… why we should want to
+see you on stage» — это дают личная история с Сицилии, живой работающий сайт и сеть.
 
 **Что из этого правда сегодня (проверено 29 ноября):**
 - **Забастовка на радаре** — «Fri 4 Dec · General strike in Italy · All transport · 76%» на zhol.live. В день съёмки
