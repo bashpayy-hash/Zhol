@@ -193,7 +193,7 @@ def main() -> None:
     plan_rows = "".join(
         f'<div class="pl"><p class="pl-a">{k}</p><div><p class="pl-t">{t}</p><p class="sm">{d}</p></div></div>' for k, (t, d) in enumerate(PLAN, 1))
     intro_short = f'''<section>
-<p class="k">zhol · the grant: spent and planned · 28 November 2026</p>
+<p class="k">zhol · the grant: spent and planned · 29 November 2026</p>
 <h1>About €{SPENT} spent. About €{GRANT - SPENT:,} kept for what comes next.</h1>
 <div class="gbar"><div class="gspent" style="width:{SPENT / GRANT * 100:.1f}%"><p>€{SPENT}</p></div><p class="gleft">€{GRANT - SPENT:,} to spend</p></div>
 <p class="lead" style="margin-top:8pt"><b>Spent so far:</b> {money("EUR", eur)} + {money("USD", usd)}, all on software. The {len(counted)} receipts and invoices are attached after this page.</p>
@@ -270,7 +270,7 @@ section.doc {{ padding: {MARGIN}pt }}
             page.merge_transformed_page(sp, Transformation().scale(s).translate(x, y))
             w.add_page(page)
     assert i == len(frames_pdf.pages), (i, len(frames_pdf.pages))
-    w.add_metadata({"/Title": "zhol · the grant: spent and planned, 28 November 2026"})
+    w.add_metadata({"/Title": "zhol · the grant: spent and planned, 29 November 2026"})
     target = out / ("zhol-receipts-2026-09-11.pdf" if detailed else "zhol-spending-2026-11.pdf")
     with target.open("wb") as fh:
         w.write(fh)
