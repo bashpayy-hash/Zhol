@@ -363,6 +363,13 @@
   "start": "2026-11-26",
   "title": "Snow at the San Bernardino tunnel"
  },
+ "weather|san_bernardino|2026-11-29": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-11-30",
+  "start": "2026-11-29",
+  "title": "Snow at the San Bernardino tunnel"
+ },
  "weather|tarvisio|2026-11-26": {
   "happened": null,
   "how": "open",
