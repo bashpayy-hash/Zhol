@@ -63,12 +63,17 @@ USE_SHORT = dict(USE, Netlify="Hosting for the site and the radar, the full plan
 # Owner, 28 Nov 2026: the yearly Claude plan counts too («туда тоже инклюдни»), and no amounts for the rest
 # («не развивай на то… насколько уйдет, мы же этого не знаем… meeting in person, expanding our team»).
 GRANT, SPENT = 2000, 740                       # euros; the grant is the TEF evidence budget (17 counted, 29 Nov 2026)
-PLAN = [   # in this order (owner, 28 Nov 2026: «в декабре планируется потратить и на Хиксфилд, и на Клод… контакт… хостинг… WhatsApp… реклама»)
-    ("December: Claude and Higgsfield", "The same two tools for one more month: building the product and Zholdas's scenes."),
-    ("Meeting carriers in person", "Visits to traffic offices in Northern Italy, their associations and a logistics fair."),
-    ("A full hosting plan", "Hosting for the site and the radar as more offices use it."),
-    ("The WhatsApp line and first ads", "Running the alert line once it is connected, and small ads to planners."),
-]
+# What the rest is for, in sentences, not a numbered list, and without «in person» (owner, 30 Nov 2026: «убери in person…
+# не надо, чтобы… 1, 2, 3, просто все это напиши предложениями»); the order is the owner's of 28 Nov 2026.
+PLAN_TEXT = ("In December we keep the same two tools for one more month, Claude and Higgsfield, to build the product and "
+             "Zholdas's scenes. Next we meet carriers: traffic offices in Northern Italy, their associations and a logistics "
+             "fair. Then a full hosting plan for the site and the radar as more offices use it, and, once the WhatsApp alert "
+             "line is connected, running it and small ads to planners.")
+# The documents follow the tools, not the dates: the monthly ChatGPT first, then Higgsfield Ultra, then Claude with its
+# yearly plan last, then Netlify (owner, 30 Nov 2026: «не начинай… с годового плана Тамирис. Вот начинай с месячного GPT,
+# [Ultra] и потом Клода»).
+TOOL_ORDER = {"ChatGPT": 0, "Higgsfield": 1, "Claude": 2, "Netlify": 3}
+DOCS = sorted(DOCS, key=lambda d: (TOOL_ORDER[d[0]], "for a year" in d[6], d[1]))
 FLAG = {"invoice": "Invoice, not a receipt", "other": "Another project", "out": "Not counted"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -111,15 +116,16 @@ def main() -> None:
     src, out = Path(sys.argv[1]), Path(sys.argv[2])
     detailed = "--detailed" in sys.argv[3:]
     (out / "files").mkdir(parents=True, exist_ok=True)
-    rows = []
-    for i, (svc, date, kind, num, cur, amt, what, flag, piece) in enumerate(DOCS, 1):
+    rows, n = [], 0
+    for svc, date, kind, num, cur, amt, what, flag, piece in DOCS:
         f = find(src, piece)
         r = PdfReader(str(f))
         text = " ".join((p.extract_text() or "") for p in r.pages).replace(",", "")
         alnum = lambda t: "".join(c for c in t if c.isalnum())               # some fonts give the hyphen back as another sign
         assert alnum(num) in alnum(text) and f"{amt:.2f}" in text, (f.name, num, amt)      # the register matches the document
         counted = flag != "out"
-        no = f"{i:02d}" if counted else "X1"                                   # nothing is left out since 28 Nov 2026
+        n += counted
+        no = f"{n:02d}" if counted else "X1"          # counted documents numbered 01–17 without gaps                                   # nothing is left out since 28 Nov 2026
         name = f"{no}_{date}_{svc}_{amt:.2f}{cur}_{kind.lower()}-{num}.pdf"
         shutil.copyfile(f, out / "files" / name)
         rows.append(dict(no=no, svc=svc, date=date, kind=kind, num=num, cur=cur, amt=amt, what=what, flag=flag, file=name,
@@ -179,10 +185,10 @@ def main() -> None:
 <li><b>One receipt is a yearly plan:</b> Claude Pro, 3 March 2026, $212.00, for a year that covers the project.</li>
 <li><b>One file came twice</b> (Netlify, 19 September). It is counted once.</li>
 </ol>
-<p class="foot">Pages: 1 summary · 2 register · from 3 every document on its own page, in date order. Originals, renamed, are in the folder “files”.</p>
+<p class="foot">Pages: 1 summary · 2 register · from 3 every document on its own page, grouped by tool. Originals, renamed, are in the folder “files”.</p>
 </section>
 <section>
-<p class="k">Register · in date order</p>
+<p class="k">Register · by tool</p>
 <h1>Every document, one line each</h1>
 <table><tr><th>No</th><th>Date</th><th>Service</th><th>Paid for</th><th>Document</th><th class="a">Amount</th></tr>
 {reg}
@@ -190,13 +196,12 @@ def main() -> None:
 </table>
 <p class="foot">The number in the first column is the page label of the document and the start of its file name.</p>
 </section>'''
-    plan_rows = "".join(
-        f'<div class="pl"><p class="pl-a">{k}</p><div><p class="pl-t">{t}</p><p class="sm">{d}</p></div></div>' for k, (t, d) in enumerate(PLAN, 1))
+    plan_rows = f'<p class="plan">{esc(PLAN_TEXT)}</p>'
     intro_short = f'''<section>
-<p class="k">zhol · the grant: spent and planned · 29 November 2026</p>
+<p class="k">zhol · the grant: spent and planned · 30 November 2026</p>
 <h1>About €{SPENT} spent. About €{GRANT - SPENT:,} kept for what comes next.</h1>
 <div class="gbar"><div class="gspent" style="width:{SPENT / GRANT * 100:.1f}%"><p>€{SPENT}</p></div><p class="gleft">€{GRANT - SPENT:,} to spend</p></div>
-<p class="lead" style="margin-top:8pt"><b>Spent so far:</b> {money("EUR", eur)} + {money("USD", usd)}, all on software. The {len(counted)} receipts and invoices are attached after this page.</p>
+<p class="lead" style="margin-top:8pt"><b>Spent so far:</b> {money("EUR", eur)} + {money("USD", usd)}, all on software. The {len(counted)} receipts and invoices follow this page by tool: ChatGPT, Higgsfield, Claude, then Netlify.</p>
 <h2>What the rest is for</h2>
 {plan_rows}
 <p class="foot">Out of the €{GRANT:,} grant from the Tech Europe Foundation. How much each part takes depends on the pilots.</p>
@@ -222,6 +227,7 @@ h1 {{ font-size: 25pt; font-weight: 600; letter-spacing: -.6pt; line-height: 1.1
 .gspent {{ position: absolute; left: 0; top: 0; height: 46pt; background: #a2311e; display: flex; align-items: center; justify-content: center }}
 .gspent p {{ font-size: 15pt; font-weight: 700; color: #fff }}
 .gleft {{ font-size: 18pt; font-weight: 700; letter-spacing: -.3pt; color: #352b28; margin-right: 16pt }}
+.plan {{ font-size: 12pt; line-height: 1.55; color: #352b28 }}
 .pl {{ display: grid; grid-template-columns: 30pt 1fr; gap: 14pt; align-items: baseline; padding: 11pt 0; border-bottom: .8pt solid #e2dbcc }}
 .pl-a {{ font-size: 21pt; font-weight: 700; letter-spacing: -.5pt; color: #a2311e }}
 .pl-t {{ font-size: 13pt; font-weight: 600; color: #352b28; margin-bottom: 2pt }}
@@ -270,7 +276,7 @@ section.doc {{ padding: {MARGIN}pt }}
             page.merge_transformed_page(sp, Transformation().scale(s).translate(x, y))
             w.add_page(page)
     assert i == len(frames_pdf.pages), (i, len(frames_pdf.pages))
-    w.add_metadata({"/Title": "zhol · the grant: spent and planned, 29 November 2026"})
+    w.add_metadata({"/Title": "zhol · the grant: spent and planned, 30 November 2026"})
     target = out / ("zhol-receipts-2026-09-11.pdf" if detailed else "zhol-spending-2026-11.pdf")
     with target.open("wb") as fh:
         w.write(fh)
