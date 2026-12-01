@@ -607,12 +607,13 @@ def world_scene(sid, dur, o):
     night table of the size comparison: Europe lights up in brick red, then the lanes reach out and the other
     continents warm up one after another."""
     w = json.load(open(os.path.join(HERE, "assets", "world.json")))
-    paths = "\n".join(f'        <path class="c {c["region"]}" d="{c["d"]}"/>' for c in w["countries"])
+    paths = "\n".join(f'        <path class="c {c["region"]}" d="{c["d"]}"' + (f' clip-path="url(#{sid}-eumask)"' if c.get("clip") else "") + '/>' for c in w["countries"])
     arcs = "\n".join(f'        <path class="arc" id="{sid}-a{k}" d="{d}"/>' for k, d in enumerate(w["arcs"]))
     body = f"""    <div id="{sid}-bg"></div>
     <div id="{sid}-grid"></div>
     <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
       <svg id="{sid}-svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="{sid}-eumask"><path d="{w["mask"]}"/></clipPath></defs>
         <g stroke="{NIGHT}" stroke-width="0.8" stroke-linejoin="round">
 {paths}
         </g>
@@ -683,7 +684,7 @@ def sizes_scene(sid, dur, o):
     tones = ["#d98f6f", "#a9c497", "#e5bb80", "#c4aa92", "#93bca3", "#eba98b", "#d6cb8c", "#b58f73"]
     base = "#cbbda6"
     us, cn, eu = data["regions"]
-    eu_paths = "\n".join(f'        <path class="eu" d="{c["d"]}" fill="{base}"/>' for c in eu["countries"])
+    eu_paths = "\n".join(f'        <path class="eu" d="{c["d"]}" fill="{base}"' + (f' clip-path="url(#{sid}-eumask)"' if c.get("clip") else "") + '/>' for c in eu["countries"])
     def lab(r, cls, sub):
         return (f'      <div class="lab {cls}" style="left:{r["cx"] - 300:.0f}px"><p class="n">{r["label"]}</p><p class="s">{sub}</p>'
                 f'<p class="a">≈ {r["area_mkm2"]:.1f} M km²</p></div>')
@@ -695,6 +696,7 @@ def sizes_scene(sid, dur, o):
 {glows}
       <p id="{sid}-k">Same scale · Natural Earth</p>
       <svg id="{sid}-svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="{sid}-eumask"><path d="{eu["mask"]}"/></clipPath></defs>
         <g stroke="{NIGHT}" stroke-width="1.3" stroke-linejoin="round">
         <path id="{sid}-us" d="{us["d"]}" fill="{base}"/>
         <path id="{sid}-ak" d="{us["ak"]}" fill="{base}"/>
@@ -749,17 +751,30 @@ def sizes_scene(sid, dur, o):
     if o.get("crowd"):
         # into Europe: the US and China step back, the map comes close, and a Zholdas for each big country walks on
         # (owner, 1 Dec 2026: «смоделируй туда жолдасов… под each nationality… очень плавно, классно анимировать»)
-        F, (fx, fy), Z = 3.6, (1445, 515), 6.8
-        crowd = [("uk", 1407, 456, 0, 0), ("nl", 1451, 498, 10, -8), ("fr", 1418, 545, 0, 0), ("de", 1479, 516, 26, 12),
-                 ("pl", 1537, 516, 8, 6), ("es", 1352, 575, 0, 0), ("it", 1478, 575, 0, 0)]
+        def centre(name, nudge=(0, 0)):
+            """the middle of the country's biggest piece of land on the size map, plus a small nudge in map pixels"""
+            c = next(c for c in eu["countries"] if c["name"] == name)
+            subs = [[(float(a), float(b)) for a, b in re.findall(r"(-?[\d.]+),(-?[\d.]+)", sp)] for sp in c["d"].split("M") if sp]
+            big = max(subs, key=len)
+            return sum(x for x, _ in big) / len(big) + nudge[0], sum(y for _, y in big) / len(big) + nudge[1]
+        # (code, country, nudge, size): the feet stand on the country; Switzerland smaller (owner, 1 Dec 2026: «в
+        # Италию поставь, в Швейцарию таких поменьше… моделируй кадр, чтобы… лаконично смотрелось»)
+        crowd = [("uk", "United Kingdom", (1, 6), 1.0), ("nl", "Netherlands", (-1, 1), 0.82), ("de", "Germany", (2, 3), 1.0),
+                 ("pl", "Poland", (0, 3), 1.0), ("fr", "France", (-2, 4), 1.0), ("ch", "Switzerland", (0, 2), 0.66),
+                 ("es", "Spain", (2, 2), 1.0), ("it", "Italy", (2, 6), 0.95)]
+        pts = {cc: centre(n, nd) for cc, n, nd, _ in crowd}
+        xs, ys = [p[0] for p in pts.values()], [p[1] for p in pts.values()]
+        fx, fy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2 - 8
+        F, Z = min(1500 / (max(xs) - min(xs) + 1), 560 / (max(ys) - min(ys) + 1), 4.2), 6.8
         figs, dims = [], json.load(open(os.path.join(HERE, "assets", "crowd", "sizes.json")))
-        for k, (cc, x, y, nx, ny) in enumerate(sorted(crowd, key=lambda c: c[2])):
-            X, Y = 960 + (x - fx) * F + nx, 540 + (y - fy) * F + ny
-            w, h = dims[cc][0] / 2, dims[cc][1] / 2          # one scale for all: the pictures share one framing
+        for k, (cc, name, nd, sc) in enumerate(sorted(crowd, key=lambda c: pts[c[0]][1])):
+            x, y = pts[cc]
+            X, Y = 960 + (x - fx) * F, 560 + (y - fy) * F
+            w, h = dims[cc][0] / 2 * 0.88 * sc, dims[cc][1] / 2 * 0.88 * sc   # one scale for all: the pictures share one framing
             figs.append(f'    <img id="{sid}-z-{cc}" class="zh" src="assets/crowd/{cc}.png" alt="" style="left:{X - w / 2:.0f}px;top:{Y - h + 16:.0f}px;width:{w:.0f}px">')
             script += f"""
-    tl.fromTo("#{sid}-z-{cc}", {{ opacity: 0, y: 46, scale: 0.82 }}, {{ opacity: 1, y: 0, scale: 1, duration: 1.0, ease: "power3.out", transformOrigin: "50% 100%" }}, {Z + 0.42 * k:.2f});
-    tl.to("#{sid}-z-{cc}", {{ y: -7, duration: 1.1, ease: "sine.inOut", repeat: 3, yoyo: true }}, {Z + 0.42 * k + 1.0:.2f});"""
+    tl.fromTo("#{sid}-z-{cc}", {{ opacity: 0, y: 36, scale: 0.86 }}, {{ opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power2.out", transformOrigin: "50% 100%" }}, {Z + 0.36 * k:.2f});
+    tl.to("#{sid}-z-{cc}", {{ y: -6, duration: 1.2, ease: "sine.inOut", repeat: 3, yoyo: true }}, {Z + 0.36 * k + 1.1:.2f});"""
         body = body.replace(f'    <div id="{sid}-grain"></div>', "\n".join(figs) + f'\n    <p id="{sid}-crowd-k">Dozens of governments · dozens of rules</p>\n    <div id="{sid}-grain"></div>')
         style += f"""
     #{sid} .zh, .zh {{ position: absolute; height: auto; z-index: 5; filter: drop-shadow(0 16px 14px rgba(10, 6, 4, .45)); }}
@@ -768,7 +783,7 @@ def sizes_scene(sid, dur, o):
       background: {RED}; color: #fff; font-size: 34px; font-weight: 800; letter-spacing: -0.01em; box-shadow: 0 16px 30px -16px rgba(60, 20, 10, .6); }}"""
         script += f"""
     tl.to("#{sid}-us, #{sid}-ak, #{sid}-cn, #{sid}-g-us, #{sid}-g-cn, #{sid}-akl, #{sid} .lab, #{sid}-k", {{ opacity: 0, duration: 0.9, ease: "power2.inOut" }}, 6.2);
-    tl.to("#{sid}-cam", {{ scale: {F}, x: {960 - fx}, y: {540 - fy}, duration: 1.8, ease: "power2.inOut", transformOrigin: "{fx}px {fy}px" }}, 6.4);
+    tl.to("#{sid}-cam", {{ scale: {F:.3f}, x: {960 - fx:.1f}, y: {560 - fy:.1f}, duration: 2.0, ease: "power2.inOut", transformOrigin: "{fx:.1f}px {fy:.1f}px" }}, 6.3);
     tl.to("#{sid}-g-eu", {{ opacity: 0.6, duration: 1.8, ease: "sine.inOut" }}, 6.4);
     tl.fromTo("#{sid}-crowd-k", {{ opacity: 0, y: -12 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }}, 7.4);
     tl.to("#{sid}-cam", {{ scale: {F * 1.04:.3f}, duration: {dur - 8.2:.1f}, ease: "sine.inOut" }}, 8.2);"""

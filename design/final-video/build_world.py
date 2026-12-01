@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 from build_sizes import EUROPE, clip, decode, lon_cut  # noqa: E402
+from europe_line import MASK, dense  # noqa: E402
 
 A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
 MIDDLE_EAST = {"Saudi Arabia", "Yemen", "Oman", "United Arab Emirates", "Qatar", "Kuwait", "Iraq", "Iran", "Jordan", "Israel",
@@ -72,19 +73,21 @@ def main():
     for name, polys in geoms.items():
         if name in ("Antarctica", "Fr. S. Antarctic Lands"):
             continue
-        if name == "Russia":   # Europe up to the Urals, the rest in Asia
-            # the mainland ring runs round the antimeridian (Chukotka): carry its western longitudes past 180 so the ring
-            # is whole, then cut at 60° E and at 180° (owner, 1 Dec 2026: «теперь там просто нет России»)
+        if name in ("Russia", "Kazakhstan"):
+            # drawn whole in Asia's colour, and again in Europe's colour clipped by the line of the Urals and the Ural
+            # River (europe_line.py), so the colours meet along the real line, not a cut at 60° E. Russia's ring runs
+            # round the antimeridian (Chukotka): its western longitudes are carried past 180, then cut at 180°.
             whole = []
             for p in polys:
                 r = p[0]
                 if max(q[0] for q in r) - min(q[0] for q in r) > 300:
                     r = [(q[0] + 360 if q[0] < 0 else q[0], q[1]) for q in r]
-                whole.append([r])
-            west = [[clip(r, lon_cut(60, "max")) for r in p] for p in whole if min(q[0] for q in p[0]) < 60]
-            east = [[clip(clip(r, lon_cut(60, "min")), lon_cut(180, "max")) for r in p] for p in whole if max(q[0] for q in p[0]) > 60 and min(q[0] for q in p[0]) < 180]
-            countries.append({"name": "Russia (Europe)", "region": "eu", "d": path([r for p in west for r in p if len(r) > 2])})
-            countries.append({"name": "Russia (Asia)", "region": "as", "d": path([r for p in east for r in p if len(r) > 2])})
+                r = clip(r, lon_cut(180, "max"))
+                if len(r) > 2:
+                    whole.append(r)
+            d = path(whole)
+            countries.append({"name": name, "region": "as", "d": d})
+            countries.append({"name": name + " (Europe)", "region": "eu", "d": d, "clip": True})
             continue
         rings = [r for p in polys for r in p[:1]]
         countries.append({"name": name, "region": region(name, polys), "d": path(rings)})
@@ -102,7 +105,9 @@ def main():
             nx, ny = -nx, -ny                                  # bend the arc upward
         k = (m[0] + dx / 2 + nx * dist * 0.22, m[1] + dy / 2 + ny * dist * 0.22)
         arcs.append(f"M{m[0]:.1f},{m[1]:.1f}Q{k[0]:.1f},{k[1]:.1f} {c[0]:.1f},{c[1]:.1f}")
-    json.dump({"scale": round(s, 2), "countries": countries, "arcs": arcs}, open(sys.argv[2], "w"))
+    mask = "M" + "L".join(f"{X(ee(lo, la)[0]):.1f},{Y(ee(lo, la)[1]):.1f}" for lo, la in dense(MASK)) + "Z"
+    countries.sort(key=lambda c: c.get("clip", False))           # the clipped European parts on top
+    json.dump({"scale": round(s, 2), "countries": countries, "arcs": arcs, "mask": mask}, open(sys.argv[2], "w"))
     from collections import Counter
     print("countries", len(countries), Counter(c["region"] for c in countries), "bytes", sum(len(c["d"]) for c in countries))
 

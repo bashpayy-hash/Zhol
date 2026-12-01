@@ -1,5 +1,5 @@
 {
- "what": "Zholdas for each big country of Europe, for the video's Europe scene (owner, 1 Dec 2026: «смоделируй туда жолдасов, которые под each nationality, major nationality в Европе… стереотипные… в Германии… прецель… пиво, во Франции… багет, в Англии… English breakfast, doing something… очень плавно, классно анимировать»). Each stands on a small round collectible-figure base, so he is never a bare cut-out.",
+ "what": "Zholdas for each big country of Europe, for the video's Europe scene (owner, 1 Dec 2026: «смоделируй туда жолдасов, которые под each nationality, major nationality в Европе… стереотипные… в Германии… прецель… пиво, во Франции… багет, в Англии… English breakfast, doing something… очень плавно, классно анимировать»). Each stands on a small round collectible-figure base, so he is never a bare cut-out. Owner, 1 Dec 2026: «убери у них кепки, какие-то вот национальные головные уборы поставь, в Италию поставь, в Швейцарию таких поменьше… чтобы… лаконично смотрелось» — no trucker caps, national hats instead; a smaller one in Switzerland; each stands on the middle of his country.",
  "settings": {
   "model": "gpt_image_2_6",
   "quality": "high",
@@ -8,50 +8,64 @@
   "background": "transparent",
   "medias": "both references (design/mascot/) as image_references: 2a20bb83-5d2d-4aa3-be59-3efd48133274, 619e25b1-eeb6-4f66-831e-99b84ccde4b5"
  },
- "prompt_pattern": "the reference character with his proportions in words (very big round head about half of his height, small torso, very short arms to the hips, very short legs, no elbows or knees), on a small round base of <base>, holding <what>; soft warm daylight, realistic photo of a plush toy, felt with stitching, transparent background, no text, flags or logos",
+ "prompt_pattern": "the reference character without his trucker cap, wearing <hat> with his proportions in words (very big round head about half of his height, small torso, very short arms to the hips, very short legs, no elbows or knees), on a small round base of <base>, holding <what>; soft warm daylight, realistic photo of a plush toy, felt with stitching, transparent background, no text, flags or logos",
  "processing": "alpha trimmed, scaled to 25 % (one scale for all, so they keep their sizes against each other), shown at half that size",
  "figures": {
   "de": {
-   "higgsfield_image_job": "cd83f6d1-13d7-4497-aac9-4aeca7f46468",
+   "higgsfield_image_job": "2c1a4997-168e-4317-82ef-3cfd949d6d94",
    "holds": "a big pretzel and a beer stein, raised",
    "base": "felt cobblestones",
-   "file": "design/final-video/hf/assets/crowd/de.png"
+   "file": "design/final-video/hf/assets/crowd/de.png",
+   "hat": "green Bavarian alpine hat with a feather tuft"
   },
   "fr": {
-   "higgsfield_image_job": "4537e67e-8e46-43d3-9023-966a43814164",
+   "higgsfield_image_job": "79b3bd39-a734-4423-871a-3be518879870",
    "holds": "a long baguette under one arm, nibbling it, a croissant bag",
    "base": "pale felt pavement",
-   "file": "design/final-video/hf/assets/crowd/fr.png"
+   "file": "design/final-video/hf/assets/crowd/fr.png",
+   "hat": "black beret"
   },
   "uk": {
-   "higgsfield_image_job": "85bd36f3-cd21-42b6-b7dd-2100e4f459da",
+   "higgsfield_image_job": "4bbdb3f0-0096-4f56-a527-22824db5460f",
    "holds": "a full English breakfast on a plate and a cup of tea",
    "base": "green felt lawn",
-   "file": "design/final-video/hf/assets/crowd/uk.png"
+   "file": "design/final-video/hf/assets/crowd/uk.png",
+   "hat": "black bowler hat"
   },
   "it": {
-   "higgsfield_image_job": "205d9a38-534b-44da-8767-6209a9a272f1",
+   "higgsfield_image_job": "bd005fba-66b6-48a3-8598-4d6cc0253d6a",
    "holds": "a pizza margherita on a wooden peel",
    "base": "terracotta felt tiles",
-   "file": "design/final-video/hf/assets/crowd/it.png"
+   "file": "design/final-video/hf/assets/crowd/it.png",
+   "hat": "straw gondolier boater with a red ribbon"
   },
   "es": {
-   "higgsfield_image_job": "3f9e5afa-ecb4-4470-91dc-da260480b513",
+   "higgsfield_image_job": "a552bb7f-4d6c-4e70-b9e6-854c65ee4982",
    "holds": "a paella pan, steaming",
    "base": "ochre felt tiles",
-   "file": "design/final-video/hf/assets/crowd/es.png"
+   "file": "design/final-video/hf/assets/crowd/es.png",
+   "hat": "black flat-brimmed sombrero cordobes"
   },
   "nl": {
-   "higgsfield_image_job": "0ca972ed-1166-4c06-bfb8-43a54749e9f7",
+   "higgsfield_image_job": "28c6db0b-0c49-4246-a638-75e46830c45e",
    "holds": "a bunch of tulips, tiny clogs at his feet",
    "base": "red felt bricks",
-   "file": "design/final-video/hf/assets/crowd/nl.png"
+   "file": "design/final-video/hf/assets/crowd/nl.png",
+   "hat": "knitted orange beanie"
   },
   "pl": {
-   "higgsfield_image_job": "64aee670-93b4-44e9-9e11-aaf1a5b85601",
+   "higgsfield_image_job": "cbc981c9-b8d4-4075-b032-e20ff7786454",
    "holds": "a plate of pierogi",
    "base": "wooden felt planks",
-   "file": "design/final-video/hf/assets/crowd/pl.png"
+   "file": "design/final-video/hf/assets/crowd/pl.png",
+   "hat": "black Tatra highlander hat with white shells"
+  },
+  "ch": {
+   "holds": "a small wheel of holey cheese and a brass cowbell",
+   "base": "green felt alpine meadow with tiny white flowers",
+   "file": "design/final-video/hf/assets/crowd/ch.png",
+   "higgsfield_image_job": "536dbc59-7e70-4581-8d16-a36f0f863442",
+   "hat": "small round black embroidered alpine herder cap"
   }
  }
 }

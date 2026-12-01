@@ -12,14 +12,20 @@ script prints each region's area, to check against those figures.
 """
 import json
 import math
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from europe_line import MASK, dense, inside as in_europe  # noqa: E402
 
 R = 6371.0
 EUROPE = {"Albania", "Andorra", "Austria", "Belarus", "Belgium", "Bosnia and Herz.", "Bulgaria", "Croatia", "Czechia",
           "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy",
           "Kosovo", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta", "Moldova", "Monaco", "Montenegro",
           "Netherlands", "Macedonia", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "San Marino",
-          "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom", "Vatican"}
+          "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom", "Vatican", "Kazakhstan"}
+# drawn whole and clipped by the line of the Urals and the Ural River (europe_line.py): only their European part shows
+CLIPPED = {"Russia", "Kazakhstan"}
 
 
 def decode(topo):
@@ -119,15 +125,17 @@ def main():
     china = geoms["China"]
     europe = {}
     for name in EUROPE & set(geoms):
-        polys = [p for p in geoms[name] if name == "Russia" or inside(p, (-25, 34, 61, 72))]
-        if name == "Russia":                     # west of the Urals only: cut first, then keep what lies in Europe
+        polys = [p for p in geoms[name] if name in CLIPPED or inside(p, (-25, 34, 61, 72))]
+        if name in CLIPPED:   # a box around the European part; the line itself is drawn by the clip
             cut = []
             for p in polys:
-                rings = [clip(clip(r, lon_cut(60, "max")), lon_cut(19, "min")) for r in p]
+                if max(q[0] for q in p[0]) - min(q[0] for q in p[0]) > 300:   # the mainland runs round the antimeridian
+                    p = [[(q[0] + 360 if q[0] < 0 else q[0], q[1]) for q in r] for r in p]
+                rings = [clip(clip(r, lon_cut(75, "max")), lon_cut(19, "min")) for r in p]
                 rings = [r for r in rings if len(r) > 2]
                 if rings:
                     cut.append(rings)
-            polys = [p for p in cut if inside(p, (19, 40, 61, 69.5))]
+            polys = [p for p in cut if inside(p, (19, 40, 76, 69.5))]
         if polys:
             europe[name] = polys
 
@@ -136,9 +144,25 @@ def main():
     regions["us"] = {"parts": [region(us48, us_proj)[0], region(alaska, ak_proj)[0]], "area": a_us48 + a_ak}
     regions["cn"] = {"parts": [region(china, cn_proj)[0]], "area": region(china, cn_proj)[1]}
     eu_parts, eu_area = {}, 0.0
+    from PIL import Image, ImageDraw
     for name, polys in sorted(europe.items()):
         pr, a = region(polys, eu_proj)
         eu_parts[name] = pr
+        if name in CLIPPED:
+            px = 4.0
+            xs = [x for rings in pr for r in rings for x, _ in r]; ys = [y for rings in pr for r in rings for _, y in r]
+            x0, y0 = min(xs), min(ys)
+            W, H = int((max(xs) - x0) / px) + 2, int((max(ys) - y0) / px) + 2
+            land, mask = Image.new("1", (W, H)), Image.new("1", (W, H))
+            dl, dm = ImageDraw.Draw(land), ImageDraw.Draw(mask)
+            for rings in pr:
+                dl.polygon([((x - x0) / px, (y - y0) / px) for x, y in rings[0]], fill=1)
+                for hole in rings[1:]:
+                    dl.polygon([((x - x0) / px, (y - y0) / px) for x, y in hole], fill=0)
+            dm.polygon([((eu_proj(lo, la)[0] - x0) / px, (eu_proj(lo, la)[1] - y0) / px) for lo, la in dense(MASK)], fill=1)
+            from PIL import ImageChops
+            a = ImageChops.logical_and(land, mask).convert("L").histogram()[255] * px * px
+            print(name, "European part", round(a / 1e6, 2), "M km²")
         eu_area += a
     regions["eu"] = {"countries": eu_parts, "area": eu_area}
     for k in ("us", "cn", "eu"):
@@ -153,7 +177,8 @@ def main():
     b48 = bbox(regions["us"]["parts"][0])
     bak = bbox(regions["us"]["parts"][1])
     bcn = bbox(regions["cn"]["parts"][0])
-    beu = bbox([r for v in eu_parts.values() for r in v])
+    inv = lambda name, rings_list: rings_list if name not in CLIPPED else [[[p for p, (lo, la) in zip(r, orig) if in_europe(lo, la)] or r[:1] for r, orig in zip(rings, o)] for rings, o in zip(rings_list, [[r for r in poly if len(r) > 2] for poly in europe[name]])]
+    beu = bbox([r for n, v in eu_parts.items() for r in inv(n, v)])
     w_us = b48[2] - b48[0] + 0.0
     w = w_us + (bcn[2] - bcn[0]) + (beu[2] - beu[0])
     gap, left, usable_w = 150, 110, 1920 - 220 - 300
@@ -185,8 +210,9 @@ def main():
                            "cx": x + (bcn[2] - bcn[0]) * s / 2, "area_mkm2": round(regions["cn"]["area"] / 1e6, 1)})
     x += (bcn[2] - bcn[0]) * s + gap
     dx, dy = x - beu[0] * s, base - beu[3] * s
-    eu = [{"name": n, "d": path(p, dx, dy)} for n, p in eu_parts.items()]
-    out["regions"].append({"id": "eu", "label": "Europe", "sub": f"{len(eu)} countries", "countries": eu,
+    eu = [{"name": n, "d": path(p, dx, dy), **({"clip": True} if n in CLIPPED else {})} for n, p in eu_parts.items()]
+    mask_d = "M" + "L".join(f"{(eu_proj(lo, la)[0] * s + dx):.1f},{(eu_proj(lo, la)[1] * s + dy):.1f}" for lo, la in dense(MASK)) + "Z"
+    out["regions"].append({"id": "eu", "label": "Europe", "sub": f"{len(eu)} countries", "countries": eu, "mask": mask_d,
                            "cx": x + (beu[2] - beu[0]) * s / 2, "area_mkm2": round(eu_area / 1e6, 1)})
     json.dump(out, open(sys.argv[2], "w"))
     print("scale", out["scale_km_per_px"], "km/px; right edge", round(x + (beu[2] - beu[0]) * s))

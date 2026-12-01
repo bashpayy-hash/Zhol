@@ -55,7 +55,7 @@ zhol.live». Отдельного слайда команды нет («прос
 | Время, с | Сцена | Что говорит Алихан | Что на экране |
 |---|---|---|---|
 | 0–9,2 | интро (снято) | «This video is mainly going to be about the website that I've spent countless hours to build, and it's kind of working, so here we go.» | Алихан в кадре, плашка «Alikhan · zhol · Bocconi University, Milan» |
-| 9,2–21,2 | Европа | «Europe is as big as the US or China. Each of them has one government. Europe has dozens, big and small, each with its own rules, strikes and protests.» | США, Китай и Европа в одном масштабе; потом карта приближается к Европе, и на свои страны выходят семь Жолдасов: крендель и пиво, багет, английский завтрак, пицца, паэлья, тюльпаны, пироги |
+| 9,2–21,2 | Европа | «Europe is as big as the US or China. Each of them has one government. Europe has dozens, big and small, each with its own rules, strikes and protests.» | США, Китай и Европа в одном масштабе; потом карта приближается к Европе, и на свои страны выходят восемь Жолдасов в национальных шапках: крендель и пиво, багет, английский завтрак, пицца, паэлья, тюльпаны, пироги, маленький швейцарец с сыром; граница Европы — по Уралу и реке Урал, с западом Казахстана |
 | 21,2–23,8 | сайт | «So we built zhol.» | Главная zhol.live: заголовок выходит по строкам |
 | 23,8–30,2 | что читает радар | «It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.» | Обложка радара; карточка «What the radar reads» с частотой каждого источника |
 | 30,2–35,8 | радар | «It shows every ban, closure and strike ahead, with its odds.» | Карточки событий выходят по очереди, проценты считаются, полосы заполняются |
