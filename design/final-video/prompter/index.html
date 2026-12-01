@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #0f0d0c; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0f0d0c; font-family: Inter, sans-serif; }
+  .line { position: absolute; left: 0; right: 0; top: 18px; text-align: center; }
+  .line p { margin: 0; }
+  .role { font-size: 26px; font-weight: 800; letter-spacing: .04em; }
+  .text { margin: 12px auto 0 !important; max-width: 1640px; font-size: 66px; line-height: 1.22; font-weight: 800; letter-spacing: -0.015em; color: #5f5751; }
+  .prog { margin: 22px auto 0; width: 900px; height: 6px; border-radius: 3px; background: #2a2420; overflow: hidden; }
+  .prog i { display: block; height: 100%; background: #f3c46b; }
+  .next { margin-top: 22px !important; font-size: 30px; font-weight: 600; color: #6e6660; max-width: 1500px; margin-left: auto !important; margin-right: auto !important; }
+  .count { position: absolute; left: 0; right: 0; top: 640px; text-align: center; }
+  .count p { margin: 0; }
+  .cl { font-size: 34px; font-weight: 700; color: #b9ada3; }
+  .cn span { display: inline-block; margin: 14px 26px 0; font-size: 120px; font-weight: 900; color: #f3c46b; opacity: .25; }
+  .scene { position: absolute; left: 0; right: 0; bottom: 70px; margin: 0; text-align: center; font-size: 28px; font-weight: 600; color: #7d736b; }
+  #clock { position: absolute; right: 40px; bottom: 26px; margin: 0; font-size: 26px; font-weight: 700; color: #5f5751; font-variant-numeric: tabular-nums; }
+  #help { position: absolute; left: 40px; bottom: 26px; margin: 0; font-size: 22px; color: #5f5751; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="73.0" data-width="1920" data-height="1080">
+    <div id="l0" class="clip line" data-start="2.05" data-duration="3.15">
+      <p class="role" style="color:#8a8079">YOUR INTRO · already recorded · just follow</p>
+      <p class="text"><span id="w0-0" class="w">This</span> <span id="w0-1" class="w">video</span> <span id="w0-2" class="w">is</span> <span id="w0-3" class="w">mainly</span> <span id="w0-4" class="w">going</span> <span id="w0-5" class="w">to</span> <span id="w0-6" class="w">be</span> <span id="w0-7" class="w">about</span> <span id="w0-8" class="w">the</span> <span id="w0-9" class="w">website</span></p>
+      <div class="prog"><i id="p0"></i></div>
+      <p class="next">Next: that I’ve spent countless hours to build,</p>
+    </div>
+    <div id="l1" class="clip line" data-start="5.20" data-duration="3.20">
+      <p class="role" style="color:#8a8079">YOUR INTRO · already recorded · just follow</p>
+      <p class="text"><span id="w1-0" class="w">that</span> <span id="w1-1" class="w">I’ve</span> <span id="w1-2" class="w">spent</span> <span id="w1-3" class="w">countless</span> <span id="w1-4" class="w">hours</span> <span id="w1-5" class="w">to</span> <span id="w1-6" class="w">build,</span></p>
+      <div class="prog"><i id="p1"></i></div>
+      <p class="next">Next: and it’s kind of working, so here we go.</p>
+    </div>
+    <div id="l2" class="clip line" data-start="8.40" data-duration="3.00">
+      <p class="role" style="color:#8a8079">YOUR INTRO · already recorded · just follow</p>
+      <p class="text"><span id="w2-0" class="w">and</span> <span id="w2-1" class="w">it’s</span> <span id="w2-2" class="w">kind</span> <span id="w2-3" class="w">of</span> <span id="w2-4" class="w">working,</span> <span id="w2-5" class="w">so</span> <span id="w2-6" class="w">here</span> <span id="w2-7" class="w">we</span> <span id="w2-8" class="w">go.</span></p>
+      <div class="prog"><i id="p2"></i></div>
+      <p class="next">Next: When I was in Sicily, there was no water, on an island millions of tourists visit.</p>
+    </div>
+    <div id="l3" class="clip line" data-start="11.40" data-duration="7.20">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w3-0" class="w">When</span> <span id="w3-1" class="w">I</span> <span id="w3-2" class="w">was</span> <span id="w3-3" class="w">in</span> <span id="w3-4" class="w">Sicily,</span> <span id="w3-5" class="w">there</span> <span id="w3-6" class="w">was</span> <span id="w3-7" class="w">no</span> <span id="w3-8" class="w">water,</span> <span id="w3-9" class="w">on</span> <span id="w3-10" class="w">an</span> <span id="w3-11" class="w">island</span> <span id="w3-12" class="w">millions</span> <span id="w3-13" class="w">of</span> <span id="w3-14" class="w">tourists</span> <span id="w3-15" class="w">visit.</span></p>
+      <div class="prog"><i id="p3"></i></div>
+      <p class="next">Next: Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.</p>
+    </div>
+    <div id="l4" class="clip line" data-start="18.60" data-duration="10.00">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w4-0" class="w">Europe</span> <span id="w4-1" class="w">is</span> <span id="w4-2" class="w">as</span> <span id="w4-3" class="w">big</span> <span id="w4-4" class="w">as</span> <span id="w4-5" class="w">the</span> <span id="w4-6" class="w">US</span> <span id="w4-7" class="w">or</span> <span id="w4-8" class="w">China.</span> <span id="w4-9" class="w">Each</span> <span id="w4-10" class="w">of</span> <span id="w4-11" class="w">them</span> <span id="w4-12" class="w">has</span> <span id="w4-13" class="w">one</span> <span id="w4-14" class="w">government.</span> <span id="w4-15" class="w">Europe</span> <span id="w4-16" class="w">has</span> <span id="w4-17" class="w">dozens,</span> <span id="w4-18" class="w">each</span> <span id="w4-19" class="w">with</span> <span id="w4-20" class="w">its</span> <span id="w4-21" class="w">own</span> <span id="w4-22" class="w">rules.</span></p>
+      <div class="prog"><i id="p4"></i></div>
+      <p class="next">Next: So we built zhol.</p>
+    </div>
+    <div id="l5" class="clip line" data-start="28.60" data-duration="2.00">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w5-0" class="w">So</span> <span id="w5-1" class="w">we</span> <span id="w5-2" class="w">built</span> <span id="w5-3" class="w">zhol.</span></p>
+      <div class="prog"><i id="p5"></i></div>
+      <p class="next">Next: It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.</p>
+    </div>
+    <div id="l6" class="clip line" data-start="30.60" data-duration="6.80">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w6-0" class="w">It</span> <span id="w6-1" class="w">reads</span> <span id="w6-2" class="w">the</span> <span id="w6-3" class="w">news</span> <span id="w6-4" class="w">in</span> <span id="w6-5" class="w">four</span> <span id="w6-6" class="w">languages</span> <span id="w6-7" class="w">every</span> <span id="w6-8" class="w">30</span> <span id="w6-9" class="w">minutes,</span> <span id="w6-10" class="w">and</span> <span id="w6-11" class="w">operators’</span> <span id="w6-12" class="w">pages</span> <span id="w6-13" class="w">and</span> <span id="w6-14" class="w">strike</span> <span id="w6-15" class="w">calendars.</span></p>
+      <div class="prog"><i id="p6"></i></div>
+      <p class="next">Next: It shows every ban, closure and strike ahead, with its odds.</p>
+    </div>
+    <div id="l7" class="clip line" data-start="37.40" data-duration="5.80">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w7-0" class="w">It</span> <span id="w7-1" class="w">shows</span> <span id="w7-2" class="w">every</span> <span id="w7-3" class="w">ban,</span> <span id="w7-4" class="w">closure</span> <span id="w7-5" class="w">and</span> <span id="w7-6" class="w">strike</span> <span id="w7-7" class="w">ahead,</span> <span id="w7-8" class="w">with</span> <span id="w7-9" class="w">its</span> <span id="w7-10" class="w">odds.</span></p>
+      <div class="prog"><i id="p7"></i></div>
+      <p class="next">Next: Pick your route, and see what each event costs and how to avoid it.</p>
+    </div>
+    <div id="l8" class="clip line" data-start="43.20" data-duration="7.00">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w8-0" class="w">Pick</span> <span id="w8-1" class="w">your</span> <span id="w8-2" class="w">route,</span> <span id="w8-3" class="w">and</span> <span id="w8-4" class="w">see</span> <span id="w8-5" class="w">what</span> <span id="w8-6" class="w">each</span> <span id="w8-7" class="w">event</span> <span id="w8-8" class="w">costs</span> <span id="w8-9" class="w">and</span> <span id="w8-10" class="w">how</span> <span id="w8-11" class="w">to</span> <span id="w8-12" class="w">avoid</span> <span id="w8-13" class="w">it.</span></p>
+      <div class="prog"><i id="p8"></i></div>
+      <p class="next">Next: Your lanes get their own risk report.</p>
+    </div>
+    <div id="l9" class="clip line" data-start="50.20" data-duration="3.80">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w9-0" class="w">Your</span> <span id="w9-1" class="w">lanes</span> <span id="w9-2" class="w">get</span> <span id="w9-3" class="w">their</span> <span id="w9-4" class="w">own</span> <span id="w9-5" class="w">risk</span> <span id="w9-6" class="w">report.</span></p>
+      <div class="prog"><i id="p9"></i></div>
+      <p class="next">Next: Drivers tell Zholdas, our assistant, what they see.</p>
+    </div>
+    <div id="l10" class="clip line" data-start="54.00" data-duration="3.80">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w10-0" class="w">Drivers</span> <span id="w10-1" class="w">tell</span> <span id="w10-2" class="w">Zholdas,</span> <span id="w10-3" class="w">our</span> <span id="w10-4" class="w">assistant,</span> <span id="w10-5" class="w">what</span> <span id="w10-6" class="w">they</span> <span id="w10-7" class="w">see.</span></p>
+      <div class="prog"><i id="p10"></i></div>
+      <p class="next">Next: Next comes the network: offices warning each other.</p>
+    </div>
+    <div id="l11" class="clip line" data-start="57.80" data-duration="3.20">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w11-0" class="w">Next</span> <span id="w11-1" class="w">comes</span> <span id="w11-2" class="w">the</span> <span id="w11-3" class="w">network:</span> <span id="w11-4" class="w">offices</span> <span id="w11-5" class="w">warning</span> <span id="w11-6" class="w">each</span> <span id="w11-7" class="w">other.</span></p>
+      <div class="prog"><i id="p11"></i></div>
+      <p class="next">Next: Europe first. Later, the whole world.</p>
+    </div>
+    <div id="l12" class="clip line" data-start="61.00" data-duration="3.20">
+      <p class="role" style="color:#9ec8a1">VOICE · read aloud</p>
+      <p class="text"><span id="w12-0" class="w">Europe</span> <span id="w12-1" class="w">first.</span> <span id="w12-2" class="w">Later,</span> <span id="w12-3" class="w">the</span> <span id="w12-4" class="w">whole</span> <span id="w12-5" class="w">world.</span></p>
+      <div class="prog"><i id="p12"></i></div>
+      <p class="next">Next: I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.</p>
+    </div>
+    <div id="l13" class="clip line" data-start="64.20" data-duration="8.80">
+      <p class="role" style="color:#f08f6d">ON CAMERA · look at the lens</p>
+      <p class="text"><span id="w13-0" class="w">I’m</span> <span id="w13-1" class="w">Alikhan.</span> <span id="w13-2" class="w">Me</span> <span id="w13-3" class="w">and</span> <span id="w13-4" class="w">my</span> <span id="w13-5" class="w">team,</span> <span id="w13-6" class="w">Inkara</span> <span id="w13-7" class="w">and</span> <span id="w13-8" class="w">Tomiris,</span> <span id="w13-9" class="w">look</span> <span id="w13-10" class="w">forward</span> <span id="w13-11" class="w">to</span> <span id="w13-12" class="w">making</span> <span id="w13-13" class="w">a</span> <span id="w13-14" class="w">difference.</span></p>
+      <div class="prog"><i id="p13"></i></div>
+      <p class="next">Last line</p>
+    </div>
+    <div id="c0" class="clip count" data-start="0.00" data-duration="3"><p class="cl">Start recording, then wait</p><p class="cn"><span id="c0-3">3</span><span id="c0-2">2</span><span id="c0-1">1</span></p></div>
+    <div id="c1" class="clip count" data-start="9.40" data-duration="3"><p class="cl">Get ready</p><p class="cn"><span id="c1-3">3</span><span id="c1-2">2</span><span id="c1-1">1</span></p></div>
+    <div id="c2" class="clip count" data-start="62.20" data-duration="3"><p class="cl">On camera now</p><p class="cn"><span id="c2-3">3</span><span id="c2-2">2</span><span id="c2-1">1</span></p></div>
+    <p id="s-open" class="clip scene" data-start="3.00" data-duration="9.20">On screen: you, the intro</p>
+    <p id="s-sicily" class="clip scene" data-start="12.20" data-duration="7.20">On screen: the map of Italy, Sicily lights up</p>
+    <p id="s-sizes" class="clip scene" data-start="19.40" data-duration="10.00">On screen: the US, China and Europe at one scale</p>
+    <p id="s-site" class="clip scene" data-start="29.40" data-duration="32.40">On screen: zhol.live, screen by screen</p>
+    <p id="s-world" class="clip scene" data-start="61.80" data-duration="3.20">On screen: the world map, Europe first</p>
+    <p id="s-close" class="clip scene" data-start="65.00" data-duration="6.60">On screen: you, on camera</p>
+    <p id="s-end" class="clip scene" data-start="71.60" data-duration="1.40">On screen: zhol.live</p>
+    <p id="clock">0:00</p>
+    <p id="help">Prompter · not part of the film · keep the laptop camera just above this text</p>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.05);
+    tl.fromTo("#p0", { scaleX: 0 }, { scaleX: 1, duration: 3.05, ease: "none", transformOrigin: "0% 50%" }, 3.05);
+    tl.set("#w0-0", { color: "#f3c46b" }, 3.05); tl.set("#w0-0", { color: "#ffffff" }, 3.35);
+    tl.set("#w0-1", { color: "#f3c46b" }, 3.35); tl.set("#w0-1", { color: "#ffffff" }, 3.70);
+    tl.set("#w0-2", { color: "#f3c46b" }, 3.70); tl.set("#w0-2", { color: "#ffffff" }, 3.90);
+    tl.set("#w0-3", { color: "#f3c46b" }, 3.90); tl.set("#w0-3", { color: "#ffffff" }, 4.30);
+    tl.set("#w0-4", { color: "#f3c46b" }, 4.30); tl.set("#w0-4", { color: "#ffffff" }, 4.65);
+    tl.set("#w0-5", { color: "#f3c46b" }, 4.65); tl.set("#w0-5", { color: "#ffffff" }, 4.85);
+    tl.set("#w0-6", { color: "#f3c46b" }, 4.85); tl.set("#w0-6", { color: "#ffffff" }, 5.05);
+    tl.set("#w0-7", { color: "#f3c46b" }, 5.05); tl.set("#w0-7", { color: "#ffffff" }, 5.40);
+    tl.set("#w0-8", { color: "#f3c46b" }, 5.40); tl.set("#w0-8", { color: "#ffffff" }, 5.65);
+    tl.set("#w0-9", { color: "#f3c46b" }, 5.65); tl.set("#w0-9", { color: "#ffffff" }, 6.10);
+    tl.fromTo("#l1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.20);
+    tl.fromTo("#p1", { scaleX: 0 }, { scaleX: 1, duration: 3.10, ease: "none", transformOrigin: "0% 50%" }, 6.20);
+    tl.set("#w1-0", { color: "#f3c46b" }, 6.20); tl.set("#w1-0", { color: "#ffffff" }, 6.57);
+    tl.set("#w1-1", { color: "#f3c46b" }, 6.57); tl.set("#w1-1", { color: "#ffffff" }, 6.88);
+    tl.set("#w1-2", { color: "#f3c46b" }, 6.88); tl.set("#w1-2", { color: "#ffffff" }, 7.32);
+    tl.set("#w1-3", { color: "#f3c46b" }, 7.32); tl.set("#w1-3", { color: "#ffffff" }, 8.00);
+    tl.set("#w1-4", { color: "#f3c46b" }, 8.00); tl.set("#w1-4", { color: "#ffffff" }, 8.43);
+    tl.set("#w1-5", { color: "#f3c46b" }, 8.43); tl.set("#w1-5", { color: "#ffffff" }, 8.68);
+    tl.set("#w1-6", { color: "#f3c46b" }, 8.68); tl.set("#w1-6", { color: "#ffffff" }, 9.30);
+    tl.fromTo("#l2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 8.40);
+    tl.fromTo("#p2", { scaleX: 0 }, { scaleX: 1, duration: 2.60, ease: "none", transformOrigin: "0% 50%" }, 9.40);
+    tl.set("#w2-0", { color: "#f3c46b" }, 9.40); tl.set("#w2-0", { color: "#ffffff" }, 9.65);
+    tl.set("#w2-1", { color: "#f3c46b" }, 9.65); tl.set("#w2-1", { color: "#ffffff" }, 9.89);
+    tl.set("#w2-2", { color: "#f3c46b" }, 9.89); tl.set("#w2-2", { color: "#ffffff" }, 10.18);
+    tl.set("#w2-3", { color: "#f3c46b" }, 10.18); tl.set("#w2-3", { color: "#ffffff" }, 10.38);
+    tl.set("#w2-4", { color: "#f3c46b" }, 10.38); tl.set("#w2-4", { color: "#ffffff" }, 10.97);
+    tl.set("#w2-5", { color: "#f3c46b" }, 10.97); tl.set("#w2-5", { color: "#ffffff" }, 11.17);
+    tl.set("#w2-6", { color: "#f3c46b" }, 11.17); tl.set("#w2-6", { color: "#ffffff" }, 11.46);
+    tl.set("#w2-7", { color: "#f3c46b" }, 11.46); tl.set("#w2-7", { color: "#ffffff" }, 11.66);
+    tl.set("#w2-8", { color: "#f3c46b" }, 11.66); tl.set("#w2-8", { color: "#ffffff" }, 12.00);
+    tl.fromTo("#l3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 11.40);
+    tl.fromTo("#p3", { scaleX: 0 }, { scaleX: 1, duration: 6.60, ease: "none", transformOrigin: "0% 50%" }, 12.40);
+    tl.set("#w3-0", { color: "#f3c46b" }, 12.40); tl.set("#w3-0", { color: "#ffffff" }, 12.78);
+    tl.set("#w3-1", { color: "#f3c46b" }, 12.78); tl.set("#w3-1", { color: "#ffffff" }, 12.97);
+    tl.set("#w3-2", { color: "#f3c46b" }, 12.97); tl.set("#w3-2", { color: "#ffffff" }, 13.28);
+    tl.set("#w3-3", { color: "#f3c46b" }, 13.28); tl.set("#w3-3", { color: "#ffffff" }, 13.53);
+    tl.set("#w3-4", { color: "#f3c46b" }, 13.53); tl.set("#w3-4", { color: "#ffffff" }, 14.22);
+    tl.set("#w3-5", { color: "#f3c46b" }, 14.22); tl.set("#w3-5", { color: "#ffffff" }, 14.66);
+    tl.set("#w3-6", { color: "#f3c46b" }, 14.66); tl.set("#w3-6", { color: "#ffffff" }, 14.98);
+    tl.set("#w3-7", { color: "#f3c46b" }, 14.98); tl.set("#w3-7", { color: "#ffffff" }, 15.23);
+    tl.set("#w3-8", { color: "#f3c46b" }, 15.23); tl.set("#w3-8", { color: "#ffffff" }, 15.86);
+    tl.set("#w3-9", { color: "#f3c46b" }, 15.86); tl.set("#w3-9", { color: "#ffffff" }, 16.11);
+    tl.set("#w3-10", { color: "#f3c46b" }, 16.11); tl.set("#w3-10", { color: "#ffffff" }, 16.36);
+    tl.set("#w3-11", { color: "#f3c46b" }, 16.36); tl.set("#w3-11", { color: "#ffffff" }, 16.86);
+    tl.set("#w3-12", { color: "#f3c46b" }, 16.86); tl.set("#w3-12", { color: "#ffffff" }, 17.49);
+    tl.set("#w3-13", { color: "#f3c46b" }, 17.49); tl.set("#w3-13", { color: "#ffffff" }, 17.74);
+    tl.set("#w3-14", { color: "#f3c46b" }, 17.74); tl.set("#w3-14", { color: "#ffffff" }, 18.37);
+    tl.set("#w3-15", { color: "#f3c46b" }, 18.37); tl.set("#w3-15", { color: "#ffffff" }, 19.00);
+    tl.fromTo("#l4", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.60);
+    tl.fromTo("#p4", { scaleX: 0 }, { scaleX: 1, duration: 9.40, ease: "none", transformOrigin: "0% 50%" }, 19.60);
+    tl.set("#w4-0", { color: "#f3c46b" }, 19.60); tl.set("#w4-0", { color: "#ffffff" }, 20.12);
+    tl.set("#w4-1", { color: "#f3c46b" }, 20.12); tl.set("#w4-1", { color: "#ffffff" }, 20.38);
+    tl.set("#w4-2", { color: "#f3c46b" }, 20.38); tl.set("#w4-2", { color: "#ffffff" }, 20.64);
+    tl.set("#w4-3", { color: "#f3c46b" }, 20.64); tl.set("#w4-3", { color: "#ffffff" }, 20.96);
+    tl.set("#w4-4", { color: "#f3c46b" }, 20.96); tl.set("#w4-4", { color: "#ffffff" }, 21.22);
+    tl.set("#w4-5", { color: "#f3c46b" }, 21.22); tl.set("#w4-5", { color: "#ffffff" }, 21.54);
+    tl.set("#w4-6", { color: "#f3c46b" }, 21.54); tl.set("#w4-6", { color: "#ffffff" }, 21.80);
+    tl.set("#w4-7", { color: "#f3c46b" }, 21.80); tl.set("#w4-7", { color: "#ffffff" }, 22.06);
+    tl.set("#w4-8", { color: "#f3c46b" }, 22.06); tl.set("#w4-8", { color: "#ffffff" }, 22.71);
+    tl.set("#w4-9", { color: "#f3c46b" }, 22.71); tl.set("#w4-9", { color: "#ffffff" }, 23.10);
+    tl.set("#w4-10", { color: "#f3c46b" }, 23.10); tl.set("#w4-10", { color: "#ffffff" }, 23.36);
+    tl.set("#w4-11", { color: "#f3c46b" }, 23.36); tl.set("#w4-11", { color: "#ffffff" }, 23.75);
+    tl.set("#w4-12", { color: "#f3c46b" }, 23.75); tl.set("#w4-12", { color: "#ffffff" }, 24.07);
+    tl.set("#w4-13", { color: "#f3c46b" }, 24.07); tl.set("#w4-13", { color: "#ffffff" }, 24.40);
+    tl.set("#w4-14", { color: "#f3c46b" }, 24.40); tl.set("#w4-14", { color: "#ffffff" }, 25.37);
+    tl.set("#w4-15", { color: "#f3c46b" }, 25.37); tl.set("#w4-15", { color: "#ffffff" }, 25.89);
+    tl.set("#w4-16", { color: "#f3c46b" }, 25.89); tl.set("#w4-16", { color: "#ffffff" }, 26.21);
+    tl.set("#w4-17", { color: "#f3c46b" }, 26.21); tl.set("#w4-17", { color: "#ffffff" }, 26.93);
+    tl.set("#w4-18", { color: "#f3c46b" }, 26.93); tl.set("#w4-18", { color: "#ffffff" }, 27.31);
+    tl.set("#w4-19", { color: "#f3c46b" }, 27.31); tl.set("#w4-19", { color: "#ffffff" }, 27.70);
+    tl.set("#w4-20", { color: "#f3c46b" }, 27.70); tl.set("#w4-20", { color: "#ffffff" }, 28.03);
+    tl.set("#w4-21", { color: "#f3c46b" }, 28.03); tl.set("#w4-21", { color: "#ffffff" }, 28.35);
+    tl.set("#w4-22", { color: "#f3c46b" }, 28.35); tl.set("#w4-22", { color: "#ffffff" }, 29.00);
+    tl.fromTo("#l5", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.60);
+    tl.fromTo("#p5", { scaleX: 0 }, { scaleX: 1, duration: 1.60, ease: "none", transformOrigin: "0% 50%" }, 29.60);
+    tl.set("#w5-0", { color: "#f3c46b" }, 29.60); tl.set("#w5-0", { color: "#ffffff" }, 29.87);
+    tl.set("#w5-1", { color: "#f3c46b" }, 29.87); tl.set("#w5-1", { color: "#ffffff" }, 30.13);
+    tl.set("#w5-2", { color: "#f3c46b" }, 30.13); tl.set("#w5-2", { color: "#ffffff" }, 30.60);
+    tl.set("#w5-3", { color: "#f3c46b" }, 30.60); tl.set("#w5-3", { color: "#ffffff" }, 31.20);
+    tl.fromTo("#l6", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 30.60);
+    tl.fromTo("#p6", { scaleX: 0 }, { scaleX: 1, duration: 6.40, ease: "none", transformOrigin: "0% 50%" }, 31.60);
+    tl.set("#w6-0", { color: "#f3c46b" }, 31.60); tl.set("#w6-0", { color: "#ffffff" }, 31.82);
+    tl.set("#w6-1", { color: "#f3c46b" }, 31.82); tl.set("#w6-1", { color: "#ffffff" }, 32.21);
+    tl.set("#w6-2", { color: "#f3c46b" }, 32.21); tl.set("#w6-2", { color: "#ffffff" }, 32.48);
+    tl.set("#w6-3", { color: "#f3c46b" }, 32.48); tl.set("#w6-3", { color: "#ffffff" }, 32.81);
+    tl.set("#w6-4", { color: "#f3c46b" }, 32.81); tl.set("#w6-4", { color: "#ffffff" }, 33.03);
+    tl.set("#w6-5", { color: "#f3c46b" }, 33.03); tl.set("#w6-5", { color: "#ffffff" }, 33.37);
+    tl.set("#w6-6", { color: "#f3c46b" }, 33.37); tl.set("#w6-6", { color: "#ffffff" }, 33.97);
+    tl.set("#w6-7", { color: "#f3c46b" }, 33.97); tl.set("#w6-7", { color: "#ffffff" }, 34.36);
+    tl.set("#w6-8", { color: "#f3c46b" }, 34.36); tl.set("#w6-8", { color: "#ffffff" }, 34.58);
+    tl.set("#w6-9", { color: "#f3c46b" }, 34.58); tl.set("#w6-9", { color: "#ffffff" }, 35.24);
+    tl.set("#w6-10", { color: "#f3c46b" }, 35.24); tl.set("#w6-10", { color: "#ffffff" }, 35.52);
+    tl.set("#w6-11", { color: "#f3c46b" }, 35.52); tl.set("#w6-11", { color: "#ffffff" }, 36.12);
+    tl.set("#w6-12", { color: "#f3c46b" }, 36.12); tl.set("#w6-12", { color: "#ffffff" }, 36.51);
+    tl.set("#w6-13", { color: "#f3c46b" }, 36.51); tl.set("#w6-13", { color: "#ffffff" }, 36.79);
+    tl.set("#w6-14", { color: "#f3c46b" }, 36.79); tl.set("#w6-14", { color: "#ffffff" }, 37.23);
+    tl.set("#w6-15", { color: "#f3c46b" }, 37.23); tl.set("#w6-15", { color: "#ffffff" }, 38.00);
+    tl.fromTo("#l7", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 37.40);
+    tl.fromTo("#p7", { scaleX: 0 }, { scaleX: 1, duration: 5.40, ease: "none", transformOrigin: "0% 50%" }, 38.40);
+    tl.set("#w7-0", { color: "#f3c46b" }, 38.40); tl.set("#w7-0", { color: "#ffffff" }, 38.68);
+    tl.set("#w7-1", { color: "#f3c46b" }, 38.68); tl.set("#w7-1", { color: "#ffffff" }, 39.16);
+    tl.set("#w7-2", { color: "#f3c46b" }, 39.16); tl.set("#w7-2", { color: "#ffffff" }, 39.65);
+    tl.set("#w7-3", { color: "#f3c46b" }, 39.65); tl.set("#w7-3", { color: "#ffffff" }, 40.20);
+    tl.set("#w7-4", { color: "#f3c46b" }, 40.20); tl.set("#w7-4", { color: "#ffffff" }, 40.82);
+    tl.set("#w7-5", { color: "#f3c46b" }, 40.82); tl.set("#w7-5", { color: "#ffffff" }, 41.17);
+    tl.set("#w7-6", { color: "#f3c46b" }, 41.17); tl.set("#w7-6", { color: "#ffffff" }, 41.72);
+    tl.set("#w7-7", { color: "#f3c46b" }, 41.72); tl.set("#w7-7", { color: "#ffffff" }, 42.42);
+    tl.set("#w7-8", { color: "#f3c46b" }, 42.42); tl.set("#w7-8", { color: "#ffffff" }, 42.83);
+    tl.set("#w7-9", { color: "#f3c46b" }, 42.83); tl.set("#w7-9", { color: "#ffffff" }, 43.18);
+    tl.set("#w7-10", { color: "#f3c46b" }, 43.18); tl.set("#w7-10", { color: "#ffffff" }, 43.80);
+    tl.fromTo("#l8", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 43.20);
+    tl.fromTo("#p8", { scaleX: 0 }, { scaleX: 1, duration: 6.60, ease: "none", transformOrigin: "0% 50%" }, 44.20);
+    tl.set("#w8-0", { color: "#f3c46b" }, 44.20); tl.set("#w8-0", { color: "#ffffff" }, 44.66);
+    tl.set("#w8-1", { color: "#f3c46b" }, 44.66); tl.set("#w8-1", { color: "#ffffff" }, 45.12);
+    tl.set("#w8-2", { color: "#f3c46b" }, 45.12); tl.set("#w8-2", { color: "#ffffff" }, 45.89);
+    tl.set("#w8-3", { color: "#f3c46b" }, 45.89); tl.set("#w8-3", { color: "#ffffff" }, 46.27);
+    tl.set("#w8-4", { color: "#f3c46b" }, 46.27); tl.set("#w8-4", { color: "#ffffff" }, 46.66);
+    tl.set("#w8-5", { color: "#f3c46b" }, 46.66); tl.set("#w8-5", { color: "#ffffff" }, 47.12);
+    tl.set("#w8-6", { color: "#f3c46b" }, 47.12); tl.set("#w8-6", { color: "#ffffff" }, 47.58);
+    tl.set("#w8-7", { color: "#f3c46b" }, 47.58); tl.set("#w8-7", { color: "#ffffff" }, 48.11);
+    tl.set("#w8-8", { color: "#f3c46b" }, 48.11); tl.set("#w8-8", { color: "#ffffff" }, 48.65);
+    tl.set("#w8-9", { color: "#f3c46b" }, 48.65); tl.set("#w8-9", { color: "#ffffff" }, 49.03);
+    tl.set("#w8-10", { color: "#f3c46b" }, 49.03); tl.set("#w8-10", { color: "#ffffff" }, 49.42);
+    tl.set("#w8-11", { color: "#f3c46b" }, 49.42); tl.set("#w8-11", { color: "#ffffff" }, 49.73);
+    tl.set("#w8-12", { color: "#f3c46b" }, 49.73); tl.set("#w8-12", { color: "#ffffff" }, 50.26);
+    tl.set("#w8-13", { color: "#f3c46b" }, 50.26); tl.set("#w8-13", { color: "#ffffff" }, 50.80);
+    tl.fromTo("#l9", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 50.20);
+    tl.fromTo("#p9", { scaleX: 0 }, { scaleX: 1, duration: 3.40, ease: "none", transformOrigin: "0% 50%" }, 51.20);
+    tl.set("#w9-0", { color: "#f3c46b" }, 51.20); tl.set("#w9-0", { color: "#ffffff" }, 51.63);
+    tl.set("#w9-1", { color: "#f3c46b" }, 51.63); tl.set("#w9-1", { color: "#ffffff" }, 52.14);
+    tl.set("#w9-2", { color: "#f3c46b" }, 52.14); tl.set("#w9-2", { color: "#ffffff" }, 52.50);
+    tl.set("#w9-3", { color: "#f3c46b" }, 52.50); tl.set("#w9-3", { color: "#ffffff" }, 53.01);
+    tl.set("#w9-4", { color: "#f3c46b" }, 53.01); tl.set("#w9-4", { color: "#ffffff" }, 53.37);
+    tl.set("#w9-5", { color: "#f3c46b" }, 53.37); tl.set("#w9-5", { color: "#ffffff" }, 53.80);
+    tl.set("#w9-6", { color: "#f3c46b" }, 53.80); tl.set("#w9-6", { color: "#ffffff" }, 54.60);
+    tl.fromTo("#l10", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 54.00);
+    tl.fromTo("#p10", { scaleX: 0 }, { scaleX: 1, duration: 3.40, ease: "none", transformOrigin: "0% 50%" }, 55.00);
+    tl.set("#w10-0", { color: "#f3c46b" }, 55.00); tl.set("#w10-0", { color: "#ffffff" }, 55.46);
+    tl.set("#w10-1", { color: "#f3c46b" }, 55.46); tl.set("#w10-1", { color: "#ffffff" }, 55.77);
+    tl.set("#w10-2", { color: "#f3c46b" }, 55.77); tl.set("#w10-2", { color: "#ffffff" }, 56.39);
+    tl.set("#w10-3", { color: "#f3c46b" }, 56.39); tl.set("#w10-3", { color: "#ffffff" }, 56.65);
+    tl.set("#w10-4", { color: "#f3c46b" }, 56.65); tl.set("#w10-4", { color: "#ffffff" }, 57.37);
+    tl.set("#w10-5", { color: "#f3c46b" }, 57.37); tl.set("#w10-5", { color: "#ffffff" }, 57.68);
+    tl.set("#w10-6", { color: "#f3c46b" }, 57.68); tl.set("#w10-6", { color: "#ffffff" }, 57.99);
+    tl.set("#w10-7", { color: "#f3c46b" }, 57.99); tl.set("#w10-7", { color: "#ffffff" }, 58.40);
+    tl.fromTo("#l11", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 57.80);
+    tl.fromTo("#p11", { scaleX: 0 }, { scaleX: 1, duration: 2.80, ease: "none", transformOrigin: "0% 50%" }, 58.80);
+    tl.set("#w11-0", { color: "#f3c46b" }, 58.80); tl.set("#w11-0", { color: "#ffffff" }, 59.06);
+    tl.set("#w11-1", { color: "#f3c46b" }, 59.06); tl.set("#w11-1", { color: "#ffffff" }, 59.37);
+    tl.set("#w11-2", { color: "#f3c46b" }, 59.37); tl.set("#w11-2", { color: "#ffffff" }, 59.59);
+    tl.set("#w11-3", { color: "#f3c46b" }, 59.59); tl.set("#w11-3", { color: "#ffffff" }, 60.11);
+    tl.set("#w11-4", { color: "#f3c46b" }, 60.11); tl.set("#w11-4", { color: "#ffffff" }, 60.51);
+    tl.set("#w11-5", { color: "#f3c46b" }, 60.51); tl.set("#w11-5", { color: "#ffffff" }, 60.90);
+    tl.set("#w11-6", { color: "#f3c46b" }, 60.90); tl.set("#w11-6", { color: "#ffffff" }, 61.16);
+    tl.set("#w11-7", { color: "#f3c46b" }, 61.16); tl.set("#w11-7", { color: "#ffffff" }, 61.60);
+    tl.fromTo("#l12", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 61.00);
+    tl.fromTo("#p12", { scaleX: 0 }, { scaleX: 1, duration: 2.80, ease: "none", transformOrigin: "0% 50%" }, 62.00);
+    tl.set("#w12-0", { color: "#f3c46b" }, 62.00); tl.set("#w12-0", { color: "#ffffff" }, 62.45);
+    tl.set("#w12-1", { color: "#f3c46b" }, 62.45); tl.set("#w12-1", { color: "#ffffff" }, 63.01);
+    tl.set("#w12-2", { color: "#f3c46b" }, 63.01); tl.set("#w12-2", { color: "#ffffff" }, 63.57);
+    tl.set("#w12-3", { color: "#f3c46b" }, 63.57); tl.set("#w12-3", { color: "#ffffff" }, 63.85);
+    tl.set("#w12-4", { color: "#f3c46b" }, 63.85); tl.set("#w12-4", { color: "#ffffff" }, 64.24);
+    tl.set("#w12-5", { color: "#f3c46b" }, 64.24); tl.set("#w12-5", { color: "#ffffff" }, 64.80);
+    tl.fromTo("#l13", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 64.20);
+    tl.fromTo("#p13", { scaleX: 0 }, { scaleX: 1, duration: 6.20, ease: "none", transformOrigin: "0% 50%" }, 65.20);
+    tl.set("#w13-0", { color: "#f3c46b" }, 65.20); tl.set("#w13-0", { color: "#ffffff" }, 65.43);
+    tl.set("#w13-1", { color: "#f3c46b" }, 65.43); tl.set("#w13-1", { color: "#ffffff" }, 66.12);
+    tl.set("#w13-2", { color: "#f3c46b" }, 66.12); tl.set("#w13-2", { color: "#ffffff" }, 66.35);
+    tl.set("#w13-3", { color: "#f3c46b" }, 66.35); tl.set("#w13-3", { color: "#ffffff" }, 66.64);
+    tl.set("#w13-4", { color: "#f3c46b" }, 66.64); tl.set("#w13-4", { color: "#ffffff" }, 66.86);
+    tl.set("#w13-5", { color: "#f3c46b" }, 66.86); tl.set("#w13-5", { color: "#ffffff" }, 67.38);
+    tl.set("#w13-6", { color: "#f3c46b" }, 67.38); tl.set("#w13-6", { color: "#ffffff" }, 67.84);
+    tl.set("#w13-7", { color: "#f3c46b" }, 67.84); tl.set("#w13-7", { color: "#ffffff" }, 68.13);
+    tl.set("#w13-8", { color: "#f3c46b" }, 68.13); tl.set("#w13-8", { color: "#ffffff" }, 68.82);
+    tl.set("#w13-9", { color: "#f3c46b" }, 68.82); tl.set("#w13-9", { color: "#ffffff" }, 69.16);
+    tl.set("#w13-10", { color: "#f3c46b" }, 69.16); tl.set("#w13-10", { color: "#ffffff" }, 69.68);
+    tl.set("#w13-11", { color: "#f3c46b" }, 69.68); tl.set("#w13-11", { color: "#ffffff" }, 69.91);
+    tl.set("#w13-12", { color: "#f3c46b" }, 69.91); tl.set("#w13-12", { color: "#ffffff" }, 70.37);
+    tl.set("#w13-13", { color: "#f3c46b" }, 70.37); tl.set("#w13-13", { color: "#ffffff" }, 70.54);
+    tl.set("#w13-14", { color: "#f3c46b" }, 70.54); tl.set("#w13-14", { color: "#ffffff" }, 71.40);
+    tl.fromTo("#c0-3", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 0.00); tl.to("#c0-3", { opacity: 0.25, scale: 1, duration: 0.25 }, 0.70);
+    tl.fromTo("#c0-2", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 1.00); tl.to("#c0-2", { opacity: 0.25, scale: 1, duration: 0.25 }, 1.70);
+    tl.fromTo("#c0-1", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 2.00); tl.to("#c0-1", { opacity: 0.25, scale: 1, duration: 0.25 }, 2.70);
+    tl.fromTo("#c1-3", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 9.40); tl.to("#c1-3", { opacity: 0.25, scale: 1, duration: 0.25 }, 10.10);
+    tl.fromTo("#c1-2", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 10.40); tl.to("#c1-2", { opacity: 0.25, scale: 1, duration: 0.25 }, 11.10);
+    tl.fromTo("#c1-1", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 11.40); tl.to("#c1-1", { opacity: 0.25, scale: 1, duration: 0.25 }, 12.10);
+    tl.fromTo("#c2-3", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 62.20); tl.to("#c2-3", { opacity: 0.25, scale: 1, duration: 0.25 }, 62.90);
+    tl.fromTo("#c2-2", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 63.20); tl.to("#c2-2", { opacity: 0.25, scale: 1, duration: 0.25 }, 63.90);
+    tl.fromTo("#c2-1", { opacity: 0.25, scale: 1 }, { opacity: 1, scale: 1.15, duration: 0.25 }, 64.20); tl.to("#c2-1", { opacity: 0.25, scale: 1, duration: 0.25 }, 64.90);
+    (() => { const o = { t: 0 }, n = document.querySelector("#clock"); tl.fromTo(o, { t: 0 }, { t: 73.0, duration: 73.0, ease: "none", onUpdate: () => { const f = Math.max(0, o.t - 3.0); const s = Math.floor(f); n.textContent = "film " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); } }, 0); })();
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

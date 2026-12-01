@@ -11,37 +11,45 @@ that I’ve spent countless hours to build,
 and it’s kind of working, so here we go.
 
 4
-00:00:09,400 --> 00:00:18,400
-Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.
+00:00:09,400 --> 00:00:16,000
+When I was in Sicily, there was no water, on an island millions of tourists visit.
 
 5
-00:00:19,000 --> 00:00:25,400
-zhol reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.
+00:00:16,600 --> 00:00:26,000
+Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.
 
 6
-00:00:25,800 --> 00:00:30,600
-It shows every ban, closure and strike ahead, with its odds.
+00:00:26,600 --> 00:00:28,200
+So we built zhol.
 
 7
-00:00:31,000 --> 00:00:37,400
-Pick your route, and see what each event costs and how to avoid it.
+00:00:28,600 --> 00:00:35,000
+It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.
 
 8
-00:00:37,800 --> 00:00:41,000
-Your lanes get their own risk report.
+00:00:35,400 --> 00:00:40,800
+It shows every ban, closure and strike ahead, with its odds.
 
 9
-00:00:41,400 --> 00:00:45,000
-Drivers tell Zholdas, our assistant, what they see.
+00:00:41,200 --> 00:00:47,800
+Pick your route, and see what each event costs and how to avoid it.
 
 10
-00:00:45,400 --> 00:00:48,600
-Next comes the network: offices warning each other.
+00:00:48,200 --> 00:00:51,600
+Your lanes get their own risk report.
 
 11
-00:00:49,000 --> 00:00:51,800
-Europe first. Later, the whole world.
+00:00:52,000 --> 00:00:55,400
+Drivers tell Zholdas, our assistant, what they see.
 
 12
-00:00:52,200 --> 00:00:58,400
+00:00:55,800 --> 00:00:58,600
+Next comes the network: offices warning each other.
+
+13
+00:00:59,000 --> 00:01:01,800
+Europe first. Later, the whole world.
+
+14
+00:01:02,200 --> 00:01:08,400
 I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.

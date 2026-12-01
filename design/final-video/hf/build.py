@@ -32,40 +32,47 @@ SCENES = [
     # the owner's own intro, filmed on 1 Dec 2026 (owner: «я сейчас тебе скину… начало, и тебе надо будет это начало
     # внести… вот такой вот будет introduction»)
     ("open", 0, 9.2, "face", {"clip": "face-open", "card": "Alikhan, on camera: the intro", "name": True}),
-    ("sizes", 9.2, 9.6, "sizes", {}),
+    # 70 s, and Sicily back (owner, 1 Dec 2026: «можно… на 10 секунд подольше. Тогда… можно всё-таки добавить Сицилию»)
+    ("sicily", 9.2, 7.2, "sicily", {}),
+    ("sizes", 16.4, 10.0, "sizes", {"from": "night"}),
     # the website alive, element by element (owner, 1 Dec 2026: «не хватает динамики на сайте… чтобы… элементы там
-    # постепенно появлялись, то хотя бы… процентажи»); what it reads, the assistant, the network to come. Fewer screens,
-    # longer on each (owner, 1 Dec 2026: «что-то слишком быстро получилось»)
-    ("site", 18.8, 30.0, "live", {"shots": [
-        ("radar", 0.0, 6.4, "What the radar reads"),
-        ("list", 6.4, 5.4, "Every ban, closure and strike, with its odds"),
-        ("route", 11.8, 2.2, "Your route only"),
-        ("frejus", 14.0, 4.8, "What it costs, and the best plan"),
-        ("risk", 18.8, 3.6, "A risk report for your lanes"),
-        ("report", 22.4, 4.0, "Zholdas, our assistant"),
-        ("network", 26.4, 3.6, "Next · the network")]}),
+    # постепенно появлялись, то хотя бы… процентажи»); what it reads, the assistant, the network to come; not too fast
+    # (owner, 1 Dec 2026: «что-то слишком быстро получилось»)
+    ("site", 26.4, 32.4, "live", {"shots": [
+        ("home", 0.0, 2.6, "zhol.live · live today"),
+        ("radar", 2.6, 6.4, "What the radar reads"),
+        ("list", 9.0, 5.6, "Every ban, closure and strike, with its odds"),
+        ("route", 14.6, 2.2, "Your route only"),
+        ("frejus", 16.8, 5.0, "What it costs, and the best plan"),
+        ("risk", 21.8, 3.6, "A risk report for your lanes"),
+        ("report", 25.4, 3.6, "Zholdas, our assistant"),
+        ("network", 29.0, 3.4, "Next · the network")]}),
     # owner, 1 Dec 2026: «in the future… it's possible to expand… to all the world… make some illustrations about it»
-    ("world", 48.8, 3.2, "world", {}),
-    ("close", 52.0, 6.6, "face", {"clip": "face-close", "card": "Alikhan, on camera: the team", "team": True}),
-    ("end", 58.6, 1.4, "end", {}),
+    ("world", 58.8, 3.2, "world", {}),
+    ("close", 62.0, 6.6, "face", {"clip": "face-close", "card": "Alikhan, on camera: the team", "team": True}),
+    ("end", 68.6, 1.4, "end", {}),
 ]
-TOTAL = 60
+TOTAL = 70
 
-# the spoken lines with their planned time; the intro is the owner's own words, timed from his recording
+# the spoken lines with their planned time; the intro is the owner's own words, timed from his recording.
+# who says it how: "rec" already recorded, "voice" a voice-over, "cam" on camera (the prompter, prompter.py, shows it)
 CUES = [
     (0.05, 3.1, "This video is mainly going to be about the website"),
     (3.2, 6.3, "that I’ve spent countless hours to build,"),
     (6.4, 9.0, "and it’s kind of working, so here we go."),
-    (9.4, 18.4, "Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules."),
-    (19.0, 25.4, "zhol reads the news in four languages every 30 minutes, and operators’ pages and strike calendars."),
-    (25.8, 30.6, "It shows every ban, closure and strike ahead, with its odds."),
-    (31.0, 37.4, "Pick your route, and see what each event costs and how to avoid it."),
-    (37.8, 41.0, "Your lanes get their own risk report."),
-    (41.4, 45.0, "Drivers tell Zholdas, our assistant, what they see."),
-    (45.4, 48.6, "Next comes the network: offices warning each other."),
-    (49.0, 51.8, "Europe first. Later, the whole world."),
-    (52.2, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference."),
+    (9.4, 16.0, "When I was in Sicily, there was no water, on an island millions of tourists visit."),
+    (16.6, 26.0, "Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules."),
+    (26.6, 28.2, "So we built zhol."),
+    (28.6, 35.0, "It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars."),
+    (35.4, 40.8, "It shows every ban, closure and strike ahead, with its odds."),
+    (41.2, 47.8, "Pick your route, and see what each event costs and how to avoid it."),
+    (48.2, 51.6, "Your lanes get their own risk report."),
+    (52.0, 55.4, "Drivers tell Zholdas, our assistant, what they see."),
+    (55.8, 58.6, "Next comes the network: offices warning each other."),
+    (59.0, 61.8, "Europe first. Later, the whole world."),
+    (62.2, 68.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference."),
 ]
+WHO = ["rec", "rec", "rec", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "cam"]
 
 
 def scene_file(sid, body, style, script):
@@ -442,8 +449,8 @@ def live_scene(sid, dur, o):
             ("Official strike, ban and dosing calendars", "twice a day"), ("Weather at the Alpine passes and the Messina ferries", "twice a day")]
     rhtml = "".join(f'<li id="{sid}-src{k}"><i></i><span>{t}</span><b>{f}</b></li>' for k, (t, f) in enumerate(rows))
     body.append(f'    <div id="{sid}-reads" class="clip" data-start="{ra}" data-duration="{next(d for sh, a, d, _ in shots if sh == "radar"):.1f}"><p>What the radar reads</p><ul>{rhtml}</ul></div>')
-    script.append(f'    tl.fromTo("#{sid}-reads", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }}, {ra + 1.2:.2f});')
-    for k, at in enumerate([1.6, 3.5, 4.4, 5.0]):
+    script.append(f'    tl.fromTo("#{sid}-reads", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }}, {ra + 0.6:.2f});')
+    for k, at in enumerate([1.0, 3.4, 4.6, 5.2]):
         script.append(f'    tl.fromTo("#{sid}-src{k}", {{ opacity: 0, x: 24 }}, {{ opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }}, {ra + at:.2f});')
     script.append(f'    tl.fromTo("#{sid}-reads li i", {{ scale: 1 }}, {{ scale: 1.3, duration: 0.8, ease: "sine.inOut", repeat: 5, yoyo: true }}, {ra + 1.6:.2f});')
 
@@ -530,9 +537,10 @@ def live_scene(sid, dur, o):
     #{sid}-msg {{ position: absolute; top: 470px; width: 460px; white-space: nowrap; margin: 0; padding: 14px 22px; border-radius: 22px 22px 22px 6px; background: {RED}; color: #fff;
       font-size: 30px; font-weight: 700; text-align: center; box-shadow: 0 20px 40px -22px rgba(80, 20, 10, .6); }}
     #{sid}-ok {{ position: absolute; top: 820px; width: 420px; margin: 0; text-align: center; font-size: 28px; font-weight: 800; color: {SAGE}; }}"""
-    phases = [(0, ["#ecc68c", "#e9a083", "#f3d4b3", "#c8d9bc"]), (7.0, ["#a9caa7", "#b5d0d9", "#e8d2a2", "#cfe1c5"]),
-              (14.8, ["#e48b6e", "#f0c38a", "#f1b79d", "#f2d9bc"]), (18.6, ["#9ec8a1", "#c4e0bf", "#ead5a3", "#bfd8dc"]),
-              (22.4, ["#b2cdda", "#bcd5b7", "#ebd2a3", "#f0c5ad"]), (26.4, ["#c8dcc2", "#a9caa7", "#ead9b0", "#dbe9d8"])]
+    at = {sh: a for sh, a, d, _ in shots}
+    phases = [(0, ["#ecc68c", "#e9a083", "#f3d4b3", "#c8d9bc"]), (at["list"], ["#a9caa7", "#b5d0d9", "#e8d2a2", "#cfe1c5"]),
+              (at["frejus"], ["#e48b6e", "#f0c38a", "#f1b79d", "#f2d9bc"]), (at["risk"], ["#9ec8a1", "#c4e0bf", "#ead5a3", "#bfd8dc"]),
+              (at["report"], ["#b2cdda", "#bcd5b7", "#ebd2a3", "#f0c5ad"]), (at["network"], ["#c8dcc2", "#a9caa7", "#ead9b0", "#dbe9d8"])]
     pre = [f'    tl.set("#{sid}-b{i}", {{ color: "{c}" }}, 0);' for i, c in enumerate(phases[0][1])]
     for t, cols in phases[1:]:
         pre += [f'    tl.to("#{sid}-b{i}", {{ color: "{c}", duration: 1.4, ease: "sine.inOut" }}, {t - 0.5:.1f});' for i, c in enumerate(cols)]
@@ -543,6 +551,50 @@ def live_scene(sid, dur, o):
     pre.append(f'    tl.fromTo("#{sid}-view", {{ scale: 1 }}, {{ scale: 1.04, duration: {na - 0.2:.1f}, ease: "sine.inOut", transformOrigin: "45% 35%" }}, 0.2);')
     post = [f'    tl.to("#{sid}-net, #{sid}-bg, #{sid}-grain", {{ opacity: 0, duration: 0.45, ease: "power2.in" }}, {dur - 0.45:.2f});']
     return scene_file(sid, html, css, "\n".join(pre + script + post))
+
+
+def sicily_scene(sid, dur, o):
+    """Sicily on the night map: Italy from Natural Earth (assets/sicily.json, build_sicily.py), Sicily lights up and the
+    camera comes close (owner, 1 Dec 2026: «можно всё-таки добавить Сицилию»; the story is his own: «When I was in
+    Sicily, there was no water»)."""
+    m = json.load(open(os.path.join(HERE, "assets", "sicily.json")))
+    cx, cy = m["sicily_c"]
+    near = "\n".join(f'        <path class="nb" d="{c["d"]}"/>' for c in m["near"])
+    body = f"""    <div id="{sid}-bg"></div>
+    <div id="{sid}-grid"></div>
+    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
+      <svg id="{sid}-svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="{NIGHT}" stroke-width="1.2" stroke-linejoin="round">
+{near}
+        <path id="{sid}-it" d="{m["italy"]}"/>
+        <path id="{sid}-si" d="{m["sicily"]}"/>
+        </g>
+        <circle id="{sid}-ring" cx="{cx}" cy="{cy}" r="120" fill="none" stroke="#f08f6d" stroke-width="3"/>
+      </svg>
+      <p id="{sid}-lab" style="left:{cx + 150}px;top:{cy - 44}px">Sicily</p>
+    </div>
+    <div id="{sid}-grain"></div>
+    <div id="{sid}-in"></div>"""
+    style = f"""    #{sid}-bg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 46%, {NIGHT2} 0%, {NIGHT} 72%, #1b1410 100%); }}
+    #{sid}-grid {{ position: absolute; inset: -96px; background-image: linear-gradient(rgba(246, 243, 234, .05) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(246, 243, 234, .05) 1.5px, transparent 1.5px); background-size: 96px 96px; }}
+    #{sid}-grain {{ position: absolute; inset: 0; background-image: {GRAIN}; opacity: .22; mix-blend-mode: soft-light; }}
+    #{sid}-in {{ position: absolute; inset: 0; background: {PAPER}; }}
+    #{sid}-cam {{ position: absolute; inset: 0; }}
+    #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
+    #{sid}-svg .nb {{ fill: #4a3c33; }}
+    #{sid}-it {{ fill: #cbbda6; }}
+    #{sid}-si {{ fill: #cbbda6; }}
+    #{sid}-lab {{ position: absolute; margin: 0; font-size: 64px; font-weight: 900; letter-spacing: -0.03em; color: {PAPER}; }}"""
+    script = f"""    tl.fromTo("#{sid}-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.7, ease: "power2.inOut" }}, 0);
+    tl.fromTo("#{sid}-svg .nb, #{sid}-it, #{sid}-si", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8, ease: "power2.out" }}, 0.2);
+    tl.fromTo("#{sid}-si", {{ fill: "#cbbda6" }}, {{ fill: "#e0785a", duration: 0.8, ease: "power2.inOut" }}, 1.4);
+    tl.fromTo("#{sid}-ring", {{ opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }}, 1.6);
+    tl.to("#{sid}-ring", {{ opacity: 0.35, duration: 0.9, ease: "sine.inOut", repeat: 3, yoyo: true }}, 2.5);
+    tl.fromTo("#{sid}-lab", {{ opacity: 0, x: -16 }}, {{ opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }}, 1.9);
+    tl.fromTo("#{sid}-cam", {{ scale: 1, x: 0, y: 0 }}, {{ scale: 1.75, x: {960 - cx}, y: {560 - cy}, duration: {dur - 1.2:.1f}, ease: "sine.inOut", transformOrigin: "{cx}px {cy}px" }}, 0.8);
+    tl.to("#{sid}-cam, #{sid}-grid", {{ opacity: 0, duration: 0.5, ease: "power2.in" }}, {dur - 0.5:.2f});"""
+    return scene_file(sid, body, style, script)
 
 
 def world_scene(sid, dur, o):
@@ -659,7 +711,7 @@ def sizes_scene(sid, dur, o):
     #{sid}-grid {{ position: absolute; inset: -96px; background-image: linear-gradient(rgba(246, 243, 234, .055) 1.5px, transparent 1.5px),
       linear-gradient(90deg, rgba(246, 243, 234, .055) 1.5px, transparent 1.5px); background-size: 96px 96px; }}
     #{sid}-grain {{ position: absolute; inset: 0; background-image: {GRAIN}; opacity: .22; mix-blend-mode: soft-light; pointer-events: none; }}
-    #{sid}-in {{ position: absolute; inset: 0; background: {PAPER}; pointer-events: none; }}
+    #{sid}-in {{ position: absolute; inset: 0; background: {NIGHT if o.get("from") == "night" else PAPER}; pointer-events: none; }}
     #{sid}-cam {{ position: absolute; inset: 0; }}
     #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
     .glow {{ position: absolute; top: 90px; width: 840px; height: 840px; border-radius: 50%;
@@ -957,7 +1009,7 @@ def srt():
 
 
 def main():
-    makers = {"still": still, "face": face, "map": map_scene, "grow": grow_scene, "site": site_scene, "live": live_scene, "world": world_scene, "words": words_scene,
+    makers = {"still": still, "face": face, "map": map_scene, "grow": grow_scene, "site": site_scene, "live": live_scene, "world": world_scene, "sicily": sicily_scene, "words": words_scene,
               "chat": chat_scene, "end": end_scene, "quote": quote_scene, "sizes": sizes_scene, "brenner": brenner_scene,
               "offices": offices_scene}
     comp = os.path.join(HERE, "compositions")

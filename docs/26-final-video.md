@@ -43,7 +43,7 @@ zhol.live». Отдельного слайда команды нет («прос
   Outreach €1 000 (встречи с перевозчиками, первые пилоты). Платящие офисы — шаг за шагом; цель на конец 2027 года —
   30 (владелец, 29 ноября: «нужно больше paying offices… где-то 30»).
 
-## Видео: версия 5 — интро владельца и живой сайт (1 декабря 2026, вечер)
+## Видео: версия 5 — интро владельца и живой сайт, 70 секунд (1 декабря 2026, вечер)
 
 > «this is gonna be mainly about the website»; «не хватает динамики на сайте… хотя бы… процентажи»; «написать на базе
 > чего это всё… что есть помощник… планируется network»; «in the future… expand… to all the world»; «я сейчас тебе
@@ -55,18 +55,22 @@ zhol.live». Отдельного слайда команды нет («прос
 | Время, с | Сцена | Что говорит Алихан | Что на экране |
 |---|---|---|---|
 | 0–9,2 | интро (снято) | «This video is mainly going to be about the website that I've spent countless hours to build, and it's kind of working, so here we go.» | Алихан в кадре, плашка «Alikhan · zhol · Bocconi University, Milan» |
-| 9,2–18,8 | Европа | «Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.» | США, Китай и Европа в одном масштабе на тёмной карте |
-| 18,8–25,2 | что читает радар | «zhol reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.» | Обложка радара; карточка «What the radar reads» с частотой каждого источника |
-| 25,2–30,6 | радар | «It shows every ban, closure and strike ahead, with its odds.» | Карточки событий выходят по очереди, проценты считаются, полосы заполняются |
-| 30,6–37,6 | маршрут, цена, план | «Pick your route, and see what each event costs and how to avoid it.» | Маршрут Милан — Мюнхен через Бреннер; окно Фрежюса: 93% считается, строка с ценой и планом выделяется, множители 70% ×2 ×3 = 93% |
-| 37,6–41,2 | отчёт о риске | «Your lanes get their own risk report.» | €9 338 считается, плитки выходят |
-| 41,2–45,2 | помощник | «Drivers tell Zholdas, our assistant, what they see.» | /report: Жолдас, отчёт водителя печатается |
-| 45,2–48,8 | сеть (план) | «Next comes the network: offices warning each other.» | Верона — Мюнхен: отчёт у Бреннера, второй офис подтверждает, все офисы узнают |
-| 48,8–52 | весь мир (будущее) | «Europe first. Later, the whole world.» | Карта мира (Natural Earth, проекция Миллера): Европа первой, линии от Милана на все континенты |
-| 52–58,6 | финал (снять) | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.» | Алихан в кадре, плашка с тремя именами |
-| 58,6–60 | конец | — | zhol и zhol.live |
+| 9,2–16,4 | Сицилия | «When I was in Sicily, there was no water, on an island millions of tourists visit.» | Карта Италии (Natural Earth), Сицилия загорается, камера приближается |
+| 16,4–26,4 | Европа | «Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.» | США, Китай и Европа в одном масштабе на тёмной карте |
+| 26,4–29 | сайт | «So we built zhol.» | Главная zhol.live: заголовок выходит по строкам |
+| 29–35,4 | что читает радар | «It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.» | Обложка радара; карточка «What the radar reads» с частотой каждого источника |
+| 35,4–41 | радар | «It shows every ban, closure and strike ahead, with its odds.» | Карточки событий выходят по очереди, проценты считаются, полосы заполняются |
+| 41–48,2 | маршрут, цена, план | «Pick your route, and see what each event costs and how to avoid it.» | Маршрут Милан — Мюнхен через Бреннер; окно Фрежюса: 93% считается, строка с ценой и планом выделяется, множители 70% ×2 ×3 = 93% |
+| 48,2–51,8 | отчёт о риске | «Your lanes get their own risk report.» | €9 338 считается, плитки выходят |
+| 51,8–55,4 | помощник | «Drivers tell Zholdas, our assistant, what they see.» | /report: Жолдас, отчёт водителя печатается |
+| 55,4–58,8 | сеть (план) | «Next comes the network: offices warning each other.» | Верона — Мюнхен: отчёт у Бреннера, второй офис подтверждает, все офисы узнают |
+| 58,8–62 | весь мир (будущее) | «Europe first. Later, the whole world.» | Карта мира (Natural Earth, Миллер): Европа первой, линии от Милана на все континенты |
+| 62–68,6 | финал (снять) | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.» | Алихан в кадре, плашка с тремя именами |
+| 68,6–70 | конец | — | zhol и zhol.live |
 
-Около 134 слов, спокойный темп (владелец, 1 декабря: «слишком быстро получилось»). Сборка: `node design/final-video/capture_live.js design/final-video/hf/assets/live` (слои сайта),
+Около 154 слов на 70 с, спокойный темп (владелец, 1 декабря: «слишком быстро получилось»; «можно… на 10 секунд
+подольше»). **Как записать голос:** открыть суфлёр (`zhol_prompter.mp4`) на ноутбуке, включить запись с камеры ноутбука,
+нажать play и читать то, что загорается сверху. Голос из этой записи ляжет под середину, кадры финала — в конец. Сборка: `node design/final-video/capture_live.js design/final-video/hf/assets/live` (слои сайта),
 `python3 design/final-video/build_world.py <countries-50m.json> design/final-video/hf/assets/world.json`, затем
 `python3 build.py` и render HyperFrames в `design/final-video/hf/`. Интро — `hf/assets/face-open.mp4`, финал —
 `hf/assets/face-close.mp4` (пока карточка «FILM THIS»).

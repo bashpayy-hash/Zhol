@@ -72,12 +72,19 @@ def main():
     for name, polys in geoms.items():
         if name in ("Antarctica", "Fr. S. Antarctic Lands"):
             continue
-        if name == "Russia":   # Europe up to the Urals, the rest in Asia; rings wrapped round the antimeridian left out
-            polys = [p for p in polys if max(q[0] for q in p[0]) - min(q[0] for q in p[0]) <= 300]
-            west = [[clip(r, lon_cut(60, "max")) for r in p[:1]] for p in polys if min(q[0] for q in p[0]) < 60]
-            east = [[clip(r, lon_cut(60, "min")) for r in p[:1]] for p in polys if max(q[0] for q in p[0]) > 60]
+        if name == "Russia":   # Europe up to the Urals, the rest in Asia
+            # the mainland ring runs round the antimeridian (Chukotka): carry its western longitudes past 180 so the ring
+            # is whole, then cut at 60° E and at 180° (owner, 1 Dec 2026: «теперь там просто нет России»)
+            whole = []
+            for p in polys:
+                r = p[0]
+                if max(q[0] for q in r) - min(q[0] for q in r) > 300:
+                    r = [(q[0] + 360 if q[0] < 0 else q[0], q[1]) for q in r]
+                whole.append([r])
+            west = [[clip(r, lon_cut(60, "max")) for r in p] for p in whole if min(q[0] for q in p[0]) < 60]
+            east = [[clip(clip(r, lon_cut(60, "min")), lon_cut(180, "max")) for r in p] for p in whole if max(q[0] for q in p[0]) > 60 and min(q[0] for q in p[0]) < 180]
             countries.append({"name": "Russia (Europe)", "region": "eu", "d": path([r for p in west for r in p if len(r) > 2])})
-            countries.append({"name": "Russia (Asia)", "region": "as", "d": path([r for p in east for r in p if len(r) > 2 and min(q[0] for q in r) > -100])})
+            countries.append({"name": "Russia (Asia)", "region": "as", "d": path([r for p in east for r in p if len(r) > 2])})
             continue
         rings = [r for p in polys for r in p[:1]]
         countries.append({"name": name, "region": region(name, polys), "d": path(rings)})
