@@ -106,34 +106,27 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#brenner-cam", { xPercent: 12, filter: "blur(16px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0);
+    tl.fromTo("#brenner-cam", { xPercent: 6, opacity: 0, filter: "blur(10px)" }, { xPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0);
     tl.to("#brenner-road", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 0.3);
-    tl.fromTo("#brenner .office", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.09 }, 0.7);
+    tl.fromTo("#brenner .office", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.12 }, 0.7);
     tl.fromTo("#brenner .cty", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.4);
-    tl.fromTo("#brenner-pass", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 1.7);
+    tl.fromTo("#brenner-pass", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.7);
     tl.fromTo("#brenner-c-IT", { attr: { fill: "#ead9bd" } }, { attr: { fill: "#e3c39f" }, duration: 0.4 }, 3.2);
     tl.fromTo("#brenner-c-AT", { attr: { fill: "#d9e2cf" } }, { attr: { fill: "#c3d4b6" }, duration: 0.4 }, 3.6);
-    tl.fromTo("#brenner-svg .q", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.3 }, 4.6);
-    tl.fromTo("#brenner-msg", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "power2.out" }, 8.4);
-    tl.to("#brenner-o2 i", { backgroundColor: "#2f6b4a", duration: 0.2 }, 9.9);
-    tl.fromTo("#brenner-ok", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 9.9);
-    tl.fromTo("#brenner-ring", { attr: { r: 2 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 1.6, ease: "power2.out" }, 11.1);
-    tl.to("#brenner-o3 i", { backgroundColor: "#2f6b4a", scale: 1.25, duration: 0.18, ease: "power2.out" }, 11.20);
-    tl.to("#brenner-o3 i", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 11.40);
-    tl.to("#brenner-o2 i", { backgroundColor: "#2f6b4a", scale: 1.25, duration: 0.18, ease: "power2.out" }, 11.38);
-    tl.to("#brenner-o2 i", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 11.58);
-    tl.to("#brenner-o4 i", { backgroundColor: "#2f6b4a", scale: 1.25, duration: 0.18, ease: "power2.out" }, 11.56);
-    tl.to("#brenner-o4 i", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 11.76);
-    tl.to("#brenner-o5 i", { backgroundColor: "#2f6b4a", scale: 1.25, duration: 0.18, ease: "power2.out" }, 11.74);
-    tl.to("#brenner-o5 i", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 11.94);
-    tl.to("#brenner-o1 i", { backgroundColor: "#2f6b4a", scale: 1.25, duration: 0.18, ease: "power2.out" }, 11.92);
-    tl.to("#brenner-o1 i", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 12.12);
-    tl.to("#brenner-o6 i", { backgroundColor: "#2f6b4a", scale: 1.25, duration: 0.18, ease: "power2.out" }, 12.10);
-    tl.to("#brenner-o6 i", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 12.30);
-    tl.to("#brenner-o0 i", { backgroundColor: "#2f6b4a", scale: 1.25, duration: 0.18, ease: "power2.out" }, 12.28);
-    tl.to("#brenner-o0 i", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 12.48);
-    tl.to("#brenner-ok", { opacity: 0, duration: 0.2 }, 11.0);
-    tl.to("#brenner-cam", { xPercent: -12, filter: "blur(16px)", duration: 0.2, ease: "power3.in" }, 13.3);
+    tl.fromTo("#brenner-svg .q", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.3 }, 4.6);
+    tl.fromTo("#brenner-msg", { scale: 0.92, y: 14, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 8.3);
+    tl.to("#brenner-o2 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 9.8);
+    tl.fromTo("#brenner-ok", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 9.8);
+    tl.fromTo("#brenner-ring", { attr: { r: 2 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 2.4, ease: "sine.out" }, 11.0);
+    tl.to("#brenner-o3 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 11.10);
+    tl.to("#brenner-o2 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 11.30);
+    tl.to("#brenner-o4 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 11.50);
+    tl.to("#brenner-o5 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 11.70);
+    tl.to("#brenner-o1 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 11.90);
+    tl.to("#brenner-o6 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 12.10);
+    tl.to("#brenner-o0 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 12.30);
+    tl.to("#brenner-ok", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 11.6);
+    tl.to("#brenner-cam", { xPercent: -6, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 13.10);
     window.__timelines["brenner"] = tl;
   </script>
 </template>

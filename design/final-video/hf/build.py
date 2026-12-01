@@ -46,7 +46,7 @@ CUES = [
     (21.6, 33.8, "So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and drivers and dispatchers can report what they see, in their own words."),
     (34.1, 47.3, "Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows."),
     (47.6, 51.3, "Every carrier who joins makes the warnings earlier for everyone."),
-    (51.6, 58.4, "We are Alikhan, Inkara and Tomiris. Zhol means road, and we look forward to making a difference on Europe’s roads."),
+    (51.6, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads. Zhol means road."),
 ]
 
 
@@ -70,11 +70,11 @@ def scene_file(sid, body, style, script):
 
 def whip_in(sel, d=1, at=0.0):
     """The arrival half of a whip: the frame lands from the side, blurred, and sharpens (motion.md: Whip)."""
-    return f'    tl.fromTo("{sel}", {{ xPercent: {12 * d}, filter: "blur(16px)" }}, {{ xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }}, {at});'
+    return f'    tl.fromTo("{sel}", {{ xPercent: {6 * d}, opacity: 0, filter: "blur(10px)" }}, {{ xPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }}, {at});'
 
 
 def whip_out(sel, d=1, at=0.0):
-    return f'    tl.to("{sel}", {{ xPercent: {-12 * d}, filter: "blur(16px)", duration: 0.2, ease: "power3.in" }}, {at});'
+    return f'    tl.to("{sel}", {{ xPercent: {-6 * d}, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }}, {max(0, at - 0.2):.2f});'
 
 
 def slam(sid, word, mode, at=0.0, hold=0.75):
@@ -135,7 +135,7 @@ def face(sid, dur, o):
     #{sid}-card .t {{ margin-top: 18px; font-size: 64px; font-weight: 700; color: {INK}; letter-spacing: -0.02em; }}
     #{sid}-card .s {{ margin-top: 22px; font-size: 32px; color: {MUTED}; }}"""
     # a gentle punch-in halfway, so a long talking shot breathes (motion.md: punch-ins inside a scene)
-    script = f"""    tl.fromTo("#{sid}-cam", {{ scale: 1 }}, {{ scale: 1.06, duration: 0.5, ease: "power2.inOut" }}, {dur / 2:.2f});"""
+    script = f"""    tl.fromTo("#{sid}-cam", {{ scale: 1 }}, {{ scale: 1.04, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);"""
     if o.get("team"):
         body += f"""
     <div id="{sid}-lt"><p id="{sid}-lt-k">Oyu team · Bocconi University, Milan</p><p id="{sid}-lt-n">Alikhan · Inkara · Tomiris</p><i id="{sid}-lt-line"></i></div>"""
@@ -145,9 +145,11 @@ def face(sid, dur, o):
     #{sid}-lt-n {{ margin: 10px 0 0; font-size: 72px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; text-shadow: 0 2px 18px rgba(246, 243, 234, .8); }}
     #{sid}-lt-line {{ display: block; width: 280px; height: 6px; margin-top: 8px; border-radius: 3px; background: {SAGE}; transform-origin: left center; }}"""
         script += f"""
-    tl.fromTo("#{sid}-lt-k", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "back.out(2)" }}, 0.3);
-    tl.fromTo("#{sid}-lt-n", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }}, 0.5);
-    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power4.out" }}, 0.7);"""
+    tl.fromTo("#{sid}-lt-k", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }}, 0.5);
+    tl.fromTo("#{sid}-lt-n", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }}, 0.7);
+    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.9, ease: "power2.inOut" }}, 1.0);
+    tl.fromTo("#{sid}-cam", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 0);
+    tl.to("#{sid}-cam", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {dur - 0.5:.2f});"""
     if o.get("name"):
         body += f"""
     <div id="{sid}-lt"><p id="{sid}-lt-k">Founder · zhol</p><p id="{sid}-lt-n">Alikhan</p><i id="{sid}-lt-line"></i></div>"""
@@ -278,8 +280,8 @@ def site_scene(sid, dur, o):
     script = [whip_in(f"#{sid}-win", 1, 0)]
     for k, _, a, d, _ in shots:
         if a > 0:
-            script.append(f'    tl.fromTo("#{sid}-{k}", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }}, {a});')
-        script.append(f'    tl.fromTo("#{sid}-chip-{k}", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "expo.out" }}, {a + 0.15:.2f});')
+            script.append(f'    tl.fromTo("#{sid}-{k}", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }}, {a});')
+        script.append(f'    tl.fromTo("#{sid}-chip-{k}", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {a + 0.15:.2f});')
     script.append(f'    tl.fromTo("#{sid}-view", {{ scale: 1 }}, {{ scale: 1.05, duration: {dur - 0.4:.1f}, ease: "power2.inOut", transformOrigin: "40% 30%" }}, 0.2);')
     script.append(whip_out(f"#{sid}-win", 1, dur - 0.2))
     return scene_file(sid, body, style, "\n".join(script))
@@ -301,9 +303,9 @@ def quote_scene(sid, dur, o):
     #{sid}-q .w {{ display: inline-block; }}
     #{sid}-src {{ margin-top: 40px !important; font-size: 34px; color: {MUTED}; }}"""
     script = f"""    tl.fromTo("#{sid}-k", {{ x: -40, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }}, 0.1);
-    tl.fromTo("#{sid}-q .w", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out", stagger: 0.12 }}, 2.6);
+    tl.fromTo("#{sid}-q .w", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out", stagger: 0.14 }}, 2.6);
     tl.fromTo("#{sid}-src", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4, ease: "power2.out" }}, 3.6);
-    tl.to("#{sid}-stage", {{ xPercent: -100, duration: 0.24, ease: "power3.in" }}, {dur - 0.24:.2f});"""
+    tl.to("#{sid}-stage", {{ opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power2.in" }}, {dur - 0.4:.2f});"""
     return scene_file(sid, body, style, script)
 
 
@@ -340,11 +342,11 @@ def sizes_scene(sid, dur, o):
     .lab.eu .n {{ color: {RED}; }}"""
     n = len(eu["countries"])
     script = f"""    tl.fromTo("#{sid}-k", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.1);
-    tl.fromTo("#{sid}-us", {{ opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, 1.4);
+    tl.fromTo("#{sid}-us", {{ opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 1.4);
     tl.fromTo("#{sid} .lab.us", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }}, 1.55);
-    tl.fromTo("#{sid}-cn", {{ opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, 2.3);
+    tl.fromTo("#{sid}-cn", {{ opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.3);
     tl.fromTo("#{sid} .lab.cn", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }}, 2.45);
-    tl.fromTo("#{sid}-svg .eu", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2, ease: "power2.out", stagger: {1.6 / n:.3f} }}, 3.3);
+    tl.fromTo("#{sid}-svg .eu", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "power2.out", stagger: {1.6 / n:.3f} }}, 3.3);
     tl.fromTo("#{sid} .lab.eu", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }}, 4.4);
     tl.fromTo("#{sid}-cam", {{ scale: 1.04 }}, {{ scale: 1.0, duration: {dur - 0.4:.1f}, ease: "power2.inOut" }}, 0);
 {whip_out(f"#{sid}-cam", 1, dur - 0.2)}"""
@@ -428,20 +430,19 @@ def brenner_scene(sid, dur, o):
     #{sid}-ok p {{ margin: 0; font-size: 30px; font-weight: 700; color: {INK}; }}"""
     lines = [whip_in(f"#{sid}-cam", 1, 0),
              f'    tl.to("#{sid}-road", {{ strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }}, 0.3);',
-             f'    tl.fromTo("#{sid} .office", {{ scale: 0, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.09 }}, 0.7);',
+             f'    tl.fromTo("#{sid} .office", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.12 }}, 0.7);',
              f'    tl.fromTo("#{sid} .cty", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 0.4);',
-             f'    tl.fromTo("#{sid}-pass", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }}, 1.7);',
+             f'    tl.fromTo("#{sid}-pass", {{ scale: 0.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }}, 1.7);',
              f'    tl.fromTo("#{sid}-c-IT", {{ attr: {{ fill: "#ead9bd" }} }}, {{ attr: {{ fill: "#e3c39f" }}, duration: 0.4 }}, 3.2);',
              f'    tl.fromTo("#{sid}-c-AT", {{ attr: {{ fill: "#d9e2cf" }} }}, {{ attr: {{ fill: "#c3d4b6" }}, duration: 0.4 }}, 3.6);',
-             f'    tl.fromTo("#{sid}-svg .q", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2, stagger: 0.3 }}, 4.6);',
-             f'    tl.fromTo("#{sid}-msg", {{ scale: 0.75, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.14, ease: "power2.out" }}, 8.4);',
-             f'    tl.to("#{sid}-o{bol} i", {{ backgroundColor: "{SAGE}", duration: 0.2 }}, 9.9);',
-             f'    tl.fromTo("#{sid}-ok", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "expo.out" }}, 9.9);',
-             f'    tl.fromTo("#{sid}-ring", {{ attr: {{ r: 2 }}, opacity: 1 }}, {{ attr: {{ r: 70 }}, opacity: 0, duration: 1.6, ease: "power2.out" }}, 11.1);']
+             f'    tl.fromTo("#{sid}-svg .q", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.3 }}, 4.6);',
+             f'    tl.fromTo("#{sid}-msg", {{ scale: 0.92, y: 14, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, 8.3);',
+             f'    tl.to("#{sid}-o{bol} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, 9.8);',
+             f'    tl.fromTo("#{sid}-ok", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }}, 9.8);',
+             f'    tl.fromTo("#{sid}-ring", {{ attr: {{ r: 2 }}, opacity: 1 }}, {{ attr: {{ r: 70 }}, opacity: 0, duration: 2.4, ease: "sine.out" }}, 11.0);']
     for k, i in enumerate(by_dist):
-        lines.append(f'    tl.to("#{sid}-o{i} i", {{ backgroundColor: "{SAGE}", scale: 1.25, duration: 0.18, ease: "power2.out" }}, {11.2 + 0.18 * k:.2f});')
-        lines.append(f'    tl.to("#{sid}-o{i} i", {{ scale: 1, duration: 0.2, ease: "power2.inOut" }}, {11.4 + 0.18 * k:.2f});')
-    lines.append(f'    tl.to("#{sid}-ok", {{ opacity: 0, duration: 0.2 }}, 11.0);')
+        lines.append(f'    tl.to("#{sid}-o{i} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, {11.1 + 0.2 * k:.2f});')
+    lines.append(f'    tl.to("#{sid}-ok", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, 11.6);')
     lines.append(whip_out(f"#{sid}-cam", 1, dur - 0.2))
     return scene_file(sid, body, style, "\n".join(lines))
 
@@ -484,10 +485,11 @@ def offices_scene(sid, dur, o):
     #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
     #{sid}-svg .of {{ transform-box: fill-box; transform-origin: center; }}"""
     script = f"""    tl.fromTo("#{sid}-svg .ln", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 0.1);
-    tl.fromTo("#{sid}-svg .of", {{ scale: 0, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)", stagger: {2.4 / max(1, len(cities)):.3f} }}, 0.3);
-    tl.fromTo("#{sid}-ring", {{ attr: {{ r: 4 }}, opacity: 1 }}, {{ attr: {{ r: 420 }}, opacity: 0, duration: 2.6, ease: "power2.out" }}, 0.3);
-    tl.fromTo("#{sid}-cam", {{ scale: 1.35, transformOrigin: "55% 55%" }}, {{ scale: 1.0, duration: {dur - 0.3:.1f}, ease: "power2.inOut" }}, 0);
-{whip_out(f"#{sid}-cam", 1, dur - 0.2)}"""
+    tl.fromTo("#{sid}-svg .of", {{ scale: 0.3, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.6, ease: "power2.out", stagger: {2.4 / max(1, len(cities)):.3f} }}, 0.2);
+    tl.fromTo("#{sid}-ring", {{ attr: {{ r: 4 }}, opacity: 0.9 }}, {{ attr: {{ r: 420 }}, opacity: 0, duration: 3.2, ease: "sine.out" }}, 0.2);
+    tl.fromTo("#{sid}-cam", {{ scale: 1.15, transformOrigin: "55% 55%" }}, {{ scale: 1.0, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);
+    tl.fromTo("#{sid}-cam", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 0);
+    tl.to("#{sid}-cam", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {dur - 0.5:.2f});"""
     return scene_file(sid, body, style, script)
 
 
@@ -558,8 +560,8 @@ def end_scene(sid, dur, o):
     style = f"""    #{sid}-card {{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }}
     #{sid}-logo {{ height: 190px; width: auto; }}
     #{sid}-url {{ margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -0.03em; color: {INK}; }}"""
-    script = f"""    tl.fromTo("#{sid}-logo", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }}, 0.05);
-    tl.fromTo("#{sid}-url", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }}, 0.3);"""
+    script = f"""    tl.fromTo("#{sid}-logo", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, 0.0);
+    tl.fromTo("#{sid}-url", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, 0.25);"""
     return scene_file(sid, body, style, script)
 
 
@@ -590,7 +592,7 @@ def captions(sid):
     for a, b, text in CUES:
         for ga, gb, g in groups(text, a, b):
             items.append(f'    <div id="{sid}-g{n}" class="grp"><span>{g}</span></div>')
-            script.append(f'    tl.fromTo("#{sid}-g{n}", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }}, {ga:.2f});')
+            script.append(f'    tl.fromTo("#{sid}-g{n}", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }}, {ga:.2f});')
             script.append(f'    tl.to("#{sid}-g{n}", {{ opacity: 0, duration: 0.12, ease: "power2.in" }}, {gb - 0.12:.2f});')
             script.append(f'    tl.set("#{sid}-g{n}", {{ opacity: 0, visibility: "hidden" }}, {gb:.2f});')
             n += 1

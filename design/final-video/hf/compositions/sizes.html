@@ -72,14 +72,14 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#sizes-k", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
-    tl.fromTo("#sizes-us", { opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 1.4);
+    tl.fromTo("#sizes-us", { opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 1.4);
     tl.fromTo("#sizes .lab.us", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 1.55);
-    tl.fromTo("#sizes-cn", { opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 2.3);
+    tl.fromTo("#sizes-cn", { opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 2.3);
     tl.fromTo("#sizes .lab.cn", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 2.45);
-    tl.fromTo("#sizes-svg .eu", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", stagger: 0.036 }, 3.3);
+    tl.fromTo("#sizes-svg .eu", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out", stagger: 0.036 }, 3.3);
     tl.fromTo("#sizes .lab.eu", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 4.4);
     tl.fromTo("#sizes-cam", { scale: 1.04 }, { scale: 1.0, duration: 6.6, ease: "power2.inOut" }, 0);
-    tl.to("#sizes-cam", { xPercent: -12, filter: "blur(16px)", duration: 0.2, ease: "power3.in" }, 6.8);
+    tl.to("#sizes-cam", { xPercent: -6, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 6.60);
     window.__timelines["sizes"] = tl;
   </script>
 </template>

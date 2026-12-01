@@ -63,7 +63,7 @@ WhatsApp**. В кадре только Алихан, в начале и в ко�
 | Что уже работает, ~13 с | «So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and drivers and dispatchers can report what they see, in their own words.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
 | Сеть и WhatsApp, ~14 с | «Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
 | Сеть растёт, ~4 с | «Every carrier who joins makes the warnings earlier for everyone.» | Карта: от одного офиса сообщения расходятся ко всё большему числу офисов |
-| Конец, ~7 с | «We are Alikhan, Inkara and Tomiris. Zhol means road, and we look forward to making a difference on Europe’s roads.» | Алихан в кадре, подписи с тремя именами, zhol.live |
+| Конец, ~7 с | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads. Zhol means road.» (владелец, 1 декабря: «в конце… я говорю, me and my team») | Алихан в кадре, подписи с тремя именами, zhol.live |
 
 **Конец — без просьбы и без конкретики** (владелец, 29 ноября: «в лоб… give me like a place…»; затем «Просто не
 говори сейчас специально things, just say like we look forward to… make some difference»): называем всю команду и
@@ -104,6 +104,8 @@ see you on stage» — это дают личная история с Сицил
 | 47,5–51,5 | offices | Офисы по всем нашим маршрутам загораются от Бреннера по Европе |
 | 51,5–58,5 | close | Алихан в кадре, плашка «Alikhan · Inkara · Tomiris · Oyu team · Bocconi University, Milan» |
 | 58,5–60 | end | zhol и zhol.live |
+
+**Движение плавное** (владелец, 1 декабря: «анимации под конец… более плавные… еще более плавности»): без отскоков, переходы — мягкое растворение со сдвигом, офисы и подписи проявляются медленно, ролик кончается растворением в логотип.
 
 Субтитры — по тексту выше, в плановом темпе; файл `design/final-video/zhol-video.srt`. Когда будет запись голоса,
 субтитры и стыки подгоняются под настоящую речь. Снятые клипы кладутся как `assets/face-open.mp4` и

@@ -30,18 +30,18 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#site-win", { xPercent: 12, filter: "blur(16px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0);
-    tl.fromTo("#site-chip-a", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 0.15);
-    tl.fromTo("#site-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 3.0);
-    tl.fromTo("#site-chip-b", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 3.15);
-    tl.fromTo("#site-c", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 5.0);
-    tl.fromTo("#site-chip-c", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 5.15);
-    tl.fromTo("#site-d", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 7.2);
-    tl.fromTo("#site-chip-d", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 7.35);
-    tl.fromTo("#site-e", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 9.3);
-    tl.fromTo("#site-chip-e", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 9.45);
+    tl.fromTo("#site-win", { xPercent: 6, opacity: 0, filter: "blur(10px)" }, { xPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0);
+    tl.fromTo("#site-chip-a", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);
+    tl.fromTo("#site-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 3.0);
+    tl.fromTo("#site-chip-b", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 3.15);
+    tl.fromTo("#site-c", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 5.0);
+    tl.fromTo("#site-chip-c", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 5.15);
+    tl.fromTo("#site-d", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 7.2);
+    tl.fromTo("#site-chip-d", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 7.35);
+    tl.fromTo("#site-e", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 9.3);
+    tl.fromTo("#site-chip-e", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 9.45);
     tl.fromTo("#site-view", { scale: 1 }, { scale: 1.05, duration: 12.1, ease: "power2.inOut", transformOrigin: "40% 30%" }, 0.2);
-    tl.to("#site-win", { xPercent: -12, filter: "blur(16px)", duration: 0.2, ease: "power3.in" }, 12.3);
+    tl.to("#site-win", { xPercent: -6, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 12.10);
     window.__timelines["site"] = tl;
   </script>
 </template>

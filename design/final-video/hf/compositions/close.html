@@ -21,10 +21,12 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#close-cam", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.inOut" }, 3.50);
-    tl.fromTo("#close-lt-k", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(2)" }, 0.3);
-    tl.fromTo("#close-lt-n", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 0.5);
-    tl.fromTo("#close-lt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, 0.7);
+    tl.fromTo("#close-cam", { scale: 1 }, { scale: 1.04, duration: 7.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#close-lt-k", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.5);
+    tl.fromTo("#close-lt-n", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.7);
+    tl.fromTo("#close-lt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 1.0);
+    tl.fromTo("#close-cam", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.to("#close-cam", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.50);
     window.__timelines["close"] = tl;
   </script>
 </template>
