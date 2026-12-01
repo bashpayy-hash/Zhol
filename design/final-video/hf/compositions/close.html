@@ -26,7 +26,7 @@
     tl.fromTo("#close-lt-n", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.7);
     tl.fromTo("#close-lt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 1.0);
     tl.fromTo("#close-cam", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
-    tl.to("#close-cam", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.50);
+    tl.to(["#close-cam", "#close-lt"], { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.50);
     window.__timelines["close"] = tl;
   </script>
 </template>
