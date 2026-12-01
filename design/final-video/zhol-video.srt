@@ -51,5 +51,13 @@ Next comes the network: offices warning each other.
 Europe first. Later, the whole world.
 
 14
-00:01:02,200 --> 00:01:08,400
-I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.
+00:01:02,100 --> 00:01:05,500
+And at the end of the day, I feel like it boils down to one question:
+
+15
+00:01:05,900 --> 00:01:08,600
+if your team actually thinks they’re gonna make a difference.
+
+16
+00:01:08,900 --> 00:01:10,900
+I think, yeah, we’re good.

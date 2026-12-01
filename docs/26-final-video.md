@@ -43,7 +43,7 @@ zhol.live». Отдельного слайда команды нет («прос
   Outreach €1 000 (встречи с перевозчиками, первые пилоты). Платящие офисы — шаг за шагом; цель на конец 2027 года —
   30 (владелец, 29 ноября: «нужно больше paying offices… где-то 30»).
 
-## Видео: версия 5 — интро владельца и живой сайт, 70 секунд (1 декабря 2026, вечер)
+## Видео: версия 5 — интро и финал владельца, живой сайт, 72 секунды (1 декабря 2026, вечер)
 
 > «this is gonna be mainly about the website»; «не хватает динамики на сайте… хотя бы… процентажи»; «написать на базе
 > чего это всё… что есть помощник… планируется network»; «in the future… expand… to all the world»; «я сейчас тебе
@@ -65,8 +65,8 @@ zhol.live». Отдельного слайда команды нет («прос
 | 51,8–55,4 | помощник | «Drivers tell Zholdas, our assistant, what they see.» | /report: Жолдас, отчёт водителя печатается |
 | 55,4–58,8 | сеть (план) | «Next comes the network: offices warning each other.» | Верона — Мюнхен: отчёт у Бреннера, второй офис подтверждает, все офисы узнают |
 | 58,8–62 | весь мир (будущее) | «Europe first. Later, the whole world.» | Карта мира (Natural Earth, Миллер): Европа первой, линии от Милана на все континенты |
-| 62–68,6 | финал (снять) | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.» | Алихан в кадре, плашка с тремя именами |
-| 68,6–70 | конец | — | zhol и zhol.live |
+| 62–71,3 | финал (снято) | «And at the end of the day, I feel like it boils down to one question: if your team actually thinks they’re gonna make a difference. I think, yeah, we’re good.» | Алихан в кадре, плашка «Alikhan · Inkara · Tomiris» |
+| 71,3–72,4 | конец | — | zhol и zhol.live |
 
 Около 154 слов на 70 с, спокойный темп (владелец, 1 декабря: «слишком быстро получилось»; «можно… на 10 секунд
 подольше»). **Как записать голос:** открыть суфлёр (`zhol_prompter.mp4`) на ноутбуке, включить запись с камеры ноутбука,

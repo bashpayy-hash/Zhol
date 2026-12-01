@@ -22,11 +22,11 @@ import build as film  # noqa: E402
 
 LEAD = 3.0
 OUT = os.path.join(HERE, "prompter")
-ROLE = {"rec": ("YOUR INTRO · already recorded · just follow", "#8a8079"),
+ROLE = {"rec": ("ALREADY RECORDED · just follow, say nothing", "#8a8079"),
         "voice": ("VOICE · read aloud", "#9ec8a1"),
         "cam": ("ON CAMERA · look at the lens", "#f08f6d")}
 SCENE_NAME = {"open": "you, the intro", "sicily": "the map of Italy, Sicily lights up", "sizes": "the US, China and Europe at one scale",
-              "site": "zhol.live, screen by screen", "world": "the world map, Europe first", "close": "you, on camera",
+              "site": "zhol.live, screen by screen", "world": "the world map, Europe first", "close": "you, your closing (recorded)",
               "end": "zhol.live"}
 
 

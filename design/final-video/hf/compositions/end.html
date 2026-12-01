@@ -9,14 +9,14 @@
   </style>
   <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
     <div id="end-glow"></div>
-    <div id="end-card" class="clip" data-start="0" data-duration="1.4">
+    <div id="end-card" class="clip" data-start="0" data-duration="1.1">
       <img id="end-logo" src="assets/zhol-logo.png" alt="zhol">
       <p id="end-url">zhol.live</p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#end-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.4, ease: "sine.out" }, 0.0);
+    tl.fromTo("#end-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.1, ease: "sine.out" }, 0.0);
     tl.fromTo("#end-logo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.0);
     tl.fromTo("#end-url", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.25);
     window.__timelines["end"] = tl;

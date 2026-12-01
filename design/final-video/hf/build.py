@@ -49,10 +49,11 @@ SCENES = [
         ("network", 29.0, 3.4, "Next · the network")]}),
     # owner, 1 Dec 2026: «in the future… it's possible to expand… to all the world… make some illustrations about it»
     ("world", 58.8, 3.2, "world", {}),
-    ("close", 62.0, 6.6, "face", {"clip": "face-close", "card": "Alikhan, on camera: the team", "team": True}),
-    ("end", 68.6, 1.4, "end", {}),
+    # the owner's own closing, filmed on 1 Dec 2026 (owner: «вот в конце это закрывающее»), loudness matched to the intro
+    ("close", 62.0, 9.3, "face", {"clip": "face-close", "card": "Alikhan, on camera: the close", "team": True}),
+    ("end", 71.3, 1.1, "end", {}),
 ]
-TOTAL = 70
+TOTAL = 72.4
 
 # the spoken lines with their planned time; the intro is the owner's own words, timed from his recording.
 # who says it how: "rec" already recorded, "voice" a voice-over, "cam" on camera (the prompter, prompter.py, shows it)
@@ -70,9 +71,11 @@ CUES = [
     (52.0, 55.4, "Drivers tell Zholdas, our assistant, what they see."),
     (55.8, 58.6, "Next comes the network: offices warning each other."),
     (59.0, 61.8, "Europe first. Later, the whole world."),
-    (62.2, 68.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference."),
+    (62.1, 65.5, "And at the end of the day, I feel like it boils down to one question:"),
+    (65.9, 68.6, "if your team actually thinks they’re gonna make a difference."),
+    (68.9, 70.9, "I think, yeah, we’re good."),
 ]
-WHO = ["rec", "rec", "rec", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "cam"]
+WHO = ["rec", "rec", "rec", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "rec", "rec", "rec"]
 
 
 def scene_file(sid, body, style, script):
@@ -165,16 +168,17 @@ def face(sid, dur, o):
         body += f"""
     <div id="{sid}-lt"><p id="{sid}-lt-k">Oyu team · Bocconi University, Milan</p><p id="{sid}-lt-n">Alikhan · Inkara · Tomiris</p><i id="{sid}-lt-line"></i></div>"""
         style += f"""
-    #{sid}-lt {{ position: absolute; left: 110px; bottom: 250px; z-index: 10; }}
-    #{sid}-lt-k {{ margin: 0; display: inline-block; padding: 6px 14px; border-radius: 8px; background: {RED}; color: #fff; font-size: 30px; font-weight: 700; }}
-    #{sid}-lt-n {{ margin: 10px 0 0; font-size: 72px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; text-shadow: 0 2px 18px rgba(246, 243, 234, .8); }}
-    #{sid}-lt-line {{ display: block; width: 280px; height: 6px; margin-top: 8px; border-radius: 3px; background: {SAGE}; transform-origin: left center; }}"""
+    #{sid}-lt {{ position: absolute; left: 96px; bottom: 210px; z-index: 10; padding: 18px 26px 20px; border-radius: 22px; background: rgba(246, 243, 234, .94);
+      box-shadow: 0 24px 50px -24px rgba(20, 12, 8, .55); }}
+    #{sid}-lt-k {{ margin: 0; display: inline-block; padding: 6px 14px; border-radius: 8px; background: {RED}; color: #fff; font-size: 26px; font-weight: 700; }}
+    #{sid}-lt-n {{ margin: 8px 0 0; font-size: 60px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; }}
+    #{sid}-lt-line {{ display: block; width: 260px; height: 6px; margin-top: 6px; border-radius: 3px; background: {SAGE}; transform-origin: left center; }}"""
         script += f"""
-    tl.fromTo("#{sid}-lt-k", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }}, 0.5);
-    tl.fromTo("#{sid}-lt-n", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }}, 0.7);
-    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.9, ease: "power2.inOut" }}, 1.0);
     tl.fromTo("#{sid}-cam", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 0);
-    tl.to(["#{sid}-cam", "#{sid}-lt"], {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {dur - 0.5:.2f});"""
+    tl.fromTo("#{sid}-lt", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }}, 0.8);
+    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.9, ease: "power2.inOut" }}, 1.2);
+    tl.to("#{sid}-lt", {{ y: -12, opacity: 0, duration: 0.6, ease: "power2.inOut" }}, 5.6);
+    tl.to("#{sid}-cam", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {dur - 0.5:.2f});"""
     if o.get("name"):
         body += f"""
     <div id="{sid}-lt"><p id="{sid}-lt-k">zhol · Bocconi University, Milan</p><p id="{sid}-lt-n">Alikhan</p><i id="{sid}-lt-line"></i></div>"""
