@@ -50,11 +50,12 @@ def main():
     total = film.TOTAL + LEAD
     lines, script = [], []
     for i, ((a, b, text), who) in enumerate(zip(film.CUES, film.WHO)):
+        text = text.replace(" | ", " ")
         A, B = a + LEAD, b + LEAD
         show = max(0.0, A - 1.0)
         end = film.CUES[i + 1][0] + LEAD - 1.0 if i + 1 < len(film.CUES) else total
         role, col = ROLE[who]
-        nxt = film.CUES[i + 1][2] if i + 1 < len(film.CUES) else ""
+        nxt = film.CUES[i + 1][2].replace(" | ", " ") if i + 1 < len(film.CUES) else ""
         ws = word_times(text, A, B)
         spans = " ".join(f'<span id="w{i}-{k}" class="w">{w}</span>' for k, (w, _) in enumerate(ws))
         lines.append(f'''    <div id="l{i}" class="clip line" data-start="{show:.2f}" data-duration="{end - show:.2f}">

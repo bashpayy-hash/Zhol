@@ -59,19 +59,19 @@ TOTAL = 67.2
 # the spoken lines with their planned time; the intro is the owner's own words, timed from his recording.
 # who says it how: "rec" already recorded, "voice" a voice-over, "cam" on camera (the prompter, prompter.py, shows it)
 CUES = [
-    (0.05, 3.1, "This video is mainly going to be about the website"),
+    (0.05, 3.1, "This video is mainly going to be | about the website"),
     (3.2, 6.3, "that I’ve spent countless hours to build,"),
     (6.4, 9.0, "and it’s kind of working, so here we go."),
-    (9.4, 20.8, "Europe is as big as the US or China. Each of them has one government. Europe has dozens, big and small, each with its own rules, strikes and protests."),
+    (9.4, 20.8, "Europe is as big as the US or China. | Each of them has one government. | Europe has dozens, big and small, | each with its own rules, | strikes and protests."),
     (21.4, 23.0, "So we built zhol."),
-    (23.4, 29.8, "It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars."),
-    (30.2, 35.6, "It shows every ban, closure and strike ahead, with its odds."),
-    (36.0, 42.6, "Pick your route, and see what each event costs and how to avoid it."),
+    (23.4, 29.8, "It reads the news in four languages | every 30 minutes, | and operators’ pages and strike calendars."),
+    (30.2, 35.6, "It shows every ban, closure and strike | ahead, with its odds."),
+    (36.0, 42.6, "Pick your route, | and see what each event costs | and how to avoid it."),
     (43.0, 46.4, "Your lanes get their own risk report."),
     (46.8, 50.2, "Drivers tell Zholdas, our assistant, what they see."),
     (50.6, 53.4, "Next comes the network: offices warning each other."),
     (53.8, 56.6, "Europe first. Later, the whole world."),
-    (56.9, 60.3, "And at the end of the day, I feel like it boils down to one question:"),
+    (56.9, 60.3, "And at the end of the day, | I feel like it boils down | to one question:"),
     (60.7, 63.4, "if your team actually thinks they’re gonna make a difference."),
     (63.7, 65.6, "I think, yeah, we could."),
 ]
@@ -449,9 +449,9 @@ def live_scene(sid, dur, o):
 
     # what the radar reads, as it is said (radar shot)
     ra = next(a for sh, a, d, _ in shots if sh == "radar")
-    rows = [("News and trade press, 4 languages", "every 30 min"), ("Operators’ own pages", "every hour"),
+    rows = [("News and trade press in 4 languages", "every 30 minutes"), ("Operators’ own pages", "every hour"),
             ("Official strike, ban and dosing calendars", "twice a day"), ("Weather at the Alpine passes and the Messina ferries", "twice a day")]
-    rhtml = "".join(f'<li id="{sid}-src{k}"><i></i><span>{t}</span><b>{f}</b></li>' for k, (t, f) in enumerate(rows))
+    rhtml = "".join(f'<li id="{sid}-src{k}"><i></i><div><span>{t}</span><b>{f}</b></div></li>' for k, (t, f) in enumerate(rows))
     body.append(f'    <div id="{sid}-reads" class="clip" data-start="{ra}" data-duration="{next(d for sh, a, d, _ in shots if sh == "radar"):.1f}"><p>What the radar reads</p><ul>{rhtml}</ul></div>')
     script.append(f'    tl.fromTo("#{sid}-reads", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }}, {ra + 0.6:.2f});')
     for k, at in enumerate([1.0, 3.4, 4.6, 5.2]):
@@ -521,13 +521,15 @@ def live_scene(sid, dur, o):
     #{sid}-view .caret {{ display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -0.15em; background: {INK}; }}
     .schip {{ position: absolute; left: 140px; top: 46px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px; background: {RED};
       color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 14px 30px -16px rgba(60, 20, 10, .5); }}
-    #{sid}-reads {{ position: absolute; left: 1300px; top: 330px; width: 590px; z-index: 15; padding: 26px 30px 22px; border-radius: 26px; background: rgba(251, 249, 243, .97);
+    #{sid}-reads {{ position: absolute; left: 1310px; top: 300px; width: 560px; z-index: 15; padding: 26px 30px 22px; border-radius: 26px; background: rgba(251, 249, 243, .97);
       box-shadow: 0 40px 80px -30px rgba(40, 25, 15, .5); }}
     #{sid}-reads p {{ margin: 0 0 12px; font-size: 26px; font-weight: 800; color: {RED}; letter-spacing: -0.01em; }}
     #{sid}-reads ul {{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }}
-    #{sid}-reads li {{ display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: 25px; line-height: 1.25; font-weight: 600; color: {INK}; }}
-    #{sid}-reads li i {{ width: 14px; height: 14px; border-radius: 50%; background: {SAGE}; }}
-    #{sid}-reads li b {{ font-size: 21px; font-weight: 700; color: {SAGE}; white-space: nowrap; }}
+    #{sid}-reads li {{ display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 16px; align-items: start; }}
+    #{sid}-reads li i {{ width: 14px; height: 14px; margin-top: 10px; border-radius: 50%; background: {SAGE}; }}
+    #{sid}-reads li div {{ display: flex; flex-direction: column; gap: 2px; }}
+    #{sid}-reads li span {{ font-size: 25px; line-height: 1.25; font-weight: 650; color: {INK}; text-wrap: balance; }}
+    #{sid}-reads li b {{ font-size: 21px; line-height: 1.2; font-weight: 700; color: {SAGE}; }}
     #{sid}-net {{ position: absolute; inset: 0; }}
     #{sid}-net-h {{ position: absolute; left: 0; right: 0; top: 230px; margin: 0; text-align: center; font-size: 46px; font-weight: 800; letter-spacing: -0.025em; color: {INK}; }}
     #{sid}-road {{ position: absolute; left: 200px; right: 200px; top: 600px; height: 10px; border-radius: 5px; background: #d8cfbe; overflow: hidden; }}
@@ -767,17 +769,34 @@ def sizes_scene(sid, dur, o):
         fx, fy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2 - 8
         F, Z = min(1500 / (max(xs) - min(xs) + 1), 560 / (max(ys) - min(ys) + 1), 4.2), 6.8
         figs, dims = [], json.load(open(os.path.join(HERE, "assets", "crowd", "sizes.json")))
-        for k, (cc, name, nd, sc) in enumerate(sorted(crowd, key=lambda c: pts[c[0]][1])):
+        # they live on the map itself, inside the camera, so they move and grow with it (owner, 1 Dec 2026: «их как-то
+        # более натурально вплести… выглядят как… впихнули… должны быть по стилистике… анимации, не просто так
+        # пропадать… должно быть вместе»): each stands on a soft contact shadow, the map turns into a lit felt board
+        # under a warm lamp, they rise from their country one after another, sway a little, and sit back down at the end
+        order = sorted(crowd, key=lambda c: pts[c[0]][0])           # west to east, a wave across the map
+        for k, (cc, name, nd, sc) in enumerate(order):
             x, y = pts[cc]
-            X, Y = 960 + (x - fx) * F, 560 + (y - fy) * F
-            w, h = dims[cc][0] / 2 * 0.88 * sc, dims[cc][1] / 2 * 0.88 * sc   # one scale for all: the pictures share one framing
-            figs.append(f'    <img id="{sid}-z-{cc}" class="zh" src="assets/crowd/{cc}.png" alt="" style="left:{X - w / 2:.0f}px;top:{Y - h + 16:.0f}px;width:{w:.0f}px">')
+            w, h = dims[cc][0] / 2 * 0.88 * sc / F, dims[cc][1] / 2 * 0.88 * sc / F   # map units: the camera scales them up
+            figs.append(f'      <i id="{sid}-sh-{cc}" class="zsh" style="left:{x - w * 0.42:.2f}px;top:{y - h * 0.05:.2f}px;width:{w * 0.84:.2f}px;height:{h * 0.12:.2f}px"></i>')
+            figs.append(f'      <img id="{sid}-z-{cc}" class="zh" src="assets/crowd/{cc}.png" alt="" style="left:{x - w / 2:.2f}px;top:{y - h + h * 0.03:.2f}px;width:{w:.2f}px">')
+            t_in = Z + 0.34 * k
             script += f"""
-    tl.fromTo("#{sid}-z-{cc}", {{ opacity: 0, y: 36, scale: 0.86 }}, {{ opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power2.out", transformOrigin: "50% 100%" }}, {Z + 0.36 * k:.2f});
-    tl.to("#{sid}-z-{cc}", {{ y: -6, duration: 1.2, ease: "sine.inOut", repeat: 3, yoyo: true }}, {Z + 0.36 * k + 1.1:.2f});"""
-        body = body.replace(f'    <div id="{sid}-grain"></div>', "\n".join(figs) + f'\n    <p id="{sid}-crowd-k">Dozens of governments · dozens of rules</p>\n    <div id="{sid}-grain"></div>')
+    tl.fromTo("#{sid}-sh-{cc}", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }}, {t_in:.2f});
+    tl.fromTo("#{sid}-z-{cc}", {{ opacity: 0, yPercent: 14, scale: 0.55 }}, {{ opacity: 1, yPercent: 0, scale: 1, duration: 1.1, ease: "power3.out", transformOrigin: "50% 96%" }}, {t_in:.2f});
+    tl.to("#{sid}-z-{cc}", {{ rotation: {2.2 if k % 2 else -2.2}, duration: 1.3, ease: "sine.inOut", repeat: 1, yoyo: true, transformOrigin: "50% 96%" }}, {t_in + 1.1:.2f});"""
+            t_out = dur - 1.55 + 0.07 * (len(order) - 1 - k)
+            script += f"""
+    tl.to("#{sid}-z-{cc}", {{ opacity: 0, yPercent: 10, scale: 0.6, duration: 0.7, ease: "power2.in", transformOrigin: "50% 96%" }}, {t_out:.2f});
+    tl.to("#{sid}-sh-{cc}", {{ opacity: 0, scale: 0.5, duration: 0.7, ease: "power2.in" }}, {t_out:.2f});"""
+        body = body.replace('      </svg>\n', '      </svg>\n' + "\n".join(figs) + "\n", 1)
+        body = body.replace(f'    <div id="{sid}-cam"', f'    <div id="{sid}-lamp"></div>\n    <div id="{sid}-cam"', 1)
+        body = body.replace(f'    <div id="{sid}-grain"></div>', f'    <p id="{sid}-crowd-k">Dozens of governments · dozens of rules</p>\n    <div id="{sid}-grain"></div>')
+        body = body.replace(f'<g id="{sid}-eu">', f'<g id="{sid}-eu" filter="url(#{sid}-felt)">')
+        body = body.replace(f'<defs><clipPath id="{sid}-eumask">', f'<defs><filter id="{sid}-felt" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.1" stdDeviation="0.9" flood-color="#140c08" flood-opacity="0.55"/></filter><clipPath id="{sid}-eumask">')
         style += f"""
-    #{sid} .zh, .zh {{ position: absolute; height: auto; z-index: 5; filter: drop-shadow(0 16px 14px rgba(10, 6, 4, .45)); }}
+    #{sid} .zh, .zh {{ position: absolute; height: auto; z-index: 5; }}
+    #{sid} .zsh, .zsh {{ position: absolute; display: block; border-radius: 50%; background: radial-gradient(closest-side, rgba(12, 7, 4, .55), rgba(12, 7, 4, 0)); }}
+    #{sid}-lamp {{ position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 48% 52% at 50% 48%, rgba(255, 214, 160, .30), rgba(255, 214, 160, 0) 70%); mix-blend-mode: screen; }}
     #{sid}-svg path {{ vector-effect: non-scaling-stroke; }}
     #{sid}-crowd-k {{ position: absolute; right: 90px; top: 70px; margin: 0; z-index: 6; padding: 12px 28px; border-radius: 999px;
       background: {RED}; color: #fff; font-size: 34px; font-weight: 800; letter-spacing: -0.01em; box-shadow: 0 16px 30px -16px rgba(60, 20, 10, .6); }}"""
@@ -785,12 +804,11 @@ def sizes_scene(sid, dur, o):
     tl.to("#{sid}-us, #{sid}-ak, #{sid}-cn, #{sid}-g-us, #{sid}-g-cn, #{sid}-akl, #{sid} .lab, #{sid}-k", {{ opacity: 0, duration: 0.9, ease: "power2.inOut" }}, 6.2);
     tl.to("#{sid}-cam", {{ scale: {F:.3f}, x: {960 - fx:.1f}, y: {560 - fy:.1f}, duration: 2.0, ease: "power2.inOut", transformOrigin: "{fx:.1f}px {fy:.1f}px" }}, 6.3);
     tl.to("#{sid}-g-eu", {{ opacity: 0.6, duration: 1.8, ease: "sine.inOut" }}, 6.4);
+    tl.to("#{sid}-lamp", {{ opacity: 1, duration: 2.0, ease: "sine.inOut" }}, 6.6);
     tl.fromTo("#{sid}-crowd-k", {{ opacity: 0, y: -12 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }}, 7.4);
-    tl.to("#{sid}-cam", {{ scale: {F * 1.04:.3f}, duration: {dur - 8.2:.1f}, ease: "sine.inOut" }}, 8.2);"""
+    tl.to("#{sid}-cam", {{ scale: {F * 1.04:.3f}, duration: {dur - 8.3:.1f}, ease: "sine.inOut" }}, 8.3);
+    tl.to("#{sid}-crowd-k, #{sid}-lamp", {{ opacity: 0, duration: 0.8, ease: "power2.inOut" }}, {dur - 1.0:.2f});"""
     script += "\n" + whip_out(f"#{sid}-cam", 1, dur - 0.2)
-    if o.get("crowd"):
-        script += f"""
-    tl.to("#{sid} .zh, #{sid}-crowd-k", {{ opacity: 0, y: -10, duration: 0.7, ease: "power2.inOut" }}, {dur - 0.75:.2f});"""
     return scene_file(sid, body, style, script)
 
 
@@ -1011,19 +1029,54 @@ def end_scene(sid, dur, o):
     return scene_file(sid, body, style, script)
 
 
-def groups(text, a, b, size=6):
-    """Calm captions: up to six words, broken at sentence ends, never two words alone, time shared by length."""
-    words, out, cur = text.split(), [], []
-    for w in words:
+WEAK = {"a", "an", "the", "of", "to", "in", "on", "and", "or", "with", "as", "for", "its", "their", "your", "is", "it", "at",
+        "by", "be", "that", "what", "how", "each", "every", "our", "my", "if", "like", "i", "i’ve", "it’s", "they’re", "we’re",
+        "four", "30", "one", "going", "boils", "mainly", "big"}
+STARTERS = {"and", "or", "as", "to", "that", "with", "if", "so", "but", "what", "how", "every", "each", "they’re"}
+
+
+def groups(text, a, b, size=7):
+    """Calm, even captions (owner, 1 Dec 2026: «пройтись по неровным текстам»): whole phrases, broken at a stop or a
+    comma first; a long phrase is cut in two near its middle, never after a small word like «the», «of», «and»; no group
+    of one or two words; time shared by length."""
+    if "|" in text:   # breaks set by hand in CUES
+        out = [g.split() for g in text.split("|")]
+        total = sum(len(" ".join(g)) for g in out)
+        t, res = a, []
+        for g in out:
+            d = (b - a) * len(" ".join(g)) / total
+            res.append((t, t + d, " ".join(g)))
+            t += d
+        return res
+    phrases, cur = [], []
+    for w in text.split():
         cur.append(w)
-        if len(cur) >= size or re.search(r"[.:;?!,]$", w) and len(cur) >= 3:
-            out.append(cur)
+        if re.search(r"[.:;?!,]$", w):
+            phrases.append(cur)
             cur = []
     if cur:
-        if out and len(cur) <= 2:
-            out[-1] += cur
-        else:
-            out.append(cur)
+        phrases.append(cur)
+
+    def split(p):
+        if len(p) <= size:
+            return [p]
+        best, score = None, None
+        for i in range(2, len(p) - 1):
+            if p[i - 1].lower().strip("“”‘’") in WEAK:
+                continue
+            sc = abs(len(" ".join(p[:i])) - len(" ".join(p[i:]))) - (14 if p[i].lower() in STARTERS else 0)
+            if score is None or sc < score:
+                best, score = i, sc
+        best = best or len(p) // 2
+        return split(p[:best]) + split(p[best:])
+
+    out = []
+    for p in phrases:
+        for g in split(p):
+            if out and (len(g) <= 2 or len(out[-1]) <= 2) and len(out[-1]) + len(g) <= size + 1:
+                out[-1] = out[-1] + g
+            else:
+                out.append(g)
     total = sum(len(" ".join(g)) for g in out)
     t, res = a, []
     for g in out:
@@ -1053,7 +1106,7 @@ def srt():
     def stamp(t):
         ms = round(t * 1000)
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
-    return "\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(CUES, 1))
+    return "\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t.replace(' | ', ' ')}\n" for i, (a, b, t) in enumerate(CUES, 1))
 
 
 def main():
