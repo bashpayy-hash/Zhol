@@ -1,8 +1,8 @@
 {
  "date": "2026-12-01",
- "built_at": "2026-12-01T05:19+01:00",
+ "built_at": "2026-12-01T14:17+01:00",
  "reader": "heuristic",
- "articles_read": 636,
+ "articles_read": 716,
  "items": [
   {
    "key": "ban|AT,IT|2026-12-08",
@@ -230,32 +230,17 @@
    "decide_h": 7.5
   },
   {
-   "key": "closure|FR-Auvergne-Rhône-Alpes|2026-11-30",
-   "id": "d-atmb-montblanc-closure-fr-auvergne-rh-ne-alpes-2026-11-30-2026-12-01",
-   "group": "official",
-   "kind": "closure",
-   "title": "A40 motorway night closure between Bonneville and Cluses towards Chamonix.",
-   "start": "2026-11-30",
-   "end": "2026-12-01",
-   "p": 0.933,
-   "stage": "announced",
-   "basis": "document",
-   "first_published": "2026-11-29",
-   "outlets": 1,
-   "decide_h": null
-  },
-  {
    "key": "closure|frejus|2026-11-30",
    "id": "d-sftrf-frejus-closure-frejus-2026-11-30-2026-12-04",
    "group": "official",
    "kind": "closure",
-   "title": "Fréjus road tunnel closed overnight in both directions.",
+   "title": "Fréjus road tunnel closed nightly in both directions.",
    "start": "2026-11-30",
    "end": "2026-12-04",
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": 6.2
   },
@@ -270,7 +255,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": 6.2
   },
@@ -285,7 +270,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -300,7 +285,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -315,7 +300,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -330,7 +315,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -345,7 +330,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -360,7 +345,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -375,7 +360,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -390,7 +375,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -405,7 +390,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -420,7 +405,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-11-30",
+   "first_published": "2026-12-01",
    "outlets": 1,
    "decide_h": null
   },
@@ -429,7 +414,7 @@
    "id": "d-trenitalia-info-closure-ventimiglia-2026-11-26-2026-12-06",
    "group": "official",
    "kind": "closure",
-   "title": "Rail line suspended between Ventimiglia and Breil sur Roya due to storm damage.",
+   "title": "Rail traffic suspended between Ventimiglia and Breil sur Roya due to storm damage",
    "start": "2026-11-26",
    "end": "2026-12-06",
    "p": 0.995,
@@ -441,7 +426,7 @@
   },
   {
    "key": "closure|IT|undated",
-   "id": "89fb54c2cd",
+   "id": "d1d5137439",
    "group": "news",
    "kind": "closure",
    "title": "Possible closure in Italy",
@@ -450,13 +435,13 @@
    "p": 0.297,
    "stage": "threat",
    "basis": "news",
-   "first_published": "2026-11-15",
-   "outlets": 4,
+   "first_published": "2026-11-16",
+   "outlets": 5,
    "decide_h": null
   },
   {
    "key": "blockade|FR|undated",
-   "id": "91415bbbe4",
+   "id": "99d1db014d",
    "group": "news",
    "kind": "blockade",
    "title": "Possible blockade in France",
@@ -465,7 +450,7 @@
    "p": 0.253,
    "stage": "threat",
    "basis": "news",
-   "first_published": "2026-11-26",
+   "first_published": "2026-11-27",
    "outlets": 5,
    "decide_h": null
   },
@@ -498,6 +483,21 @@
    "first_published": "2026-11-30",
    "outlets": 1,
    "decide_h": null
+  },
+  {
+   "key": "strike|FR|2026-12-24",
+   "id": "f0d710434d",
+   "group": "news",
+   "kind": "strike",
+   "title": "Possible strike in France",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "p": 0.082,
+   "stage": "tension",
+   "basis": "news",
+   "first_published": "2026-11-18",
+   "outlets": 1,
+   "decide_h": 9.7
   }
  ]
 }
