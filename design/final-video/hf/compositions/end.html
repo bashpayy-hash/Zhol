@@ -1,6 +1,9 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #end-paper { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0.95; mix-blend-mode: normal; pointer-events: none; z-index: 25; }
+    #end-shine { position: absolute; top: -200px; left: -900px; width: 520px; height: 1500px; z-index: 30; transform: rotate(18deg);
+      background: linear-gradient(90deg, rgba(255, 250, 238, 0), rgba(255, 250, 238, .55), rgba(255, 250, 238, 0)); mix-blend-mode: soft-light; }
     #end-glow { position: absolute; left: 360px; top: -160px; width: 1200px; height: 1200px; border-radius: 50%;
       background: radial-gradient(circle closest-side, rgba(236, 190, 130, .45) 0%, rgba(236, 190, 130, 0) 100%); }
     #end-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
@@ -9,14 +12,18 @@
   </style>
   <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
     <div id="end-glow"></div>
-    <div id="end-card" class="clip" data-start="0" data-duration="1.1">
+    <div id="end-shine"></div>
+    <img id="end-paper" class="paper" src="assets/grain-deck.webp" alt="">
+    <div id="end-card" class="clip" data-start="0" data-duration="2.2">
       <img id="end-logo" src="assets/zhol-logo.png" alt="zhol">
       <p id="end-url">zhol.live</p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#end-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.1, ease: "sine.out" }, 0.0);
+    tl.fromTo("#end-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 2.2, ease: "sine.out" }, 0.0);
+    tl.fromTo("#end-shine", { x: 0 }, { x: 2600, duration: 1.6, ease: "power2.inOut" }, 0.35);
+    tl.fromTo("#end-logo", { scale: 0.94 }, { scale: 1, duration: 2.2, ease: "power2.out" }, 0.0);
     tl.fromTo("#end-logo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.0);
     tl.fromTo("#end-url", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.25);
     window.__timelines["end"] = tl;

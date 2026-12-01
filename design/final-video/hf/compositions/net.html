@@ -21,11 +21,12 @@
     #net-msg .t { margin-top: 6px !important; font-size: 32px; line-height: 1.28; font-weight: 600; color: #2b211c; text-wrap: balance; }
     #net-ok { position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 999px; background: #fffdf8; box-shadow: 0 16px 34px -18px rgba(60, 40, 20, .5); }
     #net-ok p { margin: 0; font-size: 30px; font-weight: 700; color: #2b211c; }
+    #net-paper { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0.5; mix-blend-mode: normal; pointer-events: none; z-index: 25; }
     .schip2 { position: absolute; left: 140px; top: 46px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px; background: #b3402c;
       color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 14px 30px -16px rgba(60, 20, 10, .5); }
   </style>
   <div id="root" data-composition-id="net" data-width="1920" data-height="1080">
-    <div id="net-cam" class="clip" data-start="0" data-duration="5.6">
+    <div id="net-cam" class="clip" data-start="0" data-duration="4.2">
       <svg id="net-svg" width="1920" height="1080" viewBox="406.3 345.0 293.33 165.0" xmlns="http://www.w3.org/2000/svg">
         <rect x="386.3" y="325.0" width="333.3" height="205.0" fill="#dfe8e2"/>
         <g stroke="#fffaf0" stroke-width="0.5" stroke-linejoin="round">
@@ -104,31 +105,32 @@
       <div id="net-msg" style="left:1321px; top:321px"><p class="h">Driver · WhatsApp · 06:52</p><p class="t">Queue at the Brenner, about 4&nbsp;km southbound. Trucks stopped.</p></div>
       <div id="net-ok" style="left:290px; top:470px"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="#2f6b4a"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p>A second office confirms it</p></div>
     </div>
+    <img id="net-paper" class="paper" src="assets/grain-deck.webp" alt="">
     <p id="net-chip" class="schip2">Next · the network</p>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#net-cam", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 0);
-    tl.fromTo("#net-chip", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
-    tl.to("#net-road", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 0.2);
-    tl.fromTo("#net .cty", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.3);
-    tl.fromTo("#net .office", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.1 }, 0.5);
-    tl.fromTo("#net-pass", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.0);
-    tl.fromTo("#net-svg .q", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.08 }, 1.4);
-    tl.fromTo("#net-msg", { scale: 0.92, y: 16, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.7);
-    tl.to("#net-o2 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 2.6);
-    tl.fromTo("#net-ok", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 2.6);
-    tl.fromTo("#net-ring", { attr: { r: 2 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 2.0, ease: "sine.out" }, 3.1);
-    tl.to("#net-cam", { scale: 1.03, duration: 4.4, ease: "sine.inOut" }, 1.2);
-    tl.to("#net-o3 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 3.20);
-    tl.to("#net-o2 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 3.36);
-    tl.to("#net-o4 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 3.52);
-    tl.to("#net-o5 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 3.68);
-    tl.to("#net-o1 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 3.84);
-    tl.to("#net-o6 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 4.00);
-    tl.to("#net-o0 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 4.16);
-    tl.to("#net-msg, #net-ok, #net-chip", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 4.70);
-    tl.to("#net-cam", { y: -10, opacity: 0, filter: "blur(4px)", duration: 0.7, ease: "power2.inOut" }, 4.85);
+    tl.fromTo("#net-chip", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.23);
+    tl.to("#net-road", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 0.15);
+    tl.fromTo("#net .cty", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.23);
+    tl.fromTo("#net .office", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.1 }, 0.38);
+    tl.fromTo("#net-pass", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.75);
+    tl.fromTo("#net-svg .q", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.08 }, 1.05);
+    tl.fromTo("#net-msg", { scale: 0.92, y: 16, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.28);
+    tl.to("#net-o2 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 1.95);
+    tl.fromTo("#net-ok", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.95);
+    tl.fromTo("#net-ring", { attr: { r: 2 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 2.0, ease: "sine.out" }, 2.33);
+    tl.to("#net-cam", { scale: 1.03, duration: 3.0, ease: "sine.inOut" }, 1.2);
+    tl.to("#net-o3 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 2.40);
+    tl.to("#net-o2 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 2.52);
+    tl.to("#net-o4 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 2.64);
+    tl.to("#net-o5 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 2.76);
+    tl.to("#net-o1 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 2.88);
+    tl.to("#net-o6 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 3.00);
+    tl.to("#net-o0 i", { backgroundColor: "#2f6b4a", duration: 0.5, ease: "power2.inOut" }, 3.12);
+    tl.to("#net-msg, #net-ok, #net-chip", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 3.30);
+    tl.to("#net-cam", { y: -10, opacity: 0, filter: "blur(4px)", duration: 0.7, ease: "power2.inOut" }, 3.45);
     window.__timelines["net"] = tl;
   </script>
 </template>

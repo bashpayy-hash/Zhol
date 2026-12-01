@@ -1,0 +1,167 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #root { background: transparent !important; }
+    .leak { position: absolute; left: 260px; top: -240px; width: 1400px; height: 1560px; opacity: 0; mix-blend-mode: screen;
+      background: radial-gradient(closest-side, rgba(255, 196, 128, .55), rgba(255, 150, 90, .18) 55%, rgba(255, 150, 90, 0)); }
+    .dust { position: absolute; display: block; border-radius: 50%; opacity: 0; background: rgba(255, 236, 210, .85); box-shadow: 0 0 6px 2px rgba(255, 220, 170, .35); }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1920" data-height="1080">
+    <div id="fx-l0" class="clip leak" data-start="8.45" data-duration="1.7"></div>
+    <div id="fx-l1" class="clip leak" data-start="19.85" data-duration="1.7"></div>
+    <div id="fx-l2" class="clip leak" data-start="49.85" data-duration="1.7"></div>
+    <div id="fx-l3" class="clip leak" data-start="54.05" data-duration="1.7"></div>
+    <div id="fx-l4" class="clip leak" data-start="58.85" data-duration="1.7"></div>
+    <div id="fx-l5" class="clip leak" data-start="68.15" data-duration="1.7"></div>
+    <i id="fx-d0" class="clip dust" data-start="9.50" data-duration="10.80" style="left:874px;top:613px;width:5.2px;height:5.2px"></i>
+    <i id="fx-d1" class="clip dust" data-start="9.50" data-duration="10.80" style="left:981px;top:674px;width:4.8px;height:4.8px"></i>
+    <i id="fx-d2" class="clip dust" data-start="9.50" data-duration="10.80" style="left:1308px;top:157px;width:5.4px;height:5.4px"></i>
+    <i id="fx-d3" class="clip dust" data-start="9.50" data-duration="10.80" style="left:87px;top:585px;width:2.4px;height:2.4px"></i>
+    <i id="fx-d4" class="clip dust" data-start="9.50" data-duration="10.80" style="left:853px;top:861px;width:3.9px;height:3.9px"></i>
+    <i id="fx-d5" class="clip dust" data-start="9.50" data-duration="10.80" style="left:561px;top:998px;width:5.5px;height:5.5px"></i>
+    <i id="fx-d6" class="clip dust" data-start="9.50" data-duration="10.80" style="left:580px;top:182px;width:4.7px;height:4.7px"></i>
+    <i id="fx-d7" class="clip dust" data-start="9.50" data-duration="10.80" style="left:1585px;top:120px;width:2.9px;height:2.9px"></i>
+    <i id="fx-d8" class="clip dust" data-start="9.50" data-duration="10.80" style="left:191px;top:674px;width:4.8px;height:4.8px"></i>
+    <i id="fx-d9" class="clip dust" data-start="9.50" data-duration="10.80" style="left:1424px;top:224px;width:3.0px;height:3.0px"></i>
+    <i id="fx-d10" class="clip dust" data-start="9.50" data-duration="10.80" style="left:1067px;top:514px;width:2.8px;height:2.8px"></i>
+    <i id="fx-d11" class="clip dust" data-start="9.50" data-duration="10.80" style="left:817px;top:307px;width:3.1px;height:3.1px"></i>
+    <i id="fx-d12" class="clip dust" data-start="9.50" data-duration="10.80" style="left:439px;top:467px;width:5.0px;height:5.0px"></i>
+    <i id="fx-d13" class="clip dust" data-start="9.50" data-duration="10.80" style="left:525px;top:800px;width:3.3px;height:3.3px"></i>
+    <i id="fx-d14" class="clip dust" data-start="9.50" data-duration="10.80" style="left:497px;top:649px;width:3.4px;height:3.4px"></i>
+    <i id="fx-d15" class="clip dust" data-start="9.50" data-duration="10.80" style="left:1620px;top:281px;width:2.7px;height:2.7px"></i>
+    <i id="fx-d16" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1391px;top:948px;width:2.8px;height:2.8px"></i>
+    <i id="fx-d17" class="clip dust" data-start="55.10" data-duration="4.20" style="left:247px;top:154px;width:5.4px;height:5.4px"></i>
+    <i id="fx-d18" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1134px;top:378px;width:2.8px;height:2.8px"></i>
+    <i id="fx-d19" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1594px;top:661px;width:3.1px;height:3.1px"></i>
+    <i id="fx-d20" class="clip dust" data-start="55.10" data-duration="4.20" style="left:862px;top:173px;width:2.8px;height:2.8px"></i>
+    <i id="fx-d21" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1664px;top:983px;width:4.4px;height:4.4px"></i>
+    <i id="fx-d22" class="clip dust" data-start="55.10" data-duration="4.20" style="left:92px;top:921px;width:4.5px;height:4.5px"></i>
+    <i id="fx-d23" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1375px;top:401px;width:5.5px;height:5.5px"></i>
+    <i id="fx-d24" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1387px;top:739px;width:4.8px;height:4.8px"></i>
+    <i id="fx-d25" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1628px;top:487px;width:4.8px;height:4.8px"></i>
+    <i id="fx-d26" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1109px;top:656px;width:2.5px;height:2.5px"></i>
+    <i id="fx-d27" class="clip dust" data-start="55.10" data-duration="4.20" style="left:759px;top:767px;width:4.1px;height:4.1px"></i>
+    <i id="fx-d28" class="clip dust" data-start="55.10" data-duration="4.20" style="left:114px;top:649px;width:3.8px;height:3.8px"></i>
+    <i id="fx-d29" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1717px;top:345px;width:2.2px;height:2.2px"></i>
+    <i id="fx-d30" class="clip dust" data-start="55.10" data-duration="4.20" style="left:1690px;top:701px;width:3.7px;height:3.7px"></i>
+    <i id="fx-d31" class="clip dust" data-start="55.10" data-duration="4.20" style="left:836px;top:829px;width:5.2px;height:5.2px"></i>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fx-l0", { x: -900, opacity: 0 }, { x: 900, duration: 1.7, ease: "sine.inOut" }, 8.45);
+    tl.to("#fx-l0", { opacity: 0.75, duration: 0.7, ease: "sine.out" }, 8.45);
+    tl.to("#fx-l0", { opacity: 0, duration: 0.9, ease: "sine.in" }, 9.20);
+    tl.fromTo("#fx-l1", { x: -900, opacity: 0 }, { x: 900, duration: 1.7, ease: "sine.inOut" }, 19.85);
+    tl.to("#fx-l1", { opacity: 0.75, duration: 0.7, ease: "sine.out" }, 19.85);
+    tl.to("#fx-l1", { opacity: 0, duration: 0.9, ease: "sine.in" }, 20.60);
+    tl.fromTo("#fx-l2", { x: -900, opacity: 0 }, { x: 900, duration: 1.7, ease: "sine.inOut" }, 49.85);
+    tl.to("#fx-l2", { opacity: 0.75, duration: 0.7, ease: "sine.out" }, 49.85);
+    tl.to("#fx-l2", { opacity: 0, duration: 0.9, ease: "sine.in" }, 50.60);
+    tl.fromTo("#fx-l3", { x: -900, opacity: 0 }, { x: 900, duration: 1.7, ease: "sine.inOut" }, 54.05);
+    tl.to("#fx-l3", { opacity: 0.75, duration: 0.7, ease: "sine.out" }, 54.05);
+    tl.to("#fx-l3", { opacity: 0, duration: 0.9, ease: "sine.in" }, 54.80);
+    tl.fromTo("#fx-l4", { x: -900, opacity: 0 }, { x: 900, duration: 1.7, ease: "sine.inOut" }, 58.85);
+    tl.to("#fx-l4", { opacity: 0.75, duration: 0.7, ease: "sine.out" }, 58.85);
+    tl.to("#fx-l4", { opacity: 0, duration: 0.9, ease: "sine.in" }, 59.60);
+    tl.fromTo("#fx-l5", { x: -900, opacity: 0 }, { x: 900, duration: 1.7, ease: "sine.inOut" }, 68.15);
+    tl.to("#fx-l5", { opacity: 0.75, duration: 0.7, ease: "sine.out" }, 68.15);
+    tl.to("#fx-l5", { opacity: 0, duration: 0.9, ease: "sine.in" }, 68.90);
+    tl.fromTo("#fx-d0", { x: 0, y: 0 }, { x: 10, y: -111, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d0", { opacity: 0 }, { opacity: 0.46, duration: 1.2, ease: "sine.out" }, 9.78);
+    tl.to("#fx-d0", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d1", { x: 0, y: 0 }, { x: -46, y: -90, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d1", { opacity: 0 }, { opacity: 0.28, duration: 1.2, ease: "sine.out" }, 10.71);
+    tl.to("#fx-d1", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d2", { x: 0, y: 0 }, { x: 85, y: -125, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d2", { opacity: 0 }, { opacity: 0.47, duration: 1.2, ease: "sine.out" }, 9.74);
+    tl.to("#fx-d2", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d3", { x: 0, y: 0 }, { x: -31, y: -84, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d3", { opacity: 0 }, { opacity: 0.26, duration: 1.2, ease: "sine.out" }, 10.20);
+    tl.to("#fx-d3", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d4", { x: 0, y: 0 }, { x: 36, y: -110, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d4", { opacity: 0 }, { opacity: 0.48, duration: 1.2, ease: "sine.out" }, 10.19);
+    tl.to("#fx-d4", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d5", { x: 0, y: 0 }, { x: 66, y: -131, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d5", { opacity: 0 }, { opacity: 0.36, duration: 1.2, ease: "sine.out" }, 9.84);
+    tl.to("#fx-d5", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d6", { x: 0, y: 0 }, { x: 0, y: -145, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d6", { opacity: 0 }, { opacity: 0.39, duration: 1.2, ease: "sine.out" }, 10.94);
+    tl.to("#fx-d6", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d7", { x: 0, y: 0 }, { x: 77, y: -107, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d7", { opacity: 0 }, { opacity: 0.59, duration: 1.2, ease: "sine.out" }, 10.10);
+    tl.to("#fx-d7", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d8", { x: 0, y: 0 }, { x: -20, y: -69, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d8", { opacity: 0 }, { opacity: 0.37, duration: 1.2, ease: "sine.out" }, 10.95);
+    tl.to("#fx-d8", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d9", { x: 0, y: 0 }, { x: -45, y: -66, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d9", { opacity: 0 }, { opacity: 0.53, duration: 1.2, ease: "sine.out" }, 9.77);
+    tl.to("#fx-d9", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d10", { x: 0, y: 0 }, { x: 50, y: -73, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d10", { opacity: 0 }, { opacity: 0.48, duration: 1.2, ease: "sine.out" }, 9.67);
+    tl.to("#fx-d10", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d11", { x: 0, y: 0 }, { x: 86, y: -140, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d11", { opacity: 0 }, { opacity: 0.36, duration: 1.2, ease: "sine.out" }, 10.83);
+    tl.to("#fx-d11", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d12", { x: 0, y: 0 }, { x: 36, y: -70, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d12", { opacity: 0 }, { opacity: 0.60, duration: 1.2, ease: "sine.out" }, 9.82);
+    tl.to("#fx-d12", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d13", { x: 0, y: 0 }, { x: -16, y: -67, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d13", { opacity: 0 }, { opacity: 0.28, duration: 1.2, ease: "sine.out" }, 10.37);
+    tl.to("#fx-d13", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d14", { x: 0, y: 0 }, { x: 8, y: -156, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d14", { opacity: 0 }, { opacity: 0.42, duration: 1.2, ease: "sine.out" }, 10.36);
+    tl.to("#fx-d14", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d15", { x: 0, y: 0 }, { x: 76, y: -142, duration: 10.80, ease: "none" }, 9.50);
+    tl.fromTo("#fx-d15", { opacity: 0 }, { opacity: 0.34, duration: 1.2, ease: "sine.out" }, 9.78);
+    tl.to("#fx-d15", { opacity: 0, duration: 0.8, ease: "sine.in" }, 19.40);
+    tl.fromTo("#fx-d16", { x: 0, y: 0 }, { x: 83, y: -148, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d16", { opacity: 0 }, { opacity: 0.46, duration: 1.2, ease: "sine.out" }, 55.73);
+    tl.to("#fx-d16", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d17", { x: 0, y: 0 }, { x: -24, y: -130, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d17", { opacity: 0 }, { opacity: 0.34, duration: 1.2, ease: "sine.out" }, 56.34);
+    tl.to("#fx-d17", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d18", { x: 0, y: 0 }, { x: 48, y: -67, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d18", { opacity: 0 }, { opacity: 0.33, duration: 1.2, ease: "sine.out" }, 55.94);
+    tl.to("#fx-d18", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d19", { x: 0, y: 0 }, { x: 78, y: -80, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d19", { opacity: 0 }, { opacity: 0.26, duration: 1.2, ease: "sine.out" }, 55.50);
+    tl.to("#fx-d19", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d20", { x: 0, y: 0 }, { x: -5, y: -117, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d20", { opacity: 0 }, { opacity: 0.30, duration: 1.2, ease: "sine.out" }, 55.64);
+    tl.to("#fx-d20", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d21", { x: 0, y: 0 }, { x: 44, y: -118, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d21", { opacity: 0 }, { opacity: 0.30, duration: 1.2, ease: "sine.out" }, 55.15);
+    tl.to("#fx-d21", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d22", { x: 0, y: 0 }, { x: 84, y: -62, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d22", { opacity: 0 }, { opacity: 0.47, duration: 1.2, ease: "sine.out" }, 55.82);
+    tl.to("#fx-d22", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d23", { x: 0, y: 0 }, { x: -49, y: -115, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d23", { opacity: 0 }, { opacity: 0.51, duration: 1.2, ease: "sine.out" }, 56.45);
+    tl.to("#fx-d23", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d24", { x: 0, y: 0 }, { x: 77, y: -95, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d24", { opacity: 0 }, { opacity: 0.49, duration: 1.2, ease: "sine.out" }, 56.45);
+    tl.to("#fx-d24", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d25", { x: 0, y: 0 }, { x: 70, y: -117, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d25", { opacity: 0 }, { opacity: 0.47, duration: 1.2, ease: "sine.out" }, 55.67);
+    tl.to("#fx-d25", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d26", { x: 0, y: 0 }, { x: 36, y: -159, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d26", { opacity: 0 }, { opacity: 0.56, duration: 1.2, ease: "sine.out" }, 56.19);
+    tl.to("#fx-d26", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d27", { x: 0, y: 0 }, { x: 6, y: -144, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d27", { opacity: 0 }, { opacity: 0.28, duration: 1.2, ease: "sine.out" }, 56.23);
+    tl.to("#fx-d27", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d28", { x: 0, y: 0 }, { x: -25, y: -130, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d28", { opacity: 0 }, { opacity: 0.42, duration: 1.2, ease: "sine.out" }, 56.02);
+    tl.to("#fx-d28", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d29", { x: 0, y: 0 }, { x: -15, y: -128, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d29", { opacity: 0 }, { opacity: 0.32, duration: 1.2, ease: "sine.out" }, 55.35);
+    tl.to("#fx-d29", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d30", { x: 0, y: 0 }, { x: 74, y: -93, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d30", { opacity: 0 }, { opacity: 0.48, duration: 1.2, ease: "sine.out" }, 55.40);
+    tl.to("#fx-d30", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    tl.fromTo("#fx-d31", { x: 0, y: 0 }, { x: 72, y: -98, duration: 4.20, ease: "none" }, 55.10);
+    tl.fromTo("#fx-d31", { opacity: 0 }, { opacity: 0.45, duration: 1.2, ease: "sine.out" }, 55.57);
+    tl.to("#fx-d31", { opacity: 0, duration: 0.8, ease: "sine.in" }, 58.40);
+    window.__timelines["fx"] = tl;
+  </script>
+</template>

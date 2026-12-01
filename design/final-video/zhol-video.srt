@@ -11,49 +11,105 @@ that I’ve spent countless hours to build,
 and it’s kind of working, so here we go.
 
 4
-00:00:09,400 --> 00:00:20,800
-Europe is as big as the US or China. Each of them has one government. Europe has dozens, big and small, each with its own rules, strikes and protests.
+00:00:09,390 --> 00:00:11,850
+Europe is as big as the US or China,
 
 5
-00:00:21,400 --> 00:00:23,000
-So we built zhol.
+00:00:12,050 --> 00:00:13,850
+but each of them has one government,
 
 6
-00:00:23,400 --> 00:00:29,800
-It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.
+00:00:13,900 --> 00:00:16,050
+but Europe has dozens, big and small,
 
 7
-00:00:30,200 --> 00:00:35,600
-It shows every ban, closure and strike ahead, with its odds.
+00:00:16,380 --> 00:00:17,500
+each with its own rules,
 
 8
-00:00:36,000 --> 00:00:42,600
-Pick your route, and see what each event costs and how to avoid it.
+00:00:17,500 --> 00:00:18,930
+strikes and protests.
 
 9
-00:00:43,000 --> 00:00:46,400
-Your lanes get their own risk report.
+00:00:20,770 --> 00:00:21,800
+So, to solve this,
 
 10
-00:00:46,800 --> 00:00:50,200
-Drivers tell Zholdas, our assistant, what they see.
+00:00:21,970 --> 00:00:22,900
+we built zhol.
 
 11
-00:00:50,700 --> 00:00:54,900
-Next comes the network: offices warning each other.
+00:00:22,900 --> 00:00:24,600
+It reads the news in four languages
 
 12
-00:00:56,000 --> 00:00:58,800
-Europe first. Later, the whole world.
+00:00:24,600 --> 00:00:25,900
+every 30 minutes,
 
 13
-00:00:59,100 --> 00:01:02,500
-And at the end of the day, I feel like it boils down to one question:
+00:00:26,220 --> 00:00:28,320
+and operators’ pages and strike calendars.
 
 14
-00:01:02,900 --> 00:01:05,600
-if your team actually thinks they’re gonna make a difference.
+00:00:29,570 --> 00:00:31,900
+It shows every ban, closure and strike
 
 15
-00:01:05,900 --> 00:01:07,800
+00:00:31,900 --> 00:00:33,900
+ahead, with its odds and chances.
+
+16
+00:00:35,570 --> 00:00:36,900
+You might pick your route,
+
+17
+00:00:36,900 --> 00:00:38,300
+and see what each event costs
+
+18
+00:00:38,300 --> 00:00:39,290
+and how to avoid it.
+
+19
+00:00:42,220 --> 00:00:44,600
+And your lanes get their own risk report,
+
+20
+00:00:44,600 --> 00:00:45,880
+so it’s very specific.
+
+21
+00:00:46,140 --> 00:00:48,100
+Drivers might tell Zholdas, our assistant,
+
+22
+00:00:48,100 --> 00:00:50,070
+what they actually see at their place.
+
+23
+00:00:50,890 --> 00:00:52,340
+And next comes the network:
+
+24
+00:00:52,570 --> 00:00:53,750
+offices warning each other.
+
+25
+00:00:55,420 --> 00:00:57,200
+We plan to begin in Europe first,
+
+26
+00:00:57,200 --> 00:00:58,650
+later, the whole world.
+
+27
+00:00:59,700 --> 00:01:03,100
+And at the end of the day, I feel like it boils down to one question:
+
+28
+00:01:03,500 --> 00:01:06,200
+if your team actually thinks they’re gonna make a difference.
+
+29
+00:01:06,500 --> 00:01:08,400
 I think, yeah, we could.

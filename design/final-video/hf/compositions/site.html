@@ -8,6 +8,7 @@
     #site-b2 { right: -380px; top: -600px; }
     #site-b3 { left: -480px; bottom: -600px; }
     #site-grain { position: absolute; inset: 0; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: .16; mix-blend-mode: multiply; }
+    #site-paper { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .6; }
     #site-in { position: absolute; inset: 0; background: #241b16; }
     #site-win { position: absolute; left: 230px; top: 74px; width: 1460px; scale: 0.94; transform-origin: 50% 0%; border-radius: 22px; overflow: hidden;
       background: #fbf9f3; border: 2px solid rgba(226, 219, 204, .9); box-shadow: 0 60px 120px -40px rgba(60, 35, 15, .45), 0 0 0 1px rgba(255, 255, 255, .5); }
@@ -59,28 +60,29 @@
       <div id="site-b3" class="blob"></div>
     </div>
     <div id="site-grain"></div>
+    <img id="site-paper" class="paper" src="assets/grain-deck.webp" alt="">
     <div id="site-in"></div>
     <div id="site-win">
       <div id="site-bar" data-layout-ignore><i></i><i></i><i></i><p>zhol.live</p></div>
       <div id="site-view">
-        <div id="site-home" class="clip shot" data-start="0.0" data-duration="3.6"><img class="base" src="assets/live/home-base.jpg" alt=""><div id="site-home-e0" class="w" style="left:230px;top:156px;width:620px;height:19px;background-image:url(assets/live/home-full.jpg);background-position:-230px -156px"></div><div id="site-home-e1" class="w" style="left:224px;top:186px;width:501px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -186px"></div><div id="site-home-e2" class="w" style="left:224px;top:259px;width:548px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -259px"></div><div id="site-home-e3" class="w" style="left:224px;top:333px;width:476px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -333px"></div><div id="site-home-e4" class="w" style="left:224px;top:406px;width:561px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -406px"></div><div id="site-home-e5" class="w" style="left:224px;top:511px;width:576px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -511px"></div><div id="site-home-e6" class="w" style="left:224px;top:543px;width:614px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -543px"></div><div id="site-home-e7" class="w" style="left:224px;top:574px;width:610px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -574px"></div><div id="site-home-e8" class="w" style="left:224px;top:606px;width:298px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -606px"></div><div id="site-home-e9" class="w" style="left:230px;top:663px;width:135px;height:45px;background-image:url(assets/live/home-full.jpg);background-position:-230px -663px"></div><div id="site-home-e10" class="w" style="left:379px;top:662px;width:155px;height:47px;background-image:url(assets/live/home-full.jpg);background-position:-379px -662px"></div><div id="site-home-e11" class="w" style="left:230px;top:743px;width:620px;height:54px;background-image:url(assets/live/home-full.jpg);background-position:-230px -743px"></div><div id="site-home-e12" class="w" style="left:230px;top:823px;width:620px;height:20px;background-image:url(assets/live/home-full.jpg);background-position:-230px -823px"></div></div>
-        <div id="site-radar" class="clip shot" data-start="2.6" data-duration="7.4"><img class="base" src="assets/live/radar-base.jpg" alt=""><div id="site-radar-e0" class="w" style="left:622px;top:144px;width:216px;height:19px;background-image:url(assets/live/radar-full.jpg);background-position:-622px -144px"></div><div id="site-radar-e1" class="w" style="left:465px;top:167px;width:529px;height:85px;background-image:url(assets/live/radar-full.jpg);background-position:-465px -167px"></div><div id="site-radar-e2" class="w" style="left:399px;top:230px;width:662px;height:85px;background-image:url(assets/live/radar-full.jpg);background-position:-399px -230px"></div><div id="site-radar-e3" class="w" style="left:473px;top:293px;width:514px;height:85px;background-image:url(assets/live/radar-full.jpg);background-position:-473px -293px"></div><div id="site-radar-e4" class="w" style="left:353px;top:379px;width:753px;height:36px;background-image:url(assets/live/radar-full.jpg);background-position:-353px -379px"></div><div id="site-radar-e5" class="w" style="left:510px;top:410px;width:439px;height:36px;background-image:url(assets/live/radar-full.jpg);background-position:-510px -410px"></div><div id="site-radar-e6" class="w" style="left:568px;top:458px;width:324px;height:20px;background-image:url(assets/live/radar-full.jpg);background-position:-568px -458px"></div><div id="site-radar-e7" class="w" style="left:466px;top:493px;width:528px;height:81px;background-image:url(assets/live/radar-full.jpg);background-position:-466px -493px"></div><div id="site-radar-e8" class="w" style="left:170px;top:658px;width:482px;height:206px;background-image:url(assets/live/radar-full.jpg);background-position:-170px -658px"></div><div id="site-radar-e9" class="w" style="left:700px;top:660px;width:590px;height:49px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -660px"></div><div id="site-radar-e10" class="w" style="left:700px;top:719px;width:590px;height:25px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -719px"></div><div id="site-radar-e11" class="w" style="left:700px;top:754px;width:590px;height:49px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -754px"></div><div id="site-radar-e12" class="w" style="left:700px;top:813px;width:590px;height:49px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -813px"></div></div>
-        <div id="site-list" class="clip shot" data-start="9.0" data-duration="6.6"><img class="base" src="assets/live/list-base.jpg" alt=""><div id="site-list-e0" class="w" style="left:170px;top:82px;width:1120px;height:199px;background-image:url(assets/live/list-full.jpg);background-position:-170px -82px"></div><div id="site-list-e1" class="w" style="left:170px;top:337px;width:1120px;height:176px;background-image:url(assets/live/list-full.jpg);background-position:-170px -337px"></div><div id="site-list-e2" class="w" style="left:170px;top:569px;width:1120px;height:179px;background-image:url(assets/live/list-full.jpg);background-position:-170px -569px"></div><div id="site-list-e3" class="w" style="left:170px;top:758px;width:1120px;height:155px;background-image:url(assets/live/list-full.jpg);background-position:-170px -758px"></div><span id="site-list-n0" class="num" style="left:1144.6px;width:126.4px;top:96.2px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(53, 43, 40);letter-spacing:-0.9px">76%</span><span id="site-list-n1" class="num" style="left:1144.6px;width:126.4px;top:351.4px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(162, 49, 30);letter-spacing:-0.9px">99%</span><span id="site-list-n2" class="num" style="left:1144.6px;width:126.4px;top:583.1px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(162, 49, 30);letter-spacing:-0.9px">83%</span><span id="site-list-n3" class="num" style="left:1144.6px;width:126.4px;top:772px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(162, 49, 30);letter-spacing:-0.9px">92%</span><i id="site-list-b0" class="bar" style="left:1143px;top:157.5px;width:97.3px;height:6px;background:rgb(217, 141, 124);border-radius:0px"></i><i id="site-list-b1" class="bar" style="left:1143px;top:412.7px;width:126.7px;height:6px;background:rgb(162, 49, 30);border-radius:0px"></i><i id="site-list-b2" class="bar" style="left:1143px;top:644.4px;width:106.2px;height:6px;background:rgb(162, 49, 30);border-radius:0px"></i><i id="site-list-b3" class="bar" style="left:1143px;top:833.3px;width:117.8px;height:6px;background:rgb(162, 49, 30);border-radius:0px"></i></div>
-        <div id="site-route" class="clip shot" data-start="14.6" data-duration="3.2"><img class="base" src="assets/live/route-base.jpg" alt=""><div id="site-route-e0" class="w" style="left:170px;top:176px;width:460px;height:44px;background-image:url(assets/live/route-full.jpg);background-position:-170px -176px"></div><div id="site-route-e1" class="w" style="left:700px;top:152px;width:590px;height:49px;background-image:url(assets/live/route-full.jpg);background-position:-700px -152px"></div><div id="site-route-e2" class="w" style="left:700px;top:211px;width:590px;height:25px;background-image:url(assets/live/route-full.jpg);background-position:-700px -211px"></div><div id="site-route-e3" class="w" style="left:700px;top:246px;width:590px;height:49px;background-image:url(assets/live/route-full.jpg);background-position:-700px -246px"></div><div id="site-route-e4" class="w" style="left:700px;top:305px;width:590px;height:49px;background-image:url(assets/live/route-full.jpg);background-position:-700px -305px"></div></div>
-        <div id="site-plan" class="clip shot" data-start="16.8" data-duration="6.0"><img class="base" src="assets/live/plan-base.jpg" alt=""><div id="site-plan-dim" class="dim" style="background:rgba(30, 22, 18, 0.46)"></div><div id="site-plan-e0" class="w" style="left:390px;top:66px;width:680px;height:801px;background-image:url(assets/live/plan-full.jpg);background-position:-390px -66px"></div><span id="site-plan-n0" class="num" style="left:864.6px;width:175.4px;top:104.7px;height:63px;line-height:63px;text-align:right;font-size:52px;font-weight:700;color:rgb(162, 49, 30);letter-spacing:-1.56px">65%</span><i id="site-plan-b0" class="bar" style="left:924.6px;top:195.3px;width:75px;height:6px;background:rgb(162, 49, 30);border-radius:3px"></i><i id="site-plan-m0" class="mark" style="left:416px;top:217px;width:615px;height:21px"></i><i id="site-plan-m1" class="mark" style="left:416px;top:244px;width:567px;height:21px"></i></div>
-        <div id="site-risk" class="clip shot" data-start="21.8" data-duration="4.6"><img class="base" src="assets/live/risk-base.jpg" alt=""><div id="site-risk-e0" class="w" style="left:170px;top:86px;width:1120px;height:337px;background-image:url(assets/live/risk-full.jpg);background-position:-170px -86px"></div><div id="site-risk-e1" class="w" style="left:170px;top:447px;width:554px;height:74px;background-image:url(assets/live/risk-full.jpg);background-position:-170px -447px"></div><div id="site-risk-e2" class="w" style="left:736px;top:447px;width:554px;height:74px;background-image:url(assets/live/risk-full.jpg);background-position:-736px -447px"></div><div id="site-risk-e3" class="w" style="left:170px;top:532px;width:742px;height:61px;background-image:url(assets/live/risk-full.jpg);background-position:-170px -532px"></div><div id="site-risk-e100" class="w" style="left:200px;top:325px;width:347px;height:73px;background-image:url(assets/live/risk-parts.jpg);background-position:-200px -325px"></div><div id="site-risk-e101" class="w" style="left:557px;top:325px;width:347px;height:73px;background-image:url(assets/live/risk-parts.jpg);background-position:-557px -325px"></div><div id="site-risk-e102" class="w" style="left:913px;top:325px;width:347px;height:73px;background-image:url(assets/live/risk-parts.jpg);background-position:-913px -325px"></div><span id="site-risk-n0" class="num" style="left:200px;width:446.1px;top:123.8px;height:136px;line-height:136px;text-align:left;font-size:112px;font-weight:700;color:rgb(47, 95, 69);letter-spacing:-5.04px">€9,338</span></div>
-        <div id="site-report" class="clip shot" data-start="25.4" data-duration="4.6"><img class="base" src="assets/live/report-base.jpg" alt=""><div id="site-report-e0" class="w" style="left:170px;top:144px;width:900px;height:19px;background-image:url(assets/live/report-full.jpg);background-position:-170px -144px"></div><div id="site-report-e1" class="w" style="left:164px;top:167px;width:868px;height:66px;background-image:url(assets/live/report-full.jpg);background-position:-164px -167px"></div><div id="site-report-e2" class="w" style="left:170px;top:253px;width:760px;height:71px;background-image:url(assets/live/report-full.jpg);background-position:-170px -253px"></div><div id="site-report-e3" class="w" style="left:170px;top:338px;width:760px;height:124px;background-image:url(assets/live/report-full.jpg);background-position:-170px -338px"></div><p id="site-report-t" class="typed" style="left:189px;top:355px;width:670px;font-size:16px;font-weight:400;color:rgb(53, 43, 40);line-height:23.2px"><span id="site-report-tt"></span><b class="caret"></b></p></div>
+        <div id="site-home" class="clip shot" data-start="0.0" data-duration="3.3"><img class="base" src="assets/live/home-base.jpg" alt=""><div id="site-home-e0" class="w" style="left:230px;top:156px;width:620px;height:19px;background-image:url(assets/live/home-full.jpg);background-position:-230px -156px"></div><div id="site-home-e1" class="w" style="left:224px;top:186px;width:501px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -186px"></div><div id="site-home-e2" class="w" style="left:224px;top:259px;width:548px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -259px"></div><div id="site-home-e3" class="w" style="left:224px;top:333px;width:476px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -333px"></div><div id="site-home-e4" class="w" style="left:224px;top:406px;width:561px;height:97px;background-image:url(assets/live/home-full.jpg);background-position:-224px -406px"></div><div id="site-home-e5" class="w" style="left:224px;top:511px;width:576px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -511px"></div><div id="site-home-e6" class="w" style="left:224px;top:543px;width:614px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -543px"></div><div id="site-home-e7" class="w" style="left:224px;top:574px;width:610px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -574px"></div><div id="site-home-e8" class="w" style="left:224px;top:606px;width:298px;height:36px;background-image:url(assets/live/home-full.jpg);background-position:-224px -606px"></div><div id="site-home-e9" class="w" style="left:230px;top:663px;width:135px;height:45px;background-image:url(assets/live/home-full.jpg);background-position:-230px -663px"></div><div id="site-home-e10" class="w" style="left:379px;top:662px;width:155px;height:47px;background-image:url(assets/live/home-full.jpg);background-position:-379px -662px"></div><div id="site-home-e11" class="w" style="left:230px;top:743px;width:620px;height:54px;background-image:url(assets/live/home-full.jpg);background-position:-230px -743px"></div><div id="site-home-e12" class="w" style="left:230px;top:823px;width:620px;height:20px;background-image:url(assets/live/home-full.jpg);background-position:-230px -823px"></div></div>
+        <div id="site-radar" class="clip shot" data-start="2.3" data-duration="7.4"><img class="base" src="assets/live/radar-base.jpg" alt=""><div id="site-radar-e0" class="w" style="left:622px;top:144px;width:216px;height:19px;background-image:url(assets/live/radar-full.jpg);background-position:-622px -144px"></div><div id="site-radar-e1" class="w" style="left:465px;top:167px;width:529px;height:85px;background-image:url(assets/live/radar-full.jpg);background-position:-465px -167px"></div><div id="site-radar-e2" class="w" style="left:399px;top:230px;width:662px;height:85px;background-image:url(assets/live/radar-full.jpg);background-position:-399px -230px"></div><div id="site-radar-e3" class="w" style="left:473px;top:293px;width:514px;height:85px;background-image:url(assets/live/radar-full.jpg);background-position:-473px -293px"></div><div id="site-radar-e4" class="w" style="left:353px;top:379px;width:753px;height:36px;background-image:url(assets/live/radar-full.jpg);background-position:-353px -379px"></div><div id="site-radar-e5" class="w" style="left:510px;top:410px;width:439px;height:36px;background-image:url(assets/live/radar-full.jpg);background-position:-510px -410px"></div><div id="site-radar-e6" class="w" style="left:568px;top:458px;width:324px;height:20px;background-image:url(assets/live/radar-full.jpg);background-position:-568px -458px"></div><div id="site-radar-e7" class="w" style="left:466px;top:493px;width:528px;height:81px;background-image:url(assets/live/radar-full.jpg);background-position:-466px -493px"></div><div id="site-radar-e8" class="w" style="left:170px;top:658px;width:482px;height:206px;background-image:url(assets/live/radar-full.jpg);background-position:-170px -658px"></div><div id="site-radar-e9" class="w" style="left:700px;top:660px;width:590px;height:49px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -660px"></div><div id="site-radar-e10" class="w" style="left:700px;top:719px;width:590px;height:25px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -719px"></div><div id="site-radar-e11" class="w" style="left:700px;top:754px;width:590px;height:49px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -754px"></div><div id="site-radar-e12" class="w" style="left:700px;top:813px;width:590px;height:49px;background-image:url(assets/live/radar-full.jpg);background-position:-700px -813px"></div></div>
+        <div id="site-list" class="clip shot" data-start="8.7" data-duration="7.1"><img class="base" src="assets/live/list-base.jpg" alt=""><div id="site-list-e0" class="w" style="left:170px;top:82px;width:1120px;height:199px;background-image:url(assets/live/list-full.jpg);background-position:-170px -82px"></div><div id="site-list-e1" class="w" style="left:170px;top:337px;width:1120px;height:176px;background-image:url(assets/live/list-full.jpg);background-position:-170px -337px"></div><div id="site-list-e2" class="w" style="left:170px;top:569px;width:1120px;height:179px;background-image:url(assets/live/list-full.jpg);background-position:-170px -569px"></div><div id="site-list-e3" class="w" style="left:170px;top:758px;width:1120px;height:155px;background-image:url(assets/live/list-full.jpg);background-position:-170px -758px"></div><span id="site-list-n0" class="num" style="left:1144.6px;width:126.4px;top:96.2px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(53, 43, 40);letter-spacing:-0.9px">76%</span><span id="site-list-n1" class="num" style="left:1144.6px;width:126.4px;top:351.4px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(162, 49, 30);letter-spacing:-0.9px">99%</span><span id="site-list-n2" class="num" style="left:1144.6px;width:126.4px;top:583.1px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(162, 49, 30);letter-spacing:-0.9px">83%</span><span id="site-list-n3" class="num" style="left:1144.6px;width:126.4px;top:772px;height:36px;line-height:36px;text-align:right;font-size:30px;font-weight:650;color:rgb(162, 49, 30);letter-spacing:-0.9px">92%</span><i id="site-list-b0" class="bar" style="left:1143px;top:157.5px;width:97.3px;height:6px;background:rgb(217, 141, 124);border-radius:0px"></i><i id="site-list-b1" class="bar" style="left:1143px;top:412.7px;width:126.7px;height:6px;background:rgb(162, 49, 30);border-radius:0px"></i><i id="site-list-b2" class="bar" style="left:1143px;top:644.4px;width:106.2px;height:6px;background:rgb(162, 49, 30);border-radius:0px"></i><i id="site-list-b3" class="bar" style="left:1143px;top:833.3px;width:117.8px;height:6px;background:rgb(162, 49, 30);border-radius:0px"></i></div>
+        <div id="site-route" class="clip shot" data-start="14.8" data-duration="2.6"><img class="base" src="assets/live/route-base.jpg" alt=""><div id="site-route-e0" class="w" style="left:170px;top:176px;width:460px;height:44px;background-image:url(assets/live/route-full.jpg);background-position:-170px -176px"></div><div id="site-route-e1" class="w" style="left:700px;top:152px;width:590px;height:49px;background-image:url(assets/live/route-full.jpg);background-position:-700px -152px"></div><div id="site-route-e2" class="w" style="left:700px;top:211px;width:590px;height:25px;background-image:url(assets/live/route-full.jpg);background-position:-700px -211px"></div><div id="site-route-e3" class="w" style="left:700px;top:246px;width:590px;height:49px;background-image:url(assets/live/route-full.jpg);background-position:-700px -246px"></div><div id="site-route-e4" class="w" style="left:700px;top:305px;width:590px;height:49px;background-image:url(assets/live/route-full.jpg);background-position:-700px -305px"></div></div>
+        <div id="site-plan" class="clip shot" data-start="16.4" data-duration="6.0"><img class="base" src="assets/live/plan-base.jpg" alt=""><div id="site-plan-dim" class="dim" style="background:rgba(30, 22, 18, 0.46)"></div><div id="site-plan-e0" class="w" style="left:390px;top:66px;width:680px;height:801px;background-image:url(assets/live/plan-full.jpg);background-position:-390px -66px"></div><span id="site-plan-n0" class="num" style="left:864.6px;width:175.4px;top:104.7px;height:63px;line-height:63px;text-align:right;font-size:52px;font-weight:700;color:rgb(162, 49, 30);letter-spacing:-1.56px">65%</span><i id="site-plan-b0" class="bar" style="left:924.6px;top:195.3px;width:75px;height:6px;background:rgb(162, 49, 30);border-radius:3px"></i><i id="site-plan-m0" class="mark" style="left:416px;top:217px;width:615px;height:21px"></i><i id="site-plan-m1" class="mark" style="left:416px;top:244px;width:567px;height:21px"></i></div>
+        <div id="site-risk" class="clip shot" data-start="21.4" data-duration="5.1"><img class="base" src="assets/live/risk-base.jpg" alt=""><div id="site-risk-e0" class="w" style="left:170px;top:86px;width:1120px;height:337px;background-image:url(assets/live/risk-full.jpg);background-position:-170px -86px"></div><div id="site-risk-e1" class="w" style="left:170px;top:447px;width:554px;height:74px;background-image:url(assets/live/risk-full.jpg);background-position:-170px -447px"></div><div id="site-risk-e2" class="w" style="left:736px;top:447px;width:554px;height:74px;background-image:url(assets/live/risk-full.jpg);background-position:-736px -447px"></div><div id="site-risk-e3" class="w" style="left:170px;top:532px;width:742px;height:61px;background-image:url(assets/live/risk-full.jpg);background-position:-170px -532px"></div><div id="site-risk-e100" class="w" style="left:200px;top:325px;width:347px;height:73px;background-image:url(assets/live/risk-parts.jpg);background-position:-200px -325px"></div><div id="site-risk-e101" class="w" style="left:557px;top:325px;width:347px;height:73px;background-image:url(assets/live/risk-parts.jpg);background-position:-557px -325px"></div><div id="site-risk-e102" class="w" style="left:913px;top:325px;width:347px;height:73px;background-image:url(assets/live/risk-parts.jpg);background-position:-913px -325px"></div><span id="site-risk-n0" class="num" style="left:200px;width:446.1px;top:123.8px;height:136px;line-height:136px;text-align:left;font-size:112px;font-weight:700;color:rgb(47, 95, 69);letter-spacing:-5.04px">€9,338</span></div>
+        <div id="site-report" class="clip shot" data-start="25.5" data-duration="5.5"><img class="base" src="assets/live/report-base.jpg" alt=""><div id="site-report-e0" class="w" style="left:170px;top:144px;width:900px;height:19px;background-image:url(assets/live/report-full.jpg);background-position:-170px -144px"></div><div id="site-report-e1" class="w" style="left:164px;top:167px;width:868px;height:66px;background-image:url(assets/live/report-full.jpg);background-position:-164px -167px"></div><div id="site-report-e2" class="w" style="left:170px;top:253px;width:760px;height:71px;background-image:url(assets/live/report-full.jpg);background-position:-170px -253px"></div><div id="site-report-e3" class="w" style="left:170px;top:338px;width:760px;height:124px;background-image:url(assets/live/report-full.jpg);background-position:-170px -338px"></div><p id="site-report-t" class="typed" style="left:189px;top:355px;width:670px;font-size:16px;font-weight:400;color:rgb(53, 43, 40);line-height:23.2px"><span id="site-report-tt"></span><b class="caret"></b></p></div>
         <div id="site-hdr" class="hdr"><i id="site-hdr-dim" style="background:rgba(30, 22, 18, 0.46)"></i></div>
       </div>
     </div>
-    <div id="site-reads" class="clip" data-start="2.6" data-duration="6.4"><p>What the radar reads</p><ul><li id="site-src0"><i></i><div><span>News and trade press in 4 languages</span><b>every 30 minutes</b></div></li><li id="site-src1"><i></i><div><span>Operators’ own pages</span><b>every hour</b></div></li><li id="site-src2"><i></i><div><span>Official strike, ban and dosing calendars</span><b>twice a day</b></div></li><li id="site-src3"><i></i><div><span>Weather at the Alpine passes and the Messina ferries</span><b>twice a day</b></div></li></ul></div>
-    <p id="site-chip-home" class="clip schip" data-start="0.0" data-duration="2.6">zhol.live · working today</p>
-    <p id="site-chip-radar" class="clip schip" data-start="2.6" data-duration="6.4">What the radar reads</p>
-    <p id="site-chip-list" class="clip schip" data-start="9.0" data-duration="5.6">Every ban, closure and strike, with its odds</p>
-    <p id="site-chip-route" class="clip schip" data-start="14.6" data-duration="2.2">Your route only</p>
-    <p id="site-chip-plan" class="clip schip" data-start="16.8" data-duration="5.0">What it costs, and the best plan</p>
-    <p id="site-chip-risk" class="clip schip" data-start="21.8" data-duration="3.6">A risk report for your lanes</p>
-    <p id="site-chip-report" class="clip schip" data-start="25.4" data-duration="3.6">Zholdas, our assistant</p>
+    <div id="site-reads" class="clip" data-start="2.3" data-duration="6.4"><p>What the radar reads</p><ul><li id="site-src0"><i></i><div><span>News and trade press in 4 languages</span><b>every 30 minutes</b></div></li><li id="site-src1"><i></i><div><span>Operators’ own pages</span><b>every hour</b></div></li><li id="site-src2"><i></i><div><span>Official strike, ban and dosing calendars</span><b>twice a day</b></div></li><li id="site-src3"><i></i><div><span>Weather at the Alpine passes and the Messina ferries</span><b>twice a day</b></div></li></ul></div>
+    <p id="site-chip-home" class="clip schip" data-start="0.0" data-duration="2.3">zhol.live · working today</p>
+    <p id="site-chip-radar" class="clip schip" data-start="2.3" data-duration="6.4">What the radar reads</p>
+    <p id="site-chip-list" class="clip schip" data-start="8.7" data-duration="6.1">Every ban, closure and strike, with its odds</p>
+    <p id="site-chip-route" class="clip schip" data-start="14.8" data-duration="1.6">Your route only</p>
+    <p id="site-chip-plan" class="clip schip" data-start="16.4" data-duration="5.0">What it costs, and the best plan</p>
+    <p id="site-chip-risk" class="clip schip" data-start="21.4" data-duration="4.1">A risk report for your lanes</p>
+    <p id="site-chip-report" class="clip schip" data-start="25.5" data-duration="4.5">Zholdas, our assistant</p>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -88,126 +90,126 @@
     tl.set("#site-b1", { color: "#e9a083" }, 0);
     tl.set("#site-b2", { color: "#f3d4b3" }, 0);
     tl.set("#site-b3", { color: "#c8d9bc" }, 0);
-    tl.to("#site-b0", { color: "#a9caa7", duration: 1.4, ease: "sine.inOut" }, 8.5);
-    tl.to("#site-b1", { color: "#b5d0d9", duration: 1.4, ease: "sine.inOut" }, 8.5);
-    tl.to("#site-b2", { color: "#e8d2a2", duration: 1.4, ease: "sine.inOut" }, 8.5);
-    tl.to("#site-b3", { color: "#cfe1c5", duration: 1.4, ease: "sine.inOut" }, 8.5);
-    tl.to("#site-b0", { color: "#e48b6e", duration: 1.4, ease: "sine.inOut" }, 16.3);
-    tl.to("#site-b1", { color: "#f0c38a", duration: 1.4, ease: "sine.inOut" }, 16.3);
-    tl.to("#site-b2", { color: "#f1b79d", duration: 1.4, ease: "sine.inOut" }, 16.3);
-    tl.to("#site-b3", { color: "#f2d9bc", duration: 1.4, ease: "sine.inOut" }, 16.3);
-    tl.to("#site-b0", { color: "#9ec8a1", duration: 1.4, ease: "sine.inOut" }, 21.3);
-    tl.to("#site-b1", { color: "#c4e0bf", duration: 1.4, ease: "sine.inOut" }, 21.3);
-    tl.to("#site-b2", { color: "#ead5a3", duration: 1.4, ease: "sine.inOut" }, 21.3);
-    tl.to("#site-b3", { color: "#bfd8dc", duration: 1.4, ease: "sine.inOut" }, 21.3);
-    tl.to("#site-b0", { color: "#b2cdda", duration: 1.4, ease: "sine.inOut" }, 24.9);
-    tl.to("#site-b1", { color: "#bcd5b7", duration: 1.4, ease: "sine.inOut" }, 24.9);
-    tl.to("#site-b2", { color: "#ebd2a3", duration: 1.4, ease: "sine.inOut" }, 24.9);
-    tl.to("#site-b3", { color: "#f0c5ad", duration: 1.4, ease: "sine.inOut" }, 24.9);
-    tl.fromTo("#site-b0", { x: 0, y: 0, scale: 1 }, { x: 220, y: 140, scale: 0.92, duration: 29.0, ease: "sine.inOut" }, 0);
-    tl.fromTo("#site-b1", { x: 0, y: 0, scale: 1 }, { x: -260, y: -120, scale: 1.12, duration: 29.0, ease: "sine.inOut" }, 0);
-    tl.fromTo("#site-b2", { x: 0, y: 0, scale: 1 }, { x: -200, y: 180, scale: 0.92, duration: 29.0, ease: "sine.inOut" }, 0);
-    tl.fromTo("#site-b3", { x: 0, y: 0, scale: 1 }, { x: 240, y: -160, scale: 1.12, duration: 29.0, ease: "sine.inOut" }, 0);
+    tl.to("#site-b0", { color: "#a9caa7", duration: 1.4, ease: "sine.inOut" }, 8.2);
+    tl.to("#site-b1", { color: "#b5d0d9", duration: 1.4, ease: "sine.inOut" }, 8.2);
+    tl.to("#site-b2", { color: "#e8d2a2", duration: 1.4, ease: "sine.inOut" }, 8.2);
+    tl.to("#site-b3", { color: "#cfe1c5", duration: 1.4, ease: "sine.inOut" }, 8.2);
+    tl.to("#site-b0", { color: "#e48b6e", duration: 1.4, ease: "sine.inOut" }, 15.9);
+    tl.to("#site-b1", { color: "#f0c38a", duration: 1.4, ease: "sine.inOut" }, 15.9);
+    tl.to("#site-b2", { color: "#f1b79d", duration: 1.4, ease: "sine.inOut" }, 15.9);
+    tl.to("#site-b3", { color: "#f2d9bc", duration: 1.4, ease: "sine.inOut" }, 15.9);
+    tl.to("#site-b0", { color: "#9ec8a1", duration: 1.4, ease: "sine.inOut" }, 20.9);
+    tl.to("#site-b1", { color: "#c4e0bf", duration: 1.4, ease: "sine.inOut" }, 20.9);
+    tl.to("#site-b2", { color: "#ead5a3", duration: 1.4, ease: "sine.inOut" }, 20.9);
+    tl.to("#site-b3", { color: "#bfd8dc", duration: 1.4, ease: "sine.inOut" }, 20.9);
+    tl.to("#site-b0", { color: "#b2cdda", duration: 1.4, ease: "sine.inOut" }, 25.0);
+    tl.to("#site-b1", { color: "#bcd5b7", duration: 1.4, ease: "sine.inOut" }, 25.0);
+    tl.to("#site-b2", { color: "#ebd2a3", duration: 1.4, ease: "sine.inOut" }, 25.0);
+    tl.to("#site-b3", { color: "#f0c5ad", duration: 1.4, ease: "sine.inOut" }, 25.0);
+    tl.fromTo("#site-b0", { x: 0, y: 0, scale: 1 }, { x: 220, y: 140, scale: 0.92, duration: 30.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#site-b1", { x: 0, y: 0, scale: 1 }, { x: -260, y: -120, scale: 1.12, duration: 30.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#site-b2", { x: 0, y: 0, scale: 1 }, { x: -200, y: 180, scale: 0.92, duration: 30.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#site-b3", { x: 0, y: 0, scale: 1 }, { x: 240, y: -160, scale: 1.12, duration: 30.0, ease: "sine.inOut" }, 0);
     tl.fromTo("#site-in", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power2.inOut" }, 0);
     tl.fromTo("#site-win", { opacity: 0, y: 160, rotationX: 16, scale: 0.88, transformPerspective: 1900, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 1.5, ease: "power3.out" }, 0.1);
-    tl.fromTo("#site-view", { scale: 1 }, { scale: 1.04, duration: 28.8, ease: "sine.inOut", transformOrigin: "45% 35%" }, 0.2);
+    tl.fromTo("#site-view", { scale: 1 }, { scale: 1.04, duration: 29.8, ease: "sine.inOut", transformOrigin: "45% 35%" }, 0.2);
     tl.fromTo("#site-chip-home", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);
     tl.fromTo("#site-home-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.50);
-    tl.fromTo("#site-home-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.59);
-    tl.fromTo("#site-home-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.68);
-    tl.fromTo("#site-home-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.77);
-    tl.fromTo("#site-home-e4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.86);
-    tl.fromTo("#site-home-e5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.95);
-    tl.fromTo("#site-home-e6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.04);
-    tl.fromTo("#site-home-e7", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.13);
-    tl.fromTo("#site-home-e8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.22);
-    tl.fromTo("#site-home-e9", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 1.31);
-    tl.fromTo("#site-home-e10", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 1.40);
-    tl.fromTo("#site-home-e11", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.49);
-    tl.fromTo("#site-home-e12", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.58);
-    tl.fromTo("#site-chip-radar", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 2.75);
-    tl.fromTo("#site-radar", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 2.60);
-    tl.to("#site-home", { y: -913, duration: 0.95, ease: "power3.inOut" }, 2.60);
-    tl.fromTo("#site-radar-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.20);
-    tl.fromTo("#site-radar-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.34);
-    tl.fromTo("#site-radar-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.48);
-    tl.fromTo("#site-radar-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.62);
-    tl.fromTo("#site-radar-e4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.76);
-    tl.fromTo("#site-radar-e5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.90);
-    tl.fromTo("#site-radar-e6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.04);
-    tl.fromTo("#site-radar-e7", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.18);
-    tl.fromTo("#site-radar-e8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.32);
-    tl.fromTo("#site-radar-e9", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.46);
-    tl.fromTo("#site-radar-e10", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.60);
-    tl.fromTo("#site-radar-e11", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.74);
-    tl.fromTo("#site-radar-e12", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.88);
-    tl.fromTo("#site-chip-list", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 9.15);
-    tl.fromTo("#site-list", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 9.00);
-    tl.to("#site-radar", { y: -913, duration: 0.95, ease: "power3.inOut" }, 9.00);
-    tl.fromTo("#site-list-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 9.60);
-    tl.fromTo("#site-list-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 9.74);
-    tl.fromTo("#site-list-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 9.88);
-    tl.fromTo("#site-list-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 10.02);
-    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n0"); tl.fromTo(o, { v: 0 }, { v: 76.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 9.90); })();
-    tl.fromTo("#site-list-n0", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.80);
-    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n1"); tl.fromTo(o, { v: 0 }, { v: 99.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 10.04); })();
-    tl.fromTo("#site-list-n1", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.94);
-    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n2"); tl.fromTo(o, { v: 0 }, { v: 83.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 10.18); })();
-    tl.fromTo("#site-list-n2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 10.08);
-    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n3"); tl.fromTo(o, { v: 0 }, { v: 92.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 10.32); })();
-    tl.fromTo("#site-list-n3", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 10.22);
-    tl.fromTo("#site-list-b0", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 9.90);
-    tl.fromTo("#site-list-b1", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 10.04);
-    tl.fromTo("#site-list-b2", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 10.18);
-    tl.fromTo("#site-list-b3", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 10.32);
-    tl.fromTo("#site-chip-route", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 14.75);
-    tl.fromTo("#site-route", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 14.60);
-    tl.to("#site-list", { y: -913, duration: 0.95, ease: "power3.inOut" }, 14.60);
-    tl.fromTo("#site-route-e0", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 15.20);
-    tl.fromTo("#site-route-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.34);
-    tl.fromTo("#site-route-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.48);
-    tl.fromTo("#site-route-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.62);
-    tl.fromTo("#site-route-e4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.76);
-    tl.fromTo("#site-chip-plan", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 16.95);
-    tl.fromTo("#site-plan", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 16.80);
-    tl.to("#site-route", { y: -913, duration: 0.95, ease: "power3.inOut" }, 16.80);
-    tl.fromTo("#site-plan-dim, #site-hdr-dim", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 17.40);
-    tl.fromTo("#site-plan-e0", { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }, 17.55);
-    (() => { const o = { v: 0 }, n = document.querySelector("#site-plan-n0"); tl.fromTo(o, { v: 0 }, { v: 65.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 18.35); })();
-    tl.fromTo("#site-plan-n0", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 18.25);
-    tl.fromTo("#site-plan-b0", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 18.35);
-    tl.fromTo("#site-plan-m0", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }, 18.70);
-    tl.fromTo("#site-plan-m1", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }, 19.20);
-    tl.fromTo("#site-chip-risk", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 21.95);
-    tl.fromTo("#site-risk", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 21.80);
-    tl.to("#site-plan", { y: -913, duration: 0.95, ease: "power3.inOut" }, 21.80);
-    tl.to("#site-hdr-dim", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 21.80);
-    tl.fromTo("#site-risk-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.40);
-    tl.fromTo("#site-risk-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.54);
-    tl.fromTo("#site-risk-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.68);
-    tl.fromTo("#site-risk-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.82);
-    tl.fromTo("#site-risk-e100", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 23.21);
-    tl.fromTo("#site-risk-e101", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 23.51);
-    tl.fromTo("#site-risk-e102", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 23.81);
-    (() => { const o = { v: 0 }, n = document.querySelector("#site-risk-n0"); tl.fromTo(o, { v: 0 }, { v: 9338.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "€" + (true ? r.toLocaleString("en-US") : String(r)) + ""; } }, 22.70); })();
-    tl.fromTo("#site-risk-n0", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 22.60);
-    tl.fromTo("#site-chip-report", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 25.55);
-    tl.fromTo("#site-report", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 25.40);
-    tl.to("#site-risk", { y: -913, duration: 0.95, ease: "power3.inOut" }, 25.40);
-    tl.fromTo("#site-report-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.00);
-    tl.fromTo("#site-report-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.14);
-    tl.fromTo("#site-report-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.28);
-    tl.fromTo("#site-report-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.42);
-    (() => { const o = { v: 0 }, n = document.querySelector("#site-report-tt"), s = "Queue at the Brenner, southbound, about 4 km. Trucks stopped since 6:30."; tl.fromTo(o, { v: 0 }, { v: s.length, duration: 2.2, ease: "none", onUpdate: () => { n.textContent = s.slice(0, Math.round(o.v)); } }, 26.50); })();
-    tl.fromTo("#site-reads", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.20);
-    tl.fromTo("#site-src0", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 3.60);
-    tl.fromTo("#site-src1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 6.00);
-    tl.fromTo("#site-src2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 7.20);
-    tl.fromTo("#site-src3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 7.80);
-    tl.fromTo("#site-reads li i", { scale: 1 }, { scale: 1.3, duration: 0.8, ease: "sine.inOut", repeat: 5, yoyo: true }, 4.20);
-    tl.to("#site-win", { opacity: 0, y: -70, rotationX: -12, scale: 0.9, transformPerspective: 1900, transformOrigin: "50% 0%", duration: 1.1, ease: "power2.in" }, 27.85);
-    tl.to("#site .schip", { opacity: 0, x: -20, duration: 0.6, ease: "power2.in" }, 28.10);
-    tl.to("#site-bg, #site-grain", { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 28.30);
+    tl.fromTo("#site-home-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.58);
+    tl.fromTo("#site-home-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.66);
+    tl.fromTo("#site-home-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.74);
+    tl.fromTo("#site-home-e4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.82);
+    tl.fromTo("#site-home-e5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.90);
+    tl.fromTo("#site-home-e6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.98);
+    tl.fromTo("#site-home-e7", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.06);
+    tl.fromTo("#site-home-e8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.14);
+    tl.fromTo("#site-home-e9", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 1.22);
+    tl.fromTo("#site-home-e10", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 1.30);
+    tl.fromTo("#site-home-e11", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.38);
+    tl.fromTo("#site-home-e12", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.46);
+    tl.fromTo("#site-chip-radar", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 2.45);
+    tl.fromTo("#site-radar", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 2.30);
+    tl.to("#site-home", { y: -913, duration: 0.95, ease: "power3.inOut" }, 2.30);
+    tl.fromTo("#site-radar-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 2.90);
+    tl.fromTo("#site-radar-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.04);
+    tl.fromTo("#site-radar-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.18);
+    tl.fromTo("#site-radar-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.32);
+    tl.fromTo("#site-radar-e4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.46);
+    tl.fromTo("#site-radar-e5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.60);
+    tl.fromTo("#site-radar-e6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.74);
+    tl.fromTo("#site-radar-e7", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 3.88);
+    tl.fromTo("#site-radar-e8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.02);
+    tl.fromTo("#site-radar-e9", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.16);
+    tl.fromTo("#site-radar-e10", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.30);
+    tl.fromTo("#site-radar-e11", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.44);
+    tl.fromTo("#site-radar-e12", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.58);
+    tl.fromTo("#site-chip-list", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 8.85);
+    tl.fromTo("#site-list", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 8.70);
+    tl.to("#site-radar", { y: -913, duration: 0.95, ease: "power3.inOut" }, 8.70);
+    tl.fromTo("#site-list-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 9.30);
+    tl.fromTo("#site-list-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 9.44);
+    tl.fromTo("#site-list-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 9.58);
+    tl.fromTo("#site-list-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 9.72);
+    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n0"); tl.fromTo(o, { v: 0 }, { v: 76.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 9.60); })();
+    tl.fromTo("#site-list-n0", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.50);
+    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n1"); tl.fromTo(o, { v: 0 }, { v: 99.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 9.74); })();
+    tl.fromTo("#site-list-n1", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.64);
+    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n2"); tl.fromTo(o, { v: 0 }, { v: 83.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 9.88); })();
+    tl.fromTo("#site-list-n2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.78);
+    (() => { const o = { v: 0 }, n = document.querySelector("#site-list-n3"); tl.fromTo(o, { v: 0 }, { v: 92.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 10.02); })();
+    tl.fromTo("#site-list-n3", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.92);
+    tl.fromTo("#site-list-b0", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 9.60);
+    tl.fromTo("#site-list-b1", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 9.74);
+    tl.fromTo("#site-list-b2", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 9.88);
+    tl.fromTo("#site-list-b3", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 10.02);
+    tl.fromTo("#site-chip-route", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 14.95);
+    tl.fromTo("#site-route", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 14.80);
+    tl.to("#site-list", { y: -913, duration: 0.95, ease: "power3.inOut" }, 14.80);
+    tl.fromTo("#site-route-e0", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 15.40);
+    tl.fromTo("#site-route-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.54);
+    tl.fromTo("#site-route-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.68);
+    tl.fromTo("#site-route-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.82);
+    tl.fromTo("#site-route-e4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 15.96);
+    tl.fromTo("#site-chip-plan", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 16.55);
+    tl.fromTo("#site-plan", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 16.40);
+    tl.to("#site-route", { y: -913, duration: 0.95, ease: "power3.inOut" }, 16.40);
+    tl.fromTo("#site-plan-dim, #site-hdr-dim", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 17.00);
+    tl.fromTo("#site-plan-e0", { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }, 17.15);
+    (() => { const o = { v: 0 }, n = document.querySelector("#site-plan-n0"); tl.fromTo(o, { v: 0 }, { v: 65.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "" + (false ? r.toLocaleString("en-US") : String(r)) + "%"; } }, 17.95); })();
+    tl.fromTo("#site-plan-n0", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 17.85);
+    tl.fromTo("#site-plan-b0", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }, 17.95);
+    tl.fromTo("#site-plan-m0", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }, 18.30);
+    tl.fromTo("#site-plan-m1", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }, 18.80);
+    tl.fromTo("#site-chip-risk", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 21.55);
+    tl.fromTo("#site-risk", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 21.40);
+    tl.to("#site-plan", { y: -913, duration: 0.95, ease: "power3.inOut" }, 21.40);
+    tl.to("#site-hdr-dim", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 21.40);
+    tl.fromTo("#site-risk-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.00);
+    tl.fromTo("#site-risk-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.14);
+    tl.fromTo("#site-risk-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.28);
+    tl.fromTo("#site-risk-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 22.42);
+    tl.fromTo("#site-risk-e100", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 22.81);
+    tl.fromTo("#site-risk-e101", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 23.11);
+    tl.fromTo("#site-risk-e102", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 23.41);
+    (() => { const o = { v: 0 }, n = document.querySelector("#site-risk-n0"); tl.fromTo(o, { v: 0 }, { v: 9338.0, duration: 1.7, ease: "power2.out", onUpdate: () => { const r = Math.round(o.v); n.textContent = "€" + (true ? r.toLocaleString("en-US") : String(r)) + ""; } }, 22.30); })();
+    tl.fromTo("#site-risk-n0", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 22.20);
+    tl.fromTo("#site-chip-report", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 25.65);
+    tl.fromTo("#site-report", { y: 913 }, { y: 0, duration: 0.95, ease: "power3.inOut" }, 25.50);
+    tl.to("#site-risk", { y: -913, duration: 0.95, ease: "power3.inOut" }, 25.50);
+    tl.fromTo("#site-report-e0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.10);
+    tl.fromTo("#site-report-e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.24);
+    tl.fromTo("#site-report-e2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.38);
+    tl.fromTo("#site-report-e3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 26.52);
+    (() => { const o = { v: 0 }, n = document.querySelector("#site-report-tt"), s = "Queue at the Brenner, southbound, about 4 km. Trucks stopped since 6:30."; tl.fromTo(o, { v: 0 }, { v: s.length, duration: 2.2, ease: "none", onUpdate: () => { n.textContent = s.slice(0, Math.round(o.v)); } }, 26.60); })();
+    tl.fromTo("#site-reads", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 2.60);
+    tl.fromTo("#site-src0", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 2.90);
+    tl.fromTo("#site-src1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 5.60);
+    tl.fromTo("#site-src2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 6.70);
+    tl.fromTo("#site-src3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 7.30);
+    tl.fromTo("#site-reads li i", { scale: 1 }, { scale: 1.3, duration: 0.8, ease: "sine.inOut", repeat: 5, yoyo: true }, 3.90);
+    tl.to("#site-win", { opacity: 0, y: -70, rotationX: -12, scale: 0.9, transformPerspective: 1900, transformOrigin: "50% 0%", duration: 1.1, ease: "power2.in" }, 28.85);
+    tl.to("#site .schip", { opacity: 0, x: -20, duration: 0.6, ease: "power2.in" }, 29.10);
+    tl.to("#site-bg, #site-grain, #site-paper", { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 29.30);
     window.__timelines["site"] = tl;
   </script>
 </template>
