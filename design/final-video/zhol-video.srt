@@ -39,21 +39,21 @@ Your lanes get their own risk report.
 Drivers tell Zholdas, our assistant, what they see.
 
 11
-00:00:50,600 --> 00:00:53,400
+00:00:50,700 --> 00:00:54,900
 Next comes the network: offices warning each other.
 
 12
-00:00:53,800 --> 00:00:56,600
+00:00:56,000 --> 00:00:58,800
 Europe first. Later, the whole world.
 
 13
-00:00:56,900 --> 00:01:00,300
+00:00:59,100 --> 00:01:02,500
 And at the end of the day, I feel like it boils down to one question:
 
 14
-00:01:00,700 --> 00:01:03,400
+00:01:02,900 --> 00:01:05,600
 if your team actually thinks they’re gonna make a difference.
 
 15
-00:01:03,700 --> 00:01:05,600
+00:01:05,900 --> 00:01:07,800
 I think, yeah, we could.

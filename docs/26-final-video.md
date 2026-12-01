@@ -56,18 +56,18 @@ zhol.live». Отдельного слайда команды нет («прос
 |---|---|---|---|
 | 0–9,2 | интро (снято) | «This video is mainly going to be about the website that I've spent countless hours to build, and it's kind of working, so here we go.» | Алихан в кадре, плашка «Alikhan · zhol · Bocconi University, Milan» |
 | 9,2–21,2 | Европа | «Europe is as big as the US or China. Each of them has one government. Europe has dozens, big and small, each with its own rules, strikes and protests.» | США, Китай и Европа в одном масштабе; потом карта приближается к Европе, и на свои страны выходят восемь Жолдасов в национальных шапках: крендель и пиво, багет, английский завтрак, пицца, паэлья, тюльпаны, пироги, маленький швейцарец с сыром; граница Европы — по Уралу и реке Урал, с западом Казахстана |
-| 21,2–23,8 | сайт | «So we built zhol.» | Главная zhol.live: заголовок выходит по строкам |
-| 23,8–30,2 | что читает радар | «It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.» | Обложка радара; карточка «What the radar reads» с частотой каждого источника |
-| 30,2–35,8 | радар | «It shows every ban, closure and strike ahead, with its odds.» | Карточки событий выходят по очереди, проценты считаются, полосы заполняются |
-| 35,8–43 | маршрут, цена, план | «Pick your route, and see what each event costs and how to avoid it.» | Маршрут Милан — Мюнхен; окно Фрежюса: 93% считается, строка с ценой и планом выделяется |
+| 21,2–23,8 | сайт | «So we built zhol.» | Окно браузера приходит снизу наклонённым и встаёт; главная zhol.live |
+| 23,8–30,2 | что читает радар | «It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.» | Обложка радара; карточка «What the radar reads» |
+| 30,2–35,8 | радар | «It shows every ban, closure and strike ahead, with its odds.» | Список на маршруте через Бреннер: 76%, 99%, 83%, 92% считаются |
+| 35,8–43 | маршрут, цена, план | «Pick your route, and see what each event costs and how to avoid it.» | Маршрут Милан — Мюнхен; окно «Road hauliers' stoppage in Italy»: 65%, €880 простоя, лучший план — выехать раньше |
 | 43–46,6 | отчёт о риске | «Your lanes get their own risk report.» | €9 338 считается, плитки выходят |
-| 46,6–50,2 | помощник | «Drivers tell Zholdas, our assistant, what they see.» | /report: Жолдас, отчёт водителя печатается |
-| 50,2–53,6 | сеть (план) | «Next comes the network: offices warning each other.» | Верона — Мюнхен: отчёт у Бреннера, второй офис подтверждает, все офисы узнают |
-| 53,6–56,8 | весь мир (будущее) | «Europe first. Later, the whole world.» | Карта мира: Европа первой, линии от Милана на все континенты |
-| 56,8–66,1 | финал (снято) | «And at the end of the day, I feel like it boils down to one question: if your team actually thinks they’re gonna make a difference. I think, yeah, we could.» | Алихан в кадре, плашка «Alikhan · Inkara · Tomiris» |
-| 66,1–67,2 | конец | — | zhol и zhol.live |
+| 46,6–50,2 | помощник | «Drivers tell Zholdas, our assistant, what they see.» | /report: Жолдас, отчёт водителя печатается; окно наклоняется и уходит |
+| 50,2–55,8 | сеть (план) | «Next comes the network: offices warning each other.» | Карта Верона — Мюнхен через Бреннер: офисы, сообщение водителя у перевала, второй офис подтверждает, офисы загораются |
+| 55,8–59 | весь мир (будущее) | «Europe first. Later, the whole world.» | Карта мира: Европа до Урала первой, линии от Милана на все континенты |
+| 59–68,3 | финал (снято) | «And at the end of the day, I feel like it boils down to one question: if your team actually thinks they’re gonna make a difference. I think, yeah, we could.» | Алихан в кадре, плашка «Alikhan · Inkara · Tomiris» |
+| 68,3–69,4 | конец | — | zhol и zhol.live |
 
-Около 160 слов на 67 с, спокойный темп (владелец, 1 декабря: «слишком быстро получилось»; «можно… на 10 секунд
+Около 160 слов на 69 с, спокойный темп (владелец, 1 декабря: «слишком быстро получилось»; «можно… на 10 секунд
 подольше»). **Как записать голос:** открыть суфлёр (`zhol_prompter.mp4`) на ноутбуке, включить запись с камеры ноутбука,
 нажать play и читать то, что загорается сверху. Голос из этой записи ляжет под середину, кадры финала — в конец. Сборка: `node design/final-video/capture_live.js design/final-video/hf/assets/live` (слои сайта),
 `python3 design/final-video/build_world.py <countries-50m.json> design/final-video/hf/assets/world.json`, затем

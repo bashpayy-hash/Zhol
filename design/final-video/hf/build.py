@@ -39,22 +39,23 @@ SCENES = [
     # the website alive, element by element (owner, 1 Dec 2026: «не хватает динамики на сайте… чтобы… элементы там
     # постепенно появлялись, то хотя бы… процентажи»); what it reads, the assistant, the network to come; not too fast
     # (owner, 1 Dec 2026: «что-то слишком быстро получилось»)
-    ("site", 21.2, 32.4, "live", {"shots": [
-        ("home", 0.0, 2.6, "zhol.live · live today"),
+    ("site", 21.2, 29.0, "live", {"shots": [
+        ("home", 0.0, 2.6, "zhol.live · working today"),
         ("radar", 2.6, 6.4, "What the radar reads"),
         ("list", 9.0, 5.6, "Every ban, closure and strike, with its odds"),
         ("route", 14.6, 2.2, "Your route only"),
-        ("frejus", 16.8, 5.0, "What it costs, and the best plan"),
+        ("plan", 16.8, 5.0, "What it costs, and the best plan"),
         ("risk", 21.8, 3.6, "A risk report for your lanes"),
-        ("report", 25.4, 3.6, "Zholdas, our assistant"),
-        ("network", 29.0, 3.4, "Next · the network")]}),
+        ("report", 25.4, 3.6, "Zholdas, our assistant")]}),
+    # the network on the real road, not a bar (owner, 1 Dec 2026: «про вот этот вот прогресс-бар, он выглядит слишком…
+    # plain… где маршрут… поинтереснее, более специфичнее»): Verona to Munich over the Brenner, from Natural Earth
+    ("net", 50.2, 5.6, "brenner", {"fast": True, "chip": "Next · the network"}),
     # owner, 1 Dec 2026: «in the future… it's possible to expand… to all the world… make some illustrations about it»
-    ("world", 53.6, 3.2, "world", {}),
-    # the owner's own closing, filmed on 1 Dec 2026 (owner: «вот в конце это закрывающее»), loudness matched to the intro
-    ("close", 56.8, 9.3, "face", {"clip": "face-close", "card": "Alikhan, on camera: the close", "team": True}),
-    ("end", 66.1, 1.1, "end", {}),
+    ("world", 55.8, 3.2, "world", {}),
+    ("close", 59.0, 9.3, "face", {"clip": "face-close", "card": "Alikhan, on camera: the close", "team": True}),
+    ("end", 68.3, 1.1, "end", {}),
 ]
-TOTAL = 67.2
+TOTAL = 69.4
 
 # the spoken lines with their planned time; the intro is the owner's own words, timed from his recording.
 # who says it how: "rec" already recorded, "voice" a voice-over, "cam" on camera (the prompter, prompter.py, shows it)
@@ -69,11 +70,11 @@ CUES = [
     (36.0, 42.6, "Pick your route, | and see what each event costs | and how to avoid it."),
     (43.0, 46.4, "Your lanes get their own risk report."),
     (46.8, 50.2, "Drivers tell Zholdas, our assistant, what they see."),
-    (50.6, 53.4, "Next comes the network: offices warning each other."),
-    (53.8, 56.6, "Europe first. Later, the whole world."),
-    (56.9, 60.3, "And at the end of the day, | I feel like it boils down | to one question:"),
-    (60.7, 63.4, "if your team actually thinks they’re gonna make a difference."),
-    (63.7, 65.6, "I think, yeah, we could."),
+    (50.7, 54.9, "Next comes the network: | offices warning each other."),
+    (56.0, 58.8, "Europe first. | Later, the whole world."),
+    (59.1, 62.5, "And at the end of the day, | I feel like it boils down | to one question:"),
+    (62.9, 65.6, "if your team actually thinks | they’re gonna make a difference."),
+    (65.9, 67.8, "I think, yeah, we could."),
 ]
 WHO = ["rec", "rec", "rec", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "voice", "rec", "rec", "rec"]
 
@@ -397,14 +398,18 @@ def live_scene(sid, dur, o):
             t = L["type"]; x, y, w, h = t["box"]
             inner.append(f'<p id="{sid}-{shot}-t" class="typed" style="left:{x}px;top:{y}px;width:{w - 60}px;font-size:{t["size"]}px;'
                          f'font-weight:{t["weight"]};color:{t["color"]};line-height:{t["lh"]}"><span id="{sid}-{shot}-tt"></span><b class="caret"></b></p>')
-        views.append(f'        <div id="{sid}-{shot}" class="clip shot" data-start="{a}" data-duration="{d + 0.8:.1f}">' + "".join(inner) + '</div>')
+        views.append(f'        <div id="{sid}-{shot}" class="clip shot" data-start="{a}" data-duration="{d + 1.0:.1f}">' + "".join(inner) + '</div>')
 
         # the motion of this screen
-        if a > 0:
-            script.append(f'    tl.fromTo("#{sid}-{shot}", {{ opacity: 0, filter: "blur(3px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.9, ease: "sine.inOut" }}, {a:.2f});')
-        t0 = a + (0.2 if a > 0 else 0.5)
+        if a > 0:   # like scrolling on: the next screen pushes the last one up under the site's own header, nothing doubled
+            script.append(f'    tl.fromTo("#{sid}-{shot}", {{ y: 913 }}, {{ y: 0, duration: 0.95, ease: "power3.inOut" }}, {a:.2f});')
+            script.append(f'    tl.to("#{sid}-{prev}", {{ y: -913, duration: 0.95, ease: "power3.inOut" }}, {a:.2f});')
+            if live[prev].get("backdrop"):
+                script.append(f'    tl.to("#{sid}-hdr-dim", {{ opacity: 0, duration: 0.6, ease: "power2.inOut" }}, {a:.2f});')
+        prev = shot
+        t0 = a + (0.6 if a > 0 else 0.5)
         if L.get("backdrop"):
-            script.append(f'    tl.fromTo("#{sid}-{shot}-dim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "power2.out" }}, {t0:.2f});')
+            script.append(f'    tl.fromTo("#{sid}-{shot}-dim, #{sid}-hdr-dim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "power2.out" }}, {t0:.2f});')
             t0 += 0.15
         step = min(0.14, max(0.06, (d * 0.45) / max(1, len(lv0))))
         for k, e in enumerate(lv0):
@@ -421,11 +426,12 @@ def live_scene(sid, dur, o):
         def start_of(box):
             """when the element that holds this box comes in (+ a beat), so a number never shows before its card"""
             cx, cy = box[0] + box[2] / 2, box[1] + box[3] / 2
+            late = 0.5 if L.get("backdrop") else 0.0      # in a dialog the number waits until the card is in
             for j, e in enumerate(lv0):
                 x, y, w, h = e["box"]
                 if x <= cx <= x + w and y <= cy <= y + h:
-                    return t0 + j * step + 0.3
-            return t0 + 0.3
+                    return t0 + j * step + 0.3 + late
+            return t0 + 0.3 + late
         tc = t0 + 0.3
         for k, c in enumerate(L["counts"]):
             m = re.match(r"^(\D*)([\d,\.]+)(\D*)$", c["text"])
@@ -458,30 +464,7 @@ def live_scene(sid, dur, o):
         script.append(f'    tl.fromTo("#{sid}-src{k}", {{ opacity: 0, x: 24 }}, {{ opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }}, {ra + at:.2f});')
     script.append(f'    tl.fromTo("#{sid}-reads li i", {{ scale: 1 }}, {{ scale: 1.3, duration: 0.8, ease: "sine.inOut", repeat: 5, yoyo: true }}, {ra + 1.6:.2f});')
 
-    # the network to come: one report at the Brenner, a second office confirms, every office on the road knows
-    na, nd = next((a, d) for sh, a, d, _ in shots if sh == "network")
-    cities = ["Verona", "Trento", "Bolzano", "Innsbruck", "Kufstein", "München"]
-    xs = [250 + i * 284 for i in range(len(cities))]
-    nodes = "".join(f'<div id="{sid}-o{k}" class="node" style="left:{x - 92}px"><i></i><b>{c}</b><span>office</span></div>' for k, (x, c) in enumerate(zip(xs, cities)))
-    body.append(f"""    <div id="{sid}-net" class="clip" data-start="{na}" data-duration="{nd:.1f}">
-      <p id="{sid}-net-h">One report, confirmed by a second office, reaches every office on that road.</p>
-      <div id="{sid}-road"><i id="{sid}-road-fill"></i></div>
-      <div id="{sid}-pass" style="left:{(xs[2] + xs[3]) // 2 - 10}px"></div>
-      <p id="{sid}-msg" style="left:{(xs[2] + xs[3]) // 2 - 230}px">Queue at the Brenner, 4 km</p>
-      <p id="{sid}-ok" style="left:{xs[3] - 120}px">✓ A second office confirms</p>
-      {nodes}
-    </div>""")
-    script.append(f'    tl.to("#{sid}-win", {{ y: -24, opacity: 0, filter: "blur(4px)", duration: 0.8, ease: "power2.inOut" }}, {na - 0.5:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-net-h", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, {na + 0.1:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-road", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }}, {na + 0.1:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-net .node", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.06 }}, {na + 0.25:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-pass, #{sid}-msg", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }}, {na + 0.7:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-ok", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }}, {na + 1.3:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-o3 i", {{ backgroundColor: "#d8cfbe" }}, {{ backgroundColor: "{SAGE}", duration: 0.3 }}, {na + 1.3:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-road-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 1.1, ease: "power2.inOut", transformOrigin: "0% 50%" }}, {na + 1.8:.2f});')
-    for k in range(len(cities)):
-        script.append(f'    tl.fromTo("#{sid}-o{k}", {{ backgroundColor: "#fbf9f3" }}, {{ backgroundColor: "#dbe9d8", duration: 0.35 }}, {na + 1.85 + 0.17 * k:.2f});')
-
+    na = dur
     blobs = "\n".join(f'      <div id="{sid}-b{i}" class="blob"></div>' for i in range(4))
     html = f"""    <div id="{sid}-bg">
 {blobs}
@@ -492,6 +475,7 @@ def live_scene(sid, dur, o):
       <div id="{sid}-bar" data-layout-ignore><i></i><i></i><i></i><p>zhol.live</p></div>
       <div id="{sid}-view">
 {chr(10).join(views)}
+        <div id="{sid}-hdr" class="hdr"><i id="{sid}-hdr-dim" style="background:{next((live[sh].get("backdrop") for sh, *_ in shots if sh in live and live[sh].get("backdrop")), "rgba(30,22,18,.46)")}"></i></div>
       </div>
     </div>
 {chr(10).join(body)}
@@ -510,9 +494,11 @@ def live_scene(sid, dur, o):
     #{sid}-bar i {{ width: 14px; height: 14px; border-radius: 50%; background: #d8cfbe; }}
     #{sid}-bar p {{ margin: 0 auto; transform: translateX(-34px); padding: 5px 30px; border-radius: 999px; background: #fbf9f3; font-size: 20px; font-weight: 700; color: #6b5f55; }}
     #{sid}-view {{ position: relative; width: 1460px; height: 913px; overflow: hidden; }}
-    #{sid}-view .shot {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; overflow: hidden; background: #f6f3ea; }}
+    #{sid}-view .shot {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; overflow: hidden; background: #f6f3ea; clip-path: inset(65px 0 0 0); }}
     #{sid}-view .base {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; }}
     #{sid}-view .dim {{ position: absolute; inset: 0; }}
+    #{sid}-view .hdr {{ position: absolute; left: 0; top: 0; width: 1460px; height: 65px; z-index: 3; background: url(assets/live/radar-base.jpg) 0 0 / 1460px 913px no-repeat; }}
+    #{sid}-view .hdr i {{ position: absolute; inset: 0; opacity: 0; }}
     #{sid}-view .w {{ position: absolute; background-size: 1460px 913px; background-repeat: no-repeat; }}
     #{sid}-view .num {{ position: absolute; white-space: nowrap; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; }}
     #{sid}-view .bar {{ position: absolute; display: block; }}
@@ -545,17 +531,20 @@ def live_scene(sid, dur, o):
     #{sid}-ok {{ position: absolute; top: 820px; width: 420px; margin: 0; text-align: center; font-size: 28px; font-weight: 800; color: {SAGE}; }}"""
     at = {sh: a for sh, a, d, _ in shots}
     phases = [(0, ["#ecc68c", "#e9a083", "#f3d4b3", "#c8d9bc"]), (at["list"], ["#a9caa7", "#b5d0d9", "#e8d2a2", "#cfe1c5"]),
-              (at["frejus"], ["#e48b6e", "#f0c38a", "#f1b79d", "#f2d9bc"]), (at["risk"], ["#9ec8a1", "#c4e0bf", "#ead5a3", "#bfd8dc"]),
-              (at["report"], ["#b2cdda", "#bcd5b7", "#ebd2a3", "#f0c5ad"]), (at["network"], ["#c8dcc2", "#a9caa7", "#ead9b0", "#dbe9d8"])]
+              (at["plan"], ["#e48b6e", "#f0c38a", "#f1b79d", "#f2d9bc"]), (at["risk"], ["#9ec8a1", "#c4e0bf", "#ead5a3", "#bfd8dc"]),
+              (at["report"], ["#b2cdda", "#bcd5b7", "#ebd2a3", "#f0c5ad"])]
     pre = [f'    tl.set("#{sid}-b{i}", {{ color: "{c}" }}, 0);' for i, c in enumerate(phases[0][1])]
     for t, cols in phases[1:]:
         pre += [f'    tl.to("#{sid}-b{i}", {{ color: "{c}", duration: 1.4, ease: "sine.inOut" }}, {t - 0.5:.1f});' for i, c in enumerate(cols)]
     drift = [(220, 140), (-260, -120), (-200, 180), (240, -160)]
     pre += [f'    tl.fromTo("#{sid}-b{i}", {{ x: 0, y: 0, scale: 1 }}, {{ x: {dx}, y: {dy}, scale: {1.12 if i % 2 else 0.92}, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);' for i, (dx, dy) in enumerate(drift)]
     pre.append(f'    tl.fromTo("#{sid}-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.8, ease: "power2.inOut" }}, 0);')
-    pre.append(whip_in(f"#{sid}-win", 1, 0.15))
+    pre.append(f'    tl.fromTo("#{sid}-win", {{ opacity: 0, y: 160, rotationX: 16, scale: 0.88, transformPerspective: 1900, transformOrigin: "50% 100%" }}, '
+               f'{{ opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 1.5, ease: "power3.out" }}, 0.1);')
     pre.append(f'    tl.fromTo("#{sid}-view", {{ scale: 1 }}, {{ scale: 1.04, duration: {na - 0.2:.1f}, ease: "sine.inOut", transformOrigin: "45% 35%" }}, 0.2);')
-    post = [f'    tl.to("#{sid}-net, #{sid}-bg, #{sid}-grain", {{ opacity: 0, duration: 0.45, ease: "power2.in" }}, {dur - 0.45:.2f});']
+    post = [f'    tl.to("#{sid}-win", {{ opacity: 0, y: -70, rotationX: -12, scale: 0.9, transformPerspective: 1900, transformOrigin: "50% 0%", duration: 1.1, ease: "power2.in" }}, {dur - 1.15:.2f});',
+            f'    tl.to("#{sid} .schip", {{ opacity: 0, x: -20, duration: 0.6, ease: "power2.in" }}, {dur - 0.9:.2f});',
+            f'    tl.to("#{sid}-bg, #{sid}-grain", {{ opacity: 0, duration: 0.7, ease: "power2.inOut" }}, {dur - 0.7:.2f});']
     return scene_file(sid, html, css, "\n".join(pre + script + post))
 
 
@@ -887,6 +876,32 @@ def brenner_scene(sid, dur, o):
     #{sid}-msg .t {{ margin-top: 6px !important; font-size: 32px; line-height: 1.28; font-weight: 600; color: {INK}; }}
     #{sid}-ok {{ position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 999px; background: #fffdf8; box-shadow: 0 16px 34px -18px rgba(60, 40, 20, .5); }}
     #{sid}-ok p {{ margin: 0; font-size: 30px; font-weight: 700; color: {INK}; }}"""
+    if o.get("chip"):
+        body += f"""
+    <p id="{sid}-chip" class="schip2">{o["chip"]}</p>"""
+        style += f"""
+    .schip2 {{ position: absolute; left: 140px; top: 46px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px; background: {RED};
+      color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 14px 30px -16px rgba(60, 20, 10, .5); }}"""
+    if o.get("fast"):
+        # the same story in under six seconds, unhurried: the road draws itself, the offices come up, a driver's
+        # message at the pass, a second office confirms, then the offices light up from the pass outwards
+        lines = [f'    tl.fromTo("#{sid}-cam", {{ opacity: 0, scale: 1.06 }}, {{ opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }}, 0);',
+                 f'    tl.fromTo("#{sid}-chip", {{ opacity: 0, x: -24 }}, {{ opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }}, 0.3);',
+                 f'    tl.to("#{sid}-road", {{ strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }}, 0.2);',
+                 f'    tl.fromTo("#{sid} .cty", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6 }}, 0.3);',
+                 f'    tl.fromTo("#{sid} .office", {{ scale: 0.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.1 }}, 0.5);',
+                 f'    tl.fromTo("#{sid}-pass", {{ scale: 0.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }}, 1.0);',
+                 f'    tl.fromTo("#{sid}-svg .q", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.08 }}, 1.4);',
+                 f'    tl.fromTo("#{sid}-msg", {{ scale: 0.92, y: 16, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }}, 1.7);',
+                 f'    tl.to("#{sid}-o{bol} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, 2.6);',
+                 f'    tl.fromTo("#{sid}-ok", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }}, 2.6);',
+                 f'    tl.fromTo("#{sid}-ring", {{ attr: {{ r: 2 }}, opacity: 1 }}, {{ attr: {{ r: 70 }}, opacity: 0, duration: 2.0, ease: "sine.out" }}, 3.1);',
+                 f'    tl.to("#{sid}-cam", {{ scale: 1.03, duration: {dur - 1.2:.1f}, ease: "sine.inOut" }}, 1.2);']
+        for j, i in enumerate(by_dist):
+            lines.append(f'    tl.to("#{sid}-o{i} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, {3.2 + 0.16 * j:.2f});')
+        lines.append(f'    tl.to("#{sid}-msg, #{sid}-ok, #{sid}-chip", {{ opacity: 0, duration: 0.6, ease: "power2.inOut" }}, {dur - 0.9:.2f});')
+        lines.append(whip_out(f"#{sid}-cam", 1, dur - 0.2))
+        return scene_file(sid, body, style, "\n".join(lines))
     k = dur / 13.5                      # the beats were set for 13.5 s; the line now takes a little longer
     lines = [whip_in(f"#{sid}-cam", 1, 0),
              f'    tl.to("#{sid}-road", {{ strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }}, 0.3);',
@@ -1110,7 +1125,7 @@ def srt():
 
 
 def main():
-    makers = {"still": still, "face": face, "map": map_scene, "grow": grow_scene, "site": site_scene, "live": live_scene, "world": world_scene, "sicily": sicily_scene, "words": words_scene,
+    makers = {"still": still, "face": face, "map": map_scene, "grow": grow_scene, "site": site_scene, "live": live_scene, "world": world_scene, "sicily": sicily_scene, "brenner": brenner_scene, "words": words_scene,
               "chat": chat_scene, "end": end_scene, "quote": quote_scene, "sizes": sizes_scene, "brenner": brenner_scene,
               "offices": offices_scene}
     comp = os.path.join(HERE, "compositions")

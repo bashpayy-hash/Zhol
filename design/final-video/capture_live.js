@@ -22,9 +22,16 @@ const SHOTS = [
   { id: 'radar', url: '/radar', at: async p => 0,
     els: [['.rd-cover .kicker', 'rise'], ['.rd-cover h1', 'lines'], ['.rd-cover .lead', 'lines'], ['.rd-cover-small', 'rise', 1],
           ['.rd-below > .stack', 'rise'], ['#rd-brief li', 'rise', 1]] },
-  { id: 'list', url: '/radar', prep: async p => { await p.locator('#rd-route').selectOption({ value: '' }); await p.waitForTimeout(1200); },
-    at: async p => p.evaluate(() => { const r = [...document.querySelectorAll('.rd-row')].find(e => /Fr[ée]jus/.test(e.textContent)) || document.querySelector('.rd-row');
-      return Math.max(0, Math.round(r.getBoundingClientRect().top + scrollY - 100)); }),
+  // the list on the Brenner route: its events have different chances (owner, 1 Dec 2026: «3 раза 93% встречается. Это не
+  // сильно круто»)
+  { id: 'list', url: '/radar',
+    prep: async p => {
+      const sel = p.locator('#rd-route');
+      const opts = await sel.locator('option').allTextContents();
+      const want = opts.find(o => /Milano/.test(o) && /M[üu]nchen/.test(o) && /Brenner/.test(o)) || opts[1];
+      await sel.selectOption({ label: want }); await p.waitForTimeout(1500);
+    },
+    at: async p => top(p, '.rd-row', 100),
     els: [['.rd-row', 'rise', 1]], count: '.rd-row .rd-p', bars: '.rd-row .rd-bar i' },
   { id: 'route', url: '/radar',
     prep: async p => {
@@ -36,15 +43,14 @@ const SHOTS = [
     },
     at: async p => top(p, '.rd-below', 150),
     els: [['#rd-route', 'pop'], ['#rd-brief li', 'rise', 1]] },
-  { id: 'frejus', url: '/radar', dialog: true,
+  // what it costs and the best plan, on an event whose chance is not 93% (the road hauliers' stoppage, priced per vehicle)
+  { id: 'plan', url: '/radar', dialog: true,
     prep: async p => {
       await p.locator('#rd-route').selectOption({ value: '' }); await p.waitForTimeout(1200);   // the route step is remembered
-      const rows = p.locator('.rd-row').filter({ hasText: /Fr[ée]jus/ });
-      const n = await rows.count();
-      let pick = 0;
-      for (let i = 0; i < n; i++) { const t = await rows.nth(i).locator('.rd-p').innerText(); if (parseInt(t) >= 90) { pick = i; break; } }
-      await rows.nth(pick).scrollIntoViewIfNeeded();
-      await rows.nth(pick).locator('.rd-open').click({ force: true }); await p.waitForTimeout(1500);
+      const rows = p.locator('.rd-row').filter({ hasText: /hauliers|autotrasport/i });
+      const row = (await rows.count()) ? rows.first() : p.locator('.rd-row').filter({ hasText: /Holiday truck ban/ }).first();
+      await row.scrollIntoViewIfNeeded();
+      await row.locator('.rd-open').click({ force: true }); await p.waitForTimeout(1500);
     },
     at: null,
     els: [['dialog.ex .ex-card', 'dialog'], ['dialog.ex .ex-math li', 'pop', 1, 1]],
