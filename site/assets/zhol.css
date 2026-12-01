@@ -2375,3 +2375,17 @@ p, li, dd, dt, figcaption, blockquote, label, legend { text-wrap: pretty; }
 /* on a sage band (the competition answer) the zhol column turns paper, so it still stands out */
 .slide.sage .vst thead th.us, .slide.sage .vst td.us { background: var(--paper); }
 .slide.sage .vst td.us { border-top-color: var(--card-line); }
+
+/* ===== even text (owner, 1 Dec 2026: «как расположен текст на сайте, он иногда, типа, чуть-чуть кривоватый, это тоже нужно пофиксить») */
+/* the bulletin link on the radar cover: light and underlined, not red on the dark photo */
+.rd-cover-small a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .55); }
+.rd-cover-small a:hover { text-decoration-color: #fff; }
+/* the risk report: two tiles run the full width of the saving card above, number and line side by side */
+.rp-tiles.few { max-width: none; }
+.rp-tiles.few .rp-tile { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 18px; }
+/* Zholdas's first line on /report ends where the box to write in ends */
+.rp-chat .asst-msg:not(.me) { max-width: none; }
+.rp-chat .asst-msg:not(.me) .asst-text { flex: 1; }
+/* the route picker and the summary beside it start on one line */
+.rd-below .brief { padding-top: 2px; }
+.rd-below .brief li:first-child { margin-top: -6px; }

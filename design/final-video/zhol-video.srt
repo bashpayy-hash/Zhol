@@ -1,35 +1,47 @@
 1
-00:00:00,300 --> 00:00:08,400
-When I was in Sicily, there was no water. Not somewhere far away: on an island millions of tourists visit.
+00:00:00,050 --> 00:00:03,100
+This video is mainly going to be about the website
 
 2
-00:00:08,800 --> 00:00:21,000
-Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own.
+00:00:03,200 --> 00:00:06,300
+that I’ve spent countless hours to build,
 
 3
-00:00:21,400 --> 00:00:24,200
-So we built zhol, and it already works.
+00:00:06,400 --> 00:00:09,000
+and it’s kind of working, so here we go.
 
 4
-00:00:24,400 --> 00:00:32,700
-It shows every ban, closure and strike for the next eight weeks, and how likely it is: a general strike in Italy this Friday.
+00:00:09,400 --> 00:00:19,000
+Europe is the size of the US or China. Each of them is one country, with one government. Europe is dozens of countries, each with its own rules.
 
 5
-00:00:32,900 --> 00:00:36,600
-Pick your route, and you see only what touches it.
+00:00:19,400 --> 00:00:25,800
+zhol reads the news in four languages every 30 minutes, the operators’ own pages and the strike calendars.
 
 6
-00:00:36,700 --> 00:00:42,300
-Each event comes with its cost for a truck and the best plan to avoid it.
+00:00:26,000 --> 00:00:31,600
+It shows every ban, closure and strike for eight weeks, and how likely each is.
 
 7
-00:00:42,500 --> 00:00:47,100
-Your own lanes get a risk report: what deciding in time would save.
+00:00:31,800 --> 00:00:37,600
+Pick your route: each road event comes with its cost and the best plan to avoid it.
 
 8
-00:00:47,300 --> 00:00:51,400
-And drivers tell the radar what they see, in their own words.
+00:00:37,800 --> 00:00:41,400
+Your lanes get a risk report: what deciding in time saves.
 
 9
-00:00:51,800 --> 00:00:58,400
+00:00:41,600 --> 00:00:45,400
+Zholdas, our assistant, reads what drivers report in their own words.
+
+10
+00:00:45,600 --> 00:00:48,800
+Next comes the network: offices warning each other.
+
+11
+00:00:49,200 --> 00:00:51,600
+Europe first. Later, the whole world.
+
+12
+00:00:52,000 --> 00:00:58,400
 I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads.

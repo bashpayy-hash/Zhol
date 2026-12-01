@@ -29,35 +29,42 @@ NIGHT, NIGHT2 = "#241b16", "#3b2c24"
 
 # id, start, duration, kind, options
 SCENES = [
-    ("open", 0, 8.6, "face", {"clip": "face-open", "card": "Alikhan, on camera in the office: Sicily"}),
-    ("sizes", 8.6, 12.6, "sizes", {}),
-    # the website, nothing else (owner, 1 Dec 2026: «we want to focus like now on the website… what's the other
-    # features of the website… make it that way»)
-    ("site", 21.2, 30.4, "site", {"shots": [("a", "site4-home.jpg", 0, 3.1, "zhol.live · live today"),
-                                            ("b", "site3-a-radar.jpg", 3.1, 2.5, "Every ban, closure and strike · 8 weeks"),
-                                            ("c", "site3-b-list.jpg", 5.6, 2.8, "General strike in Italy · Friday · 76%"),
-                                            ("d", "site3-c-strike.jpg", 8.4, 3.2, "From the ministry's strike calendar"),
-                                            ("e", "site4-route.jpg", 11.6, 3.7, "Your route only"),
-                                            ("f", "site3-d-frejus.jpg", 15.3, 5.9, "What it costs, and the best plan", (1.32, "55% 30%")),
-                                            ("g", "site4-risk.jpg", 21.2, 2.2, "A risk report for your lanes"),
-                                            ("h", "site4-risk2.jpg", 23.4, 2.6, "What deciding in time would save", (1.15, "40% 20%")),
-                                            ("i", "site3-e-report.jpg", 26.0, 4.4, "Drivers report in their own words")]}),
-    ("close", 51.6, 7, "face", {"clip": "face-close", "card": "Alikhan, on camera in the office: the team", "team": True}),
+    # the owner's own intro, filmed on 1 Dec 2026 (owner: «я сейчас тебе скину… начало, и тебе надо будет это начало
+    # внести… вот такой вот будет introduction»)
+    ("open", 0, 9.2, "face", {"clip": "face-open", "card": "Alikhan, on camera: the intro", "name": True}),
+    ("sizes", 9.2, 10.0, "sizes", {}),
+    # the website alive, element by element (owner, 1 Dec 2026: «не хватает динамики на сайте… чтобы… элементы там
+    # постепенно появлялись, то хотя бы… процентажи»); what it reads, the assistant, the network to come
+    ("site", 19.2, 29.8, "live", {"shots": [
+        ("home", 0.0, 2.0, "zhol.live · live today"),
+        ("radar", 2.0, 5.0, "What the radar reads"),
+        ("list", 7.0, 5.6, "Every ban, closure and strike · 8 weeks"),
+        ("route", 12.6, 2.2, "Your route only"),
+        ("frejus", 14.8, 3.8, "Its cost and the best plan"),
+        ("risk", 18.6, 3.8, "A risk report for your lanes"),
+        ("report", 22.4, 4.0, "Zholdas, our assistant"),
+        ("network", 26.4, 3.4, "Next · the network")]}),
+    # owner, 1 Dec 2026: «in the future… it's possible to expand… to all the world… make some illustrations about it»
+    ("world", 49.0, 2.8, "world", {}),
+    ("close", 51.8, 6.8, "face", {"clip": "face-close", "card": "Alikhan, on camera: the team", "team": True}),
     ("end", 58.6, 1.4, "end", {}),
 ]
 TOTAL = 60
 
-# the spoken lines with their planned time; once the voice is recorded the groups follow the real speech
+# the spoken lines with their planned time; the intro is the owner's own words, timed from his recording
 CUES = [
-    (0.3, 8.4, "When I was in Sicily, there was no water. Not somewhere far away: on an island millions of tourists visit."),
-    (8.8, 21.0, "Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own."),
-    (21.4, 24.2, "So we built zhol, and it already works."),
-    (24.4, 32.7, "It shows every ban, closure and strike for the next eight weeks, and how likely it is: a general strike in Italy this Friday."),
-    (32.9, 36.6, "Pick your route, and you see only what touches it."),
-    (36.7, 42.3, "Each event comes with its cost for a truck and the best plan to avoid it."),
-    (42.5, 47.1, "Your own lanes get a risk report: what deciding in time would save."),
-    (47.3, 51.4, "And drivers tell the radar what they see, in their own words."),
-    (51.8, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads."),
+    (0.05, 3.1, "This video is mainly going to be about the website"),
+    (3.2, 6.3, "that I’ve spent countless hours to build,"),
+    (6.4, 9.0, "and it’s kind of working, so here we go."),
+    (9.4, 19.0, "Europe is the size of the US or China. Each of them is one country, with one government. Europe is dozens of countries, each with its own rules."),
+    (19.4, 25.8, "zhol reads the news in four languages every 30 minutes, the operators’ own pages and the strike calendars."),
+    (26.0, 31.6, "It shows every ban, closure and strike for eight weeks, and how likely each is."),
+    (31.8, 37.6, "Pick your route: each road event comes with its cost and the best plan to avoid it."),
+    (37.8, 41.4, "Your lanes get a risk report: what deciding in time saves."),
+    (41.6, 45.4, "Zholdas, our assistant, reads what drivers report in their own words."),
+    (45.6, 48.8, "Next comes the network: offices warning each other."),
+    (49.2, 51.6, "Europe first. Later, the whole world."),
+    (52.0, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads."),
 ]
 
 
@@ -163,17 +170,18 @@ def face(sid, dur, o):
     tl.to(["#{sid}-cam", "#{sid}-lt"], {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {dur - 0.5:.2f});"""
     if o.get("name"):
         body += f"""
-    <div id="{sid}-lt"><p id="{sid}-lt-k">Founder · zhol</p><p id="{sid}-lt-n">Alikhan</p><i id="{sid}-lt-line"></i></div>"""
+    <div id="{sid}-lt"><p id="{sid}-lt-k">zhol · Bocconi University, Milan</p><p id="{sid}-lt-n">Alikhan</p><i id="{sid}-lt-line"></i></div>"""
         style += f"""
-    #{sid}-lt {{ position: absolute; left: 110px; bottom: 250px; z-index: 10; }}
-    #{sid}-lt-k {{ margin: 0; display: inline-block; padding: 6px 14px; border-radius: 8px; background: {RED}; color: #fff; font-size: 30px; font-weight: 700; }}
-    #{sid}-lt-n {{ margin: 10px 0 0; font-size: 72px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; }}
-    #{sid}-lt-line {{ display: block; width: 280px; height: 6px; margin-top: 8px; border-radius: 3px; background: {SAGE}; transform-origin: left center; }}"""
+    #{sid}-lt {{ position: absolute; left: 96px; bottom: 210px; z-index: 10; padding: 18px 26px 20px; border-radius: 22px; background: rgba(246, 243, 234, .94);
+      box-shadow: 0 24px 50px -24px rgba(20, 12, 8, .55); }}
+    #{sid}-lt-k {{ margin: 0; display: inline-block; padding: 6px 14px; border-radius: 8px; background: {RED}; color: #fff; font-size: 26px; font-weight: 700; }}
+    #{sid}-lt-n {{ margin: 8px 0 0; font-size: 64px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; }}
+    #{sid}-lt-line {{ display: block; width: 220px; height: 6px; margin-top: 6px; border-radius: 3px; background: {SAGE}; transform-origin: left center; }}"""
         script += f"""
-    tl.fromTo("#{sid}-lt-k", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "back.out(2)" }}, 0.3);
-    tl.fromTo("#{sid}-lt-n", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }}, 0.5);
-    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power4.out" }}, 0.7);
-    tl.to("#{sid}-lt", {{ y: -16, opacity: 0, duration: 0.32, ease: "power2.in" }}, 4.3);"""
+    tl.fromTo("#{sid}-lt", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }}, 0.6);
+    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.8, ease: "power2.inOut" }}, 1.0);
+    tl.to("#{sid}-lt", {{ y: -12, opacity: 0, duration: 0.6, ease: "power2.inOut" }}, 4.6);
+    tl.to("#{sid}-cam", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {dur - 0.5:.2f});"""
     return scene_file(sid, body, style, script)
 
 
@@ -328,6 +336,255 @@ def site_scene(sid, dur, o):
     return scene_file(sid, body, style, "\n".join(script))
 
 
+def live_scene(sid, dur, o):
+    """zhol.live alive: each screen is the still page (assets/live/<id>-base.jpg) with its elements coming in one by one
+    as windows into the page captured with them (<id>-full.jpg, <id>-parts.jpg; design/final-video/capture_live.js), the
+    percentages and the euros counted up, the bars filled, the driver's report typed. Then the network to come, drawn.
+    Owner, 1 Dec 2026: «всё ещё не хватает динамики на сайте… чтобы… элементы там постепенно появлялись, то хотя бы…
+    процентажи»; «написать на базе чего это всё… что он сканирует, что есть помощник, что… планируется network»."""
+    live = json.load(open(os.path.join(HERE, "assets", "live", "live.json")))
+    shots, body, style, script = o["shots"], [], [], []
+
+    def win(shot, src, e, k):
+        x, y, w, h = e["box"]
+        return (f'<div id="{sid}-{shot}-e{k}" class="w" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;'
+                f'background-image:url(assets/live/{shot}-{src}.jpg);background-position:-{x}px -{y}px"></div>')
+
+    def fmt(n, like):
+        v = f"{n:,.0f}" if "," in like else f"{n:.0f}"
+        return v
+
+    views, chips = [], []
+    for shot, a, d, label in shots:
+        chips.append(f'    <p id="{sid}-chip-{shot}" class="clip schip" data-start="{a}" data-duration="{d:.1f}">{label}</p>')
+        script.append(f'    tl.fromTo("#{sid}-chip-{shot}", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {a + 0.15:.2f});')
+        if shot == "network":
+            continue
+        L = live[shot]
+        inner = [f'<img class="base" src="assets/live/{shot}-base.jpg" alt="">']
+        if L.get("backdrop"):
+            inner.append(f'<div id="{sid}-{shot}-dim" class="dim" style="background:{L["backdrop"]}"></div>')
+        lv0 = [e for e in L["els"] if e["level"] == 0]
+        lv1 = [e for e in L["els"] if e["level"] == 1]
+        for k, e in enumerate(lv0):
+            inner.append(win(shot, "full", e, k))
+        for k, e in enumerate(lv1):
+            inner.append(win(shot, "parts", e, 100 + k))
+        for k, c in enumerate(L["counts"]):
+            x, y, w, h = c["box"]
+            al = "right" if c["align"] == "right" else "left"
+            pos = f"left:{x - 60}px;width:{w + 60}px" if al == "right" else f"left:{x}px;width:{w + 80}px"
+            inner.append(f'<span id="{sid}-{shot}-n{k}" class="num" style="{pos};top:{y}px;height:{h}px;line-height:{h}px;text-align:{al};'
+                         f'font-size:{c["size"]}px;font-weight:{c["weight"]};color:{c["color"]};letter-spacing:{c["ls"] if c["ls"] != "normal" else "0"}">'
+                         f'{c["text"]}</span>')
+        for k, b in enumerate(L["bars"]):
+            x, y, w, h = b["box"]
+            inner.append(f'<i id="{sid}-{shot}-b{k}" class="bar" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{b["color"]};border-radius:{b["radius"]}"></i>')
+        for k, (x, y, w, h) in enumerate(L["marks"]):
+            inner.append(f'<i id="{sid}-{shot}-m{k}" class="mark" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"></i>')
+        if L.get("type"):
+            t = L["type"]; x, y, w, h = t["box"]
+            inner.append(f'<p id="{sid}-{shot}-t" class="typed" style="left:{x}px;top:{y}px;width:{w - 60}px;font-size:{t["size"]}px;'
+                         f'font-weight:{t["weight"]};color:{t["color"]};line-height:{t["lh"]}"><span id="{sid}-{shot}-tt"></span><b class="caret"></b></p>')
+        views.append(f'        <div id="{sid}-{shot}" class="clip shot" data-start="{a}" data-duration="{d:.1f}">' + "".join(inner) + '</div>')
+
+        # the motion of this screen
+        if a > 0:
+            script.append(f'    tl.fromTo("#{sid}-{shot}", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }}, {a:.2f});')
+        t0 = a + (0.2 if a > 0 else 0.5)
+        if L.get("backdrop"):
+            script.append(f'    tl.fromTo("#{sid}-{shot}-dim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "power2.out" }}, {t0:.2f});')
+            t0 += 0.15
+        step = min(0.14, max(0.06, (d * 0.45) / max(1, len(lv0))))
+        for k, e in enumerate(lv0):
+            at = t0 + k * step
+            if e["anim"] == "pop":
+                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }}, {at:.2f});')
+            elif e["anim"] == "dialog":
+                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, y: 46, scale: 0.97 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }}, {at:.2f});')
+            else:
+                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, {at:.2f});')
+        t1 = t0 + len(lv0) * step + 0.25
+        for k, e in enumerate(lv1):
+            script.append(f'    tl.fromTo("#{sid}-{shot}-e{100 + k}", {{ opacity: 0, y: 14, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }}, {t1 + k * 0.22:.2f});')
+        tc = t0 + 0.3
+        for k, c in enumerate(L["counts"]):
+            m = re.match(r"^(\D*)([\d,\.]+)(\D*)$", c["text"])
+            if not m:
+                continue
+            pre, num, suf = m.groups()
+            target = float(num.replace(",", ""))
+            comma = "true" if "," in num else "false"
+            script.append(f'    (() => {{ const o = {{ v: 0 }}, n = document.querySelector("#{sid}-{shot}-n{k}"); '
+                          f'tl.fromTo(o, {{ v: 0 }}, {{ v: {target}, duration: 1.2, ease: "power2.out", onUpdate: () => {{ const r = Math.round(o.v); '
+                          f'n.textContent = "{pre}" + ({comma} ? r.toLocaleString("en-US") : String(r)) + "{suf}"; }} }}, {tc + 0.12 * k:.2f}); }})();')
+        for k, b in enumerate(L["bars"]):
+            script.append(f'    tl.fromTo("#{sid}-{shot}-b{k}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 1.2, ease: "power2.out", transformOrigin: "0% 50%" }}, {tc + 0.12 * k:.2f});')
+        for k, _ in enumerate(L["marks"]):
+            script.append(f'    tl.fromTo("#{sid}-{shot}-m{k}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }}, {a + 1.5 + 0.45 * k:.2f});')
+        if L.get("type"):
+            txt = L["type"]["text"].replace('"', '\\"')
+            script.append(f'    (() => {{ const o = {{ v: 0 }}, n = document.querySelector("#{sid}-{shot}-tt"), s = "{txt}"; '
+                          f'tl.fromTo(o, {{ v: 0 }}, {{ v: s.length, duration: 1.9, ease: "none", onUpdate: () => {{ n.textContent = s.slice(0, Math.round(o.v)); }} }}, {a + 1.1:.2f}); }})();')
+
+    # what the radar reads, as it is said (radar shot)
+    ra = next(a for sh, a, d, _ in shots if sh == "radar")
+    rows = [("News and trade press, 4 languages", "every 30 min"), ("Operators’ own pages", "every hour"),
+            ("Official strike, ban and dosing calendars", "twice a day"), ("Weather at the Alpine passes and the Messina ferries", "twice a day")]
+    rhtml = "".join(f'<li id="{sid}-src{k}"><i></i><span>{t}</span><b>{f}</b></li>' for k, (t, f) in enumerate(rows))
+    body.append(f'    <div id="{sid}-reads" class="clip" data-start="{ra}" data-duration="{next(d for sh, a, d, _ in shots if sh == "radar"):.1f}"><p>What the radar reads</p><ul>{rhtml}</ul></div>')
+    script.append(f'    tl.fromTo("#{sid}-reads", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, {ra + 0.6:.2f});')
+    for k, at in enumerate([0.9, 2.2, 3.0, 3.5]):
+        script.append(f'    tl.fromTo("#{sid}-src{k}", {{ opacity: 0, x: 24 }}, {{ opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }}, {ra + at:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-reads li i", {{ scale: 1 }}, {{ scale: 1.35, duration: 0.6, ease: "sine.inOut", repeat: 7, yoyo: true }}, {ra + 1.0:.2f});')
+
+    # the network to come: one report at the Brenner, a second office confirms, every office on the road knows
+    na, nd = next((a, d) for sh, a, d, _ in shots if sh == "network")
+    cities = ["Verona", "Trento", "Bolzano", "Innsbruck", "Kufstein", "München"]
+    xs = [250 + i * 284 for i in range(len(cities))]
+    nodes = "".join(f'<div id="{sid}-o{k}" class="node" style="left:{x - 92}px"><i></i><b>{c}</b><span>office</span></div>' for k, (x, c) in enumerate(zip(xs, cities)))
+    body.append(f"""    <div id="{sid}-net" class="clip" data-start="{na}" data-duration="{nd:.1f}">
+      <p id="{sid}-net-h">One report, confirmed by a second office, reaches every office on that road.</p>
+      <div id="{sid}-road"><i id="{sid}-road-fill"></i></div>
+      <div id="{sid}-pass" style="left:{(xs[2] + xs[3]) // 2 - 10}px"></div>
+      <p id="{sid}-msg" style="left:{(xs[2] + xs[3]) // 2 - 230}px">Queue at the Brenner, 4 km</p>
+      <p id="{sid}-ok" style="left:{xs[3] - 120}px">✓ A second office confirms</p>
+      {nodes}
+    </div>""")
+    script.append(f'    tl.to("#{sid}-win", {{ y: -40, opacity: 0, filter: "blur(8px)", duration: 0.45, ease: "power2.in" }}, {na - 0.3:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-net-h", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, {na + 0.1:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-road", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }}, {na + 0.1:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-net .node", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.06 }}, {na + 0.25:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-pass, #{sid}-msg", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }}, {na + 0.7:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-ok", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }}, {na + 1.3:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-o3 i", {{ backgroundColor: "#d8cfbe" }}, {{ backgroundColor: "{SAGE}", duration: 0.3 }}, {na + 1.3:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-road-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 1.1, ease: "power2.inOut", transformOrigin: "0% 50%" }}, {na + 1.8:.2f});')
+    for k in range(len(cities)):
+        script.append(f'    tl.fromTo("#{sid}-o{k}", {{ backgroundColor: "#fbf9f3" }}, {{ backgroundColor: "#dbe9d8", duration: 0.35 }}, {na + 1.85 + 0.17 * k:.2f});')
+
+    blobs = "\n".join(f'      <div id="{sid}-b{i}" class="blob"></div>' for i in range(4))
+    html = f"""    <div id="{sid}-bg">
+{blobs}
+    </div>
+    <div id="{sid}-grain"></div>
+    <div id="{sid}-in"></div>
+    <div id="{sid}-win">
+      <div id="{sid}-bar" data-layout-ignore><i></i><i></i><i></i><p>zhol.live</p></div>
+      <div id="{sid}-view">
+{chr(10).join(views)}
+      </div>
+    </div>
+{chr(10).join(body)}
+{chr(10).join(chips)}"""
+    css = f"""    #{sid}-bg {{ position: absolute; inset: 0; background: #f2eadb; overflow: hidden; }}
+    .blob {{ position: absolute; width: 1250px; height: 1250px; border-radius: 50%; background: radial-gradient(circle closest-side, currentColor 0%, transparent 100%); }}
+    #{sid}-b0 {{ left: -420px; top: -520px; }}
+    #{sid}-b1 {{ right: -460px; bottom: -560px; }}
+    #{sid}-b2 {{ right: -380px; top: -600px; }}
+    #{sid}-b3 {{ left: -480px; bottom: -600px; }}
+    #{sid}-grain {{ position: absolute; inset: 0; background-image: {GRAIN}; opacity: .16; mix-blend-mode: multiply; }}
+    #{sid}-in {{ position: absolute; inset: 0; background: {NIGHT}; }}
+    #{sid}-win {{ position: absolute; left: 230px; top: 74px; width: 1460px; scale: 0.94; transform-origin: 50% 0%; border-radius: 22px; overflow: hidden;
+      background: #fbf9f3; border: 2px solid rgba(226, 219, 204, .9); box-shadow: 0 60px 120px -40px rgba(60, 35, 15, .45), 0 0 0 1px rgba(255, 255, 255, .5); }}
+    #{sid}-bar {{ height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #f1ece1; border-bottom: 2px solid #e2dbcc; }}
+    #{sid}-bar i {{ width: 14px; height: 14px; border-radius: 50%; background: #d8cfbe; }}
+    #{sid}-bar p {{ margin: 0 auto; transform: translateX(-34px); padding: 5px 30px; border-radius: 999px; background: #fbf9f3; font-size: 20px; font-weight: 700; color: #6b5f55; }}
+    #{sid}-view {{ position: relative; width: 1460px; height: 913px; overflow: hidden; }}
+    #{sid}-view .shot {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; overflow: hidden; background: #f6f3ea; }}
+    #{sid}-view .base {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; }}
+    #{sid}-view .dim {{ position: absolute; inset: 0; }}
+    #{sid}-view .w {{ position: absolute; background-size: 1460px 913px; background-repeat: no-repeat; }}
+    #{sid}-view .num {{ position: absolute; white-space: nowrap; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; }}
+    #{sid}-view .bar {{ position: absolute; display: block; }}
+    #{sid}-view .mark {{ position: absolute; display: block; background: rgba(246, 196, 84, .42); mix-blend-mode: multiply; border-radius: 4px; }}
+    #{sid}-view .typed {{ position: absolute; margin: 0; font-family: Inter, sans-serif; }}
+    #{sid}-view .caret {{ display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -0.15em; background: {INK}; }}
+    .schip {{ position: absolute; left: 140px; top: 46px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px; background: {RED};
+      color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 14px 30px -16px rgba(60, 20, 10, .5); }}
+    #{sid}-reads {{ position: absolute; left: 1300px; top: 330px; width: 590px; z-index: 15; padding: 26px 30px 22px; border-radius: 26px; background: rgba(251, 249, 243, .97);
+      box-shadow: 0 40px 80px -30px rgba(40, 25, 15, .5); }}
+    #{sid}-reads p {{ margin: 0 0 12px; font-size: 26px; font-weight: 800; color: {RED}; letter-spacing: -0.01em; }}
+    #{sid}-reads ul {{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }}
+    #{sid}-reads li {{ display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: 25px; line-height: 1.25; font-weight: 600; color: {INK}; }}
+    #{sid}-reads li i {{ width: 14px; height: 14px; border-radius: 50%; background: {SAGE}; }}
+    #{sid}-reads li b {{ font-size: 21px; font-weight: 700; color: {SAGE}; white-space: nowrap; }}
+    #{sid}-net {{ position: absolute; inset: 0; }}
+    #{sid}-net-h {{ position: absolute; left: 0; right: 0; top: 230px; margin: 0; text-align: center; font-size: 46px; font-weight: 800; letter-spacing: -0.025em; color: {INK}; }}
+    #{sid}-road {{ position: absolute; left: 200px; right: 200px; top: 600px; height: 10px; border-radius: 5px; background: #d8cfbe; overflow: hidden; }}
+    #{sid}-road-fill {{ position: absolute; inset: 0; background: {SAGE}; }}
+    #{sid}-net .node {{ position: absolute; top: 640px; width: 184px; padding: 16px 0 14px; border-radius: 20px; background: #fbf9f3; text-align: center;
+      box-shadow: 0 20px 40px -24px rgba(40, 25, 15, .5); display: flex; flex-direction: column; align-items: center; gap: 4px; }}
+    #{sid}-net .node i {{ width: 16px; height: 16px; border-radius: 50%; background: #d8cfbe; }}
+    #{sid}-net .node b {{ font-size: 28px; font-weight: 800; color: {INK}; }}
+    #{sid}-net .node span {{ font-size: 20px; font-weight: 600; color: {MUTED}; }}
+    #{sid}-pass {{ position: absolute; top: 592px; width: 26px; height: 26px; border-radius: 50%; background: {RED}; box-shadow: 0 0 0 8px rgba(179, 64, 44, .2); }}
+    #{sid}-msg {{ position: absolute; top: 470px; width: 460px; white-space: nowrap; margin: 0; padding: 14px 22px; border-radius: 22px 22px 22px 6px; background: {RED}; color: #fff;
+      font-size: 30px; font-weight: 700; text-align: center; box-shadow: 0 20px 40px -22px rgba(80, 20, 10, .6); }}
+    #{sid}-ok {{ position: absolute; top: 820px; width: 420px; margin: 0; text-align: center; font-size: 28px; font-weight: 800; color: {SAGE}; }}"""
+    phases = [(0, ["#ecc68c", "#e9a083", "#f3d4b3", "#c8d9bc"]), (7.0, ["#a9caa7", "#b5d0d9", "#e8d2a2", "#cfe1c5"]),
+              (14.8, ["#e48b6e", "#f0c38a", "#f1b79d", "#f2d9bc"]), (18.6, ["#9ec8a1", "#c4e0bf", "#ead5a3", "#bfd8dc"]),
+              (22.4, ["#b2cdda", "#bcd5b7", "#ebd2a3", "#f0c5ad"]), (26.4, ["#c8dcc2", "#a9caa7", "#ead9b0", "#dbe9d8"])]
+    pre = [f'    tl.set("#{sid}-b{i}", {{ color: "{c}" }}, 0);' for i, c in enumerate(phases[0][1])]
+    for t, cols in phases[1:]:
+        pre += [f'    tl.to("#{sid}-b{i}", {{ color: "{c}", duration: 1.4, ease: "sine.inOut" }}, {t - 0.5:.1f});' for i, c in enumerate(cols)]
+    drift = [(220, 140), (-260, -120), (-200, 180), (240, -160)]
+    pre += [f'    tl.fromTo("#{sid}-b{i}", {{ x: 0, y: 0, scale: 1 }}, {{ x: {dx}, y: {dy}, scale: {1.12 if i % 2 else 0.92}, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);' for i, (dx, dy) in enumerate(drift)]
+    pre.append(f'    tl.fromTo("#{sid}-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.8, ease: "power2.inOut" }}, 0);')
+    pre.append(whip_in(f"#{sid}-win", 1, 0.15))
+    pre.append(f'    tl.fromTo("#{sid}-view", {{ scale: 1 }}, {{ scale: 1.04, duration: {na - 0.2:.1f}, ease: "sine.inOut", transformOrigin: "45% 35%" }}, 0.2);')
+    post = [f'    tl.to("#{sid}-net, #{sid}-bg, #{sid}-grain", {{ opacity: 0, duration: 0.45, ease: "power2.in" }}, {dur - 0.45:.2f});']
+    return scene_file(sid, html, css, "\n".join(pre + script + post))
+
+
+def world_scene(sid, dur, o):
+    """Europe first, then the whole world (owner, 1 Dec 2026: «in the future… it's possible to expand… to all the
+    world… make some illustrations about it»). The world from Natural Earth (assets/world.json, build_world.py), on the
+    night table of the size comparison: Europe lights up in brick red, then the lanes reach out and the other
+    continents warm up one after another."""
+    w = json.load(open(os.path.join(HERE, "assets", "world.json")))
+    paths = "\n".join(f'        <path class="c {c["region"]}" d="{c["d"]}"/>' for c in w["countries"])
+    arcs = "\n".join(f'        <path class="arc" id="{sid}-a{k}" d="{d}"/>' for k, d in enumerate(w["arcs"]))
+    body = f"""    <div id="{sid}-bg"></div>
+    <div id="{sid}-grid"></div>
+    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
+      <svg id="{sid}-svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="{NIGHT}" stroke-width="0.8" stroke-linejoin="round">
+{paths}
+        </g>
+        <g fill="none" stroke="#f08f6d" stroke-width="3" stroke-linecap="round">
+{arcs}
+        </g>
+      </svg>
+      <p id="{sid}-k"><span id="{sid}-k1">Europe first</span><span id="{sid}-k2"> · then the whole world</span></p>
+    </div>
+    <div id="{sid}-grain"></div>
+    <div id="{sid}-in"></div>"""
+    style = f"""    #{sid}-bg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 46%, {NIGHT2} 0%, {NIGHT} 72%, #1b1410 100%); }}
+    #{sid}-grid {{ position: absolute; inset: -96px; background-image: linear-gradient(rgba(246, 243, 234, .05) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(246, 243, 234, .05) 1.5px, transparent 1.5px); background-size: 96px 96px; }}
+    #{sid}-grain {{ position: absolute; inset: 0; background-image: {GRAIN}; opacity: .22; mix-blend-mode: soft-light; }}
+    #{sid}-in {{ position: absolute; inset: 0; background: #f2eadb; }}
+    #{sid}-cam {{ position: absolute; inset: 0; }}
+    #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
+    #{sid}-svg .c {{ fill: #5a4a40; }}
+    #{sid}-k {{ position: absolute; left: 0; right: 0; bottom: 210px; margin: 0; text-align: center; font-size: 54px; font-weight: 900; letter-spacing: -0.03em; color: {PAPER}; }}
+    #{sid}-k1 {{ color: #f08f6d; }}"""
+    regions = ["am", "as", "af", "oc"]
+    tones = {"am": "#c9b48f", "as": "#d9c39a", "af": "#cdb085", "oc": "#c2ad8a"}
+    script = [f'    tl.fromTo("#{sid}-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.45, ease: "power2.inOut" }}, 0);',
+              f'    tl.fromTo("#{sid}-svg .c.eu", {{ fill: "#5a4a40" }}, {{ fill: "#e0785a", duration: 0.5, ease: "power2.out" }}, 0.2);',
+              f'    tl.fromTo("#{sid}-k1", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, 0.3);']
+    for k in range(len(w["arcs"])):
+        script.append(f'    (() => {{ const p = document.querySelector("#{sid}-a{k}"); const L = p.getTotalLength(); '
+                      f'tl.fromTo(p, {{ strokeDasharray: L, strokeDashoffset: L }}, {{ strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }}, {0.9 + 0.08 * k:.2f}); }})();')
+    for i, r in enumerate(regions):
+        script.append(f'    tl.to("#{sid}-svg .c.{r}", {{ fill: "{tones[r]}", duration: 0.5, ease: "power2.out" }}, {1.3 + 0.2 * i:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-k2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 1.4);')
+    script.append(f'    tl.fromTo("#{sid}-cam", {{ scale: 1.06 }}, {{ scale: 1.0, duration: {dur:.1f}, ease: "sine.out" }}, 0);')
+    script.append(f'    tl.to("#{sid}-cam, #{sid}-bg, #{sid}-grid", {{ opacity: 0, duration: 0.4, ease: "power2.in" }}, {dur - 0.4:.2f});')
+    return scene_file(sid, body, style, "\n".join(script))
+
+
 def quote_scene(sid, dur, o):
     """The Vittoria market in October: a trader's words, word by word, with the source (site/story.html)."""
     words = "“Since Friday, not a single crate.”".split()
@@ -408,21 +665,21 @@ def sizes_scene(sid, dur, o):
     .lab .a {{ margin-top: 4px; font-size: 24px; font-weight: 600; color: rgba(246, 243, 234, .6); }}
     .lab.eu .n, .lab.eu .s {{ color: #f08f6d; }}"""
     n = len(eu["countries"])
-    fills = "\n".join(f'    tl.to("#{sid}-svg .eu:nth-of-type({i + 1})", {{ attr: {{ fill: "{tones[i % len(tones)]}" }}, duration: 0.5, ease: "power2.inOut" }}, {9.2 + 1.4 * i / n:.2f});' for i in range(n))
+    fills = "\n".join(f'    tl.to("#{sid}-svg .eu:nth-of-type({i + 1})", {{ attr: {{ fill: "{tones[i % len(tones)]}" }}, duration: 0.5, ease: "power2.inOut" }}, {6.6 + 1.2 * i / n:.2f});' for i in range(n))
     script = f"""    tl.fromTo("#{sid}-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.7, ease: "power2.inOut" }}, 0);
     tl.fromTo("#{sid}-grid", {{ x: 0, y: 0 }}, {{ x: -48, y: -24, duration: {dur:.1f}, ease: "none" }}, 0);
     tl.fromTo("#{sid}-k", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 0.3);
     tl.fromTo("#{sid}-eu, #{sid}-g-eu", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8, ease: "power2.out" }}, 0.4);
-    tl.fromTo("#{sid}-us, #{sid}-ak, #{sid}-g-us", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.0);
-    tl.fromTo("#{sid}-akl", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 2.6);
-    tl.fromTo("#{sid}-cn, #{sid}-g-cn", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.7);
-    tl.fromTo("#{sid} .lab .n", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.2 }}, 3.3);
-    tl.fromTo("#{sid} .lab .a", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 3.6);
-    tl.fromTo("#{sid} .lab.us .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 5.4);
-    tl.fromTo("#{sid} .lab.cn .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 5.8);
+    tl.fromTo("#{sid}-us, #{sid}-ak, #{sid}-g-us", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 1.2);
+    tl.fromTo("#{sid}-akl", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 1.8);
+    tl.fromTo("#{sid}-cn, #{sid}-g-cn", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 1.7);
+    tl.fromTo("#{sid} .lab .n", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.2 }}, 2.2);
+    tl.fromTo("#{sid} .lab .a", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 2.5);
+    tl.fromTo("#{sid} .lab.us .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 3.4);
+    tl.fromTo("#{sid} .lab.cn .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 3.8);
 {fills}
-    tl.to("#{sid}-g-eu", {{ scale: 1.12, duration: 1.6, ease: "sine.inOut" }}, 9.2);
-    tl.fromTo("#{sid} .lab.eu .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 9.6);
+    tl.to("#{sid}-g-eu", {{ scale: 1.12, duration: 1.6, ease: "sine.inOut" }}, 6.6);
+    tl.fromTo("#{sid} .lab.eu .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 7.0);
     tl.fromTo("#{sid}-cam", {{ scale: 1.03 }}, {{ scale: 1.0, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);
 {whip_out(f"#{sid}-cam", 1, dur - 0.2)}"""
     return scene_file(sid, body, style, script)
@@ -691,7 +948,7 @@ def srt():
 
 
 def main():
-    makers = {"still": still, "face": face, "map": map_scene, "grow": grow_scene, "site": site_scene, "words": words_scene,
+    makers = {"still": still, "face": face, "map": map_scene, "grow": grow_scene, "site": site_scene, "live": live_scene, "world": world_scene, "words": words_scene,
               "chat": chat_scene, "end": end_scene, "quote": quote_scene, "sizes": sizes_scene, "brenner": brenner_scene,
               "offices": offices_scene}
     comp = os.path.join(HERE, "compositions")

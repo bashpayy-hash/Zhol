@@ -154,3 +154,15 @@ def test_an_article_about_another_country_is_not_filed_under_the_querys_country(
     tirol = {"title": "Lkw-Blockabfertigung: Streik der Fähren, Stau an der Grenze", "text": "", "lang": "de", "outlet": "ORF"}
     s = heuristic_signal(tirol, TODAY)
     assert s is None or s.countries == ["AT"]
+
+
+def test_only_road_events_and_the_messina_ferry_get_a_truck_cost():
+    """Owner, 14 Nov 2026 (CLAUDE.md): the plan and the cost for a truck only for road events and the Messina ferry. On
+    1 Dec 2026 a rail line suspended after a storm (Ventimiglia–Cuneo) still got one, because only strikes were held
+    back."""
+    from zhol.radar.impact import impact
+    rail = {"id": "x", "title": "Ventimiglia–Cuneo line suspended", "mode": "rail", "kind": "closure",
+            "start": "2026-12-02", "end": "2026-12-06", "places": ["ventimiglia"], "countries": ["IT", "FR"]}
+    assert impact(rail) is None
+    sea = dict(rail, mode="sea", kind="weather", places=["genova_port"])
+    assert impact(sea) is None

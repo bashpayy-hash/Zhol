@@ -8,15 +8,23 @@
     #open-card .k { font-size: 32px; font-weight: 700; color: #b3402c; }
     #open-card .t { margin-top: 18px; font-size: 64px; font-weight: 700; color: #2b211c; letter-spacing: -0.02em; }
     #open-card .s { margin-top: 22px; font-size: 32px; color: #7a6c62; }
+    #open-lt { position: absolute; left: 96px; bottom: 210px; z-index: 10; padding: 18px 26px 20px; border-radius: 22px; background: rgba(246, 243, 234, .94);
+      box-shadow: 0 24px 50px -24px rgba(20, 12, 8, .55); }
+    #open-lt-k { margin: 0; display: inline-block; padding: 6px 14px; border-radius: 8px; background: #b3402c; color: #fff; font-size: 26px; font-weight: 700; }
+    #open-lt-n { margin: 8px 0 0; font-size: 64px; font-weight: 900; letter-spacing: -0.03em; color: #2b211c; }
+    #open-lt-line { display: block; width: 220px; height: 6px; margin-top: 6px; border-radius: 3px; background: #2f6b4a; transform-origin: left center; }
   </style>
   <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
-    <div id="open-cam" class="clip" data-start="0" data-duration="8.6">
-      <div id="open-card"><p class="k">FILM THIS · YOUR CLIP GOES HERE</p><p class="t">Alikhan, on camera in the office: Sicily</p><p class="s">Face lit by the window, phone at eye level, landscape, 1080p.</p></div>
-    </div>
+    <div id="open-cam"><video id="open-v" class="clip" data-start="0" data-duration="9.2" src="assets/face-open.mp4" playsinline data-has-audio="true"></video></div>
+    <div id="open-lt"><p id="open-lt-k">zhol · Bocconi University, Milan</p><p id="open-lt-n">Alikhan</p><i id="open-lt-line"></i></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#open-cam", { scale: 1 }, { scale: 1.04, duration: 8.6, ease: "sine.inOut" }, 0);
+    tl.fromTo("#open-cam", { scale: 1 }, { scale: 1.04, duration: 9.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#open-lt", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.6);
+    tl.fromTo("#open-lt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 1.0);
+    tl.to("#open-lt", { y: -12, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 4.6);
+    tl.to("#open-cam", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 8.70);
     window.__timelines["open"] = tl;
   </script>
 </template>

@@ -14,19 +14,19 @@
     #close-lt-line { display: block; width: 280px; height: 6px; margin-top: 8px; border-radius: 3px; background: #2f6b4a; transform-origin: left center; }
   </style>
   <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
-    <div id="close-cam" class="clip" data-start="0" data-duration="7">
-      <div id="close-card"><p class="k">FILM THIS · YOUR CLIP GOES HERE</p><p class="t">Alikhan, on camera in the office: the team</p><p class="s">Face lit by the window, phone at eye level, landscape, 1080p.</p></div>
+    <div id="close-cam" class="clip" data-start="0" data-duration="6.8">
+      <div id="close-card"><p class="k">FILM THIS · YOUR CLIP GOES HERE</p><p class="t">Alikhan, on camera: the team</p><p class="s">Face lit by the window, phone at eye level, landscape, 1080p.</p></div>
     </div>
     <div id="close-lt"><p id="close-lt-k">Oyu team · Bocconi University, Milan</p><p id="close-lt-n">Alikhan · Inkara · Tomiris</p><i id="close-lt-line"></i></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#close-cam", { scale: 1 }, { scale: 1.04, duration: 7.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#close-cam", { scale: 1 }, { scale: 1.04, duration: 6.8, ease: "sine.inOut" }, 0);
     tl.fromTo("#close-lt-k", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.5);
     tl.fromTo("#close-lt-n", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.7);
     tl.fromTo("#close-lt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 1.0);
     tl.fromTo("#close-cam", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
-    tl.to(["#close-cam", "#close-lt"], { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.50);
+    tl.to(["#close-cam", "#close-lt"], { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.30);
     window.__timelines["close"] = tl;
   </script>
 </template>

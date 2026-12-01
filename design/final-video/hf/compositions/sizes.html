@@ -23,7 +23,7 @@
   <div id="root" data-composition-id="sizes" data-width="1920" data-height="1080">
     <div id="sizes-bg"></div>
     <div id="sizes-grid"></div>
-    <div id="sizes-cam" class="clip" data-start="0" data-duration="12.6">
+    <div id="sizes-cam" class="clip" data-start="0" data-duration="10.0">
       <div id="sizes-g-us" class="glow" style="left:-94px"></div>
       <div id="sizes-g-cn" class="glow" style="left:501px"></div>
       <div id="sizes-g-eu" class="glow" style="left:1128px"></div>
@@ -93,65 +93,65 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#sizes-in", { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 0);
-    tl.fromTo("#sizes-grid", { x: 0, y: 0 }, { x: -48, y: -24, duration: 12.6, ease: "none" }, 0);
+    tl.fromTo("#sizes-grid", { x: 0, y: 0 }, { x: -48, y: -24, duration: 10.0, ease: "none" }, 0);
     tl.fromTo("#sizes-k", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.3);
     tl.fromTo("#sizes-eu, #sizes-g-eu", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0.4);
-    tl.fromTo("#sizes-us, #sizes-ak, #sizes-g-us", { opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 2.0);
-    tl.fromTo("#sizes-akl", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 2.6);
-    tl.fromTo("#sizes-cn, #sizes-g-cn", { opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 2.7);
-    tl.fromTo("#sizes .lab .n", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.2 }, 3.3);
-    tl.fromTo("#sizes .lab .a", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 3.6);
-    tl.fromTo("#sizes .lab.us .s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.4);
-    tl.fromTo("#sizes .lab.cn .s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.8);
-    tl.to("#sizes-svg .eu:nth-of-type(1)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 9.20);
-    tl.to("#sizes-svg .eu:nth-of-type(2)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 9.23);
-    tl.to("#sizes-svg .eu:nth-of-type(3)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 9.26);
-    tl.to("#sizes-svg .eu:nth-of-type(4)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 9.29);
-    tl.to("#sizes-svg .eu:nth-of-type(5)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 9.32);
-    tl.to("#sizes-svg .eu:nth-of-type(6)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 9.36);
-    tl.to("#sizes-svg .eu:nth-of-type(7)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 9.39);
-    tl.to("#sizes-svg .eu:nth-of-type(8)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 9.42);
-    tl.to("#sizes-svg .eu:nth-of-type(9)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 9.45);
-    tl.to("#sizes-svg .eu:nth-of-type(10)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 9.48);
-    tl.to("#sizes-svg .eu:nth-of-type(11)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 9.51);
-    tl.to("#sizes-svg .eu:nth-of-type(12)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 9.54);
-    tl.to("#sizes-svg .eu:nth-of-type(13)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 9.57);
-    tl.to("#sizes-svg .eu:nth-of-type(14)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 9.60);
-    tl.to("#sizes-svg .eu:nth-of-type(15)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 9.64);
-    tl.to("#sizes-svg .eu:nth-of-type(16)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 9.67);
-    tl.to("#sizes-svg .eu:nth-of-type(17)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 9.70);
-    tl.to("#sizes-svg .eu:nth-of-type(18)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 9.73);
-    tl.to("#sizes-svg .eu:nth-of-type(19)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 9.76);
-    tl.to("#sizes-svg .eu:nth-of-type(20)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 9.79);
-    tl.to("#sizes-svg .eu:nth-of-type(21)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 9.82);
-    tl.to("#sizes-svg .eu:nth-of-type(22)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 9.85);
-    tl.to("#sizes-svg .eu:nth-of-type(23)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 9.88);
-    tl.to("#sizes-svg .eu:nth-of-type(24)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 9.92);
-    tl.to("#sizes-svg .eu:nth-of-type(25)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 9.95);
-    tl.to("#sizes-svg .eu:nth-of-type(26)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 9.98);
-    tl.to("#sizes-svg .eu:nth-of-type(27)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 10.01);
-    tl.to("#sizes-svg .eu:nth-of-type(28)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 10.04);
-    tl.to("#sizes-svg .eu:nth-of-type(29)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 10.07);
-    tl.to("#sizes-svg .eu:nth-of-type(30)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 10.10);
-    tl.to("#sizes-svg .eu:nth-of-type(31)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 10.13);
-    tl.to("#sizes-svg .eu:nth-of-type(32)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 10.16);
-    tl.to("#sizes-svg .eu:nth-of-type(33)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 10.20);
-    tl.to("#sizes-svg .eu:nth-of-type(34)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 10.23);
-    tl.to("#sizes-svg .eu:nth-of-type(35)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 10.26);
-    tl.to("#sizes-svg .eu:nth-of-type(36)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 10.29);
-    tl.to("#sizes-svg .eu:nth-of-type(37)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 10.32);
-    tl.to("#sizes-svg .eu:nth-of-type(38)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 10.35);
-    tl.to("#sizes-svg .eu:nth-of-type(39)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 10.38);
-    tl.to("#sizes-svg .eu:nth-of-type(40)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 10.41);
-    tl.to("#sizes-svg .eu:nth-of-type(41)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 10.44);
-    tl.to("#sizes-svg .eu:nth-of-type(42)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 10.48);
-    tl.to("#sizes-svg .eu:nth-of-type(43)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 10.51);
-    tl.to("#sizes-svg .eu:nth-of-type(44)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 10.54);
-    tl.to("#sizes-svg .eu:nth-of-type(45)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 10.57);
-    tl.to("#sizes-g-eu", { scale: 1.12, duration: 1.6, ease: "sine.inOut" }, 9.2);
-    tl.fromTo("#sizes .lab.eu .s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 9.6);
-    tl.fromTo("#sizes-cam", { scale: 1.03 }, { scale: 1.0, duration: 12.6, ease: "sine.inOut" }, 0);
-    tl.to("#sizes-cam", { xPercent: -6, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 12.20);
+    tl.fromTo("#sizes-us, #sizes-ak, #sizes-g-us", { opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 1.2);
+    tl.fromTo("#sizes-akl", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 1.8);
+    tl.fromTo("#sizes-cn, #sizes-g-cn", { opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 1.7);
+    tl.fromTo("#sizes .lab .n", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.2 }, 2.2);
+    tl.fromTo("#sizes .lab .a", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 2.5);
+    tl.fromTo("#sizes .lab.us .s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.4);
+    tl.fromTo("#sizes .lab.cn .s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.8);
+    tl.to("#sizes-svg .eu:nth-of-type(1)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 6.60);
+    tl.to("#sizes-svg .eu:nth-of-type(2)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 6.63);
+    tl.to("#sizes-svg .eu:nth-of-type(3)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 6.65);
+    tl.to("#sizes-svg .eu:nth-of-type(4)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 6.68);
+    tl.to("#sizes-svg .eu:nth-of-type(5)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 6.71);
+    tl.to("#sizes-svg .eu:nth-of-type(6)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 6.73);
+    tl.to("#sizes-svg .eu:nth-of-type(7)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 6.76);
+    tl.to("#sizes-svg .eu:nth-of-type(8)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 6.79);
+    tl.to("#sizes-svg .eu:nth-of-type(9)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 6.81);
+    tl.to("#sizes-svg .eu:nth-of-type(10)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 6.84);
+    tl.to("#sizes-svg .eu:nth-of-type(11)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 6.87);
+    tl.to("#sizes-svg .eu:nth-of-type(12)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 6.89);
+    tl.to("#sizes-svg .eu:nth-of-type(13)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 6.92);
+    tl.to("#sizes-svg .eu:nth-of-type(14)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 6.95);
+    tl.to("#sizes-svg .eu:nth-of-type(15)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 6.97);
+    tl.to("#sizes-svg .eu:nth-of-type(16)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 7.00);
+    tl.to("#sizes-svg .eu:nth-of-type(17)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 7.03);
+    tl.to("#sizes-svg .eu:nth-of-type(18)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 7.05);
+    tl.to("#sizes-svg .eu:nth-of-type(19)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 7.08);
+    tl.to("#sizes-svg .eu:nth-of-type(20)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 7.11);
+    tl.to("#sizes-svg .eu:nth-of-type(21)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 7.13);
+    tl.to("#sizes-svg .eu:nth-of-type(22)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 7.16);
+    tl.to("#sizes-svg .eu:nth-of-type(23)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 7.19);
+    tl.to("#sizes-svg .eu:nth-of-type(24)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 7.21);
+    tl.to("#sizes-svg .eu:nth-of-type(25)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 7.24);
+    tl.to("#sizes-svg .eu:nth-of-type(26)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 7.27);
+    tl.to("#sizes-svg .eu:nth-of-type(27)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 7.29);
+    tl.to("#sizes-svg .eu:nth-of-type(28)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 7.32);
+    tl.to("#sizes-svg .eu:nth-of-type(29)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 7.35);
+    tl.to("#sizes-svg .eu:nth-of-type(30)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 7.37);
+    tl.to("#sizes-svg .eu:nth-of-type(31)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 7.40);
+    tl.to("#sizes-svg .eu:nth-of-type(32)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 7.43);
+    tl.to("#sizes-svg .eu:nth-of-type(33)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 7.45);
+    tl.to("#sizes-svg .eu:nth-of-type(34)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 7.48);
+    tl.to("#sizes-svg .eu:nth-of-type(35)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 7.51);
+    tl.to("#sizes-svg .eu:nth-of-type(36)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 7.53);
+    tl.to("#sizes-svg .eu:nth-of-type(37)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 7.56);
+    tl.to("#sizes-svg .eu:nth-of-type(38)", { attr: { fill: "#eba98b" }, duration: 0.5, ease: "power2.inOut" }, 7.59);
+    tl.to("#sizes-svg .eu:nth-of-type(39)", { attr: { fill: "#d6cb8c" }, duration: 0.5, ease: "power2.inOut" }, 7.61);
+    tl.to("#sizes-svg .eu:nth-of-type(40)", { attr: { fill: "#b58f73" }, duration: 0.5, ease: "power2.inOut" }, 7.64);
+    tl.to("#sizes-svg .eu:nth-of-type(41)", { attr: { fill: "#d98f6f" }, duration: 0.5, ease: "power2.inOut" }, 7.67);
+    tl.to("#sizes-svg .eu:nth-of-type(42)", { attr: { fill: "#a9c497" }, duration: 0.5, ease: "power2.inOut" }, 7.69);
+    tl.to("#sizes-svg .eu:nth-of-type(43)", { attr: { fill: "#e5bb80" }, duration: 0.5, ease: "power2.inOut" }, 7.72);
+    tl.to("#sizes-svg .eu:nth-of-type(44)", { attr: { fill: "#c4aa92" }, duration: 0.5, ease: "power2.inOut" }, 7.75);
+    tl.to("#sizes-svg .eu:nth-of-type(45)", { attr: { fill: "#93bca3" }, duration: 0.5, ease: "power2.inOut" }, 7.77);
+    tl.to("#sizes-g-eu", { scale: 1.12, duration: 1.6, ease: "sine.inOut" }, 6.6);
+    tl.fromTo("#sizes .lab.eu .s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.0);
+    tl.fromTo("#sizes-cam", { scale: 1.03 }, { scale: 1.0, duration: 10.0, ease: "sine.inOut" }, 0);
+    tl.to("#sizes-cam", { xPercent: -6, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 9.60);
     window.__timelines["sizes"] = tl;
   </script>
 </template>

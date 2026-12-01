@@ -256,10 +256,12 @@ def lane_it(name: str | None) -> str | None:
 def impact(item: dict, costs: CostModel | None = None) -> dict | None:
     if not item.get("start"):
         return None
-    # the engine prices a truck. A rail, sea or air strike stops the train, the ship or the plane, not the truck;
-    # the one exception on our corridors is the Messina ferry, which the truck needs to cross.
-    if item.get("mode", "road") != "road" and item.get("kind") in ("strike", "blockade", "protest") \
-            and "messina_strait" not in item.get("places", []):
+    # the engine prices a truck. A rail, sea or air event (a strike, a line suspended after a storm) stops the train,
+    # the ship or the plane, not the truck; the one exception on our corridors is the Messina ferry, which the truck
+    # needs to cross (CLAUDE.md, owner 14 Nov 2026: «План и цена для грузовика — только для дорожных событий и парома
+    # через Мессинский пролив»). Until 1 Dec 2026 only strikes were held back, so a rail line suspended at Ventimiglia
+    # got a truck's cost.
+    if item.get("mode", "road") != "road" and "messina_strait" not in item.get("places", []):
         return None
     costs = costs or CostModel()
     events, target, note = _events_for(item)

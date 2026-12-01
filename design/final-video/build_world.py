@@ -1,0 +1,104 @@
+"""The world map for the video's last idea: Europe first, then the whole world (owner, 1 Dec 2026: «in the future…
+it's possible to expand… to all the world… make some illustrations about it»).
+
+    python3 design/final-video/build_world.py <world-atlas countries-50m.json> design/final-video/hf/assets/world.json
+
+Natural Earth 1:50m (world-atlas 2.0.2, public domain), the same data as the size comparison, in the Equal Earth
+projection. Each country carries a region: eu (Europe, Russia up to 60° E as in build_sizes.py), am, af, as, oc;
+Antarctica is left out. The lanes are arcs from Milan to cities on every continent, Almaty among them (the team is from
+Kazakhstan). Nothing here is a claim about where zhol works today: the film says «Later, the whole world».
+"""
+import json
+import math
+import sys
+
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from build_sizes import EUROPE, clip, decode, lon_cut  # noqa: E402
+
+A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
+MIDDLE_EAST = {"Saudi Arabia", "Yemen", "Oman", "United Arab Emirates", "Qatar", "Kuwait", "Iraq", "Iran", "Jordan", "Israel",
+               "Lebanon", "Syria", "Palestine", "Bahrain", "Turkey", "Cyprus", "N. Cyprus", "Georgia", "Armenia", "Azerbaijan"}
+CITIES = [(-74.0, 40.7), (-46.6, -23.5), (-99.1, 19.4), (3.4, 6.5), (36.8, -1.3), (55.3, 25.2), (76.9, 43.2), (72.9, 19.1),
+          (121.5, 31.2), (139.7, 35.7), (151.2, -33.9)]
+MILAN = (9.2, 45.5)
+
+
+def ee(lon, lat):
+    lam, phi = math.radians(lon), math.radians(lat)
+    t = math.asin(math.sqrt(3) / 2 * math.sin(phi))
+    x = 2 * math.sqrt(3) * lam * math.cos(t) / (3 * (9 * A4 * t ** 8 + 7 * A3 * t ** 6 + 3 * A2 * t ** 2 + A1))
+    y = A4 * t ** 9 + A3 * t ** 7 + A2 * t ** 3 + A1 * t
+    return x, y
+
+
+def main():
+    geoms = decode(json.load(open(sys.argv[1])))
+    top, bottom = ee(0, 84)[1], ee(0, -56)[1]
+    s = min(1760 / (2 * ee(180, 0)[0]), 700 / (top - bottom))
+    X = lambda x: 960 + x * s
+    Y = lambda y: 95 + (top - y) * s
+
+    def path(rings):
+        out = []
+        for r in rings:
+            if max(q[0] for q in r) - min(q[0] for q in r) > 300:    # a ring wrapped round the antimeridian
+                continue
+            pts, last = [], None
+            for lon, lat in r:
+                x, y = ee(lon, lat)
+                p = (round(X(x), 1), round(Y(y), 1))
+                if last is None or abs(p[0] - last[0]) + abs(p[1] - last[1]) > 1.6:
+                    pts.append(p); last = p
+            if len(pts) > 2:
+                out.append("M" + "L".join(f"{x},{y}" for x, y in pts) + "Z")
+        return "".join(out)
+
+    def region(name, polys):
+        lons = [p[0] for poly in polys for p in poly[0]]
+        lats = [p[1] for poly in polys for p in poly[0]]
+        lon, lat = sum(lons) / len(lons), sum(lats) / len(lats)
+        if name in EUROPE:
+            return "eu"
+        if name in MIDDLE_EAST:
+            return "as"
+        if lon < -25:
+            return "am"
+        if lat < 37 and -20 < lon < 52:
+            return "af"
+        if lon > 110 and lat < -8 or lon < -150:
+            return "oc"
+        return "as"
+
+    countries = []
+    for name, polys in geoms.items():
+        if name in ("Antarctica", "Fr. S. Antarctic Lands"):
+            continue
+        if name == "Russia":   # Europe up to the Urals, the rest in Asia
+            west = [[clip(r, lon_cut(60, "max")) for r in p] for p in polys if min(q[0] for q in p[0]) < 60]
+            east = [[clip(r, lon_cut(60, "min")) for r in p] for p in polys if max(q[0] for q in p[0]) > 60 or min(q[0] for q in p[0]) < -100]
+            countries.append({"name": "Russia (Europe)", "region": "eu", "d": path([r for p in west for r in p if len(r) > 2])})
+            countries.append({"name": "Russia (Asia)", "region": "as", "d": path([r for p in east for r in p if len(r) > 2 and min(q[0] for q in r) > -100])})
+            continue
+        rings = [r for p in polys for r in p[:1]]
+        countries.append({"name": name, "region": region(name, polys), "d": path(rings)})
+
+    mx, my = ee(*MILAN)
+    m = (X(mx), Y(my))
+    arcs = []
+    for lon, lat in CITIES:
+        cx, cy = ee(lon, lat)
+        c = (X(cx), Y(cy))
+        dx, dy = c[0] - m[0], c[1] - m[1]
+        dist = math.hypot(dx, dy)
+        nx, ny = -dy / dist, dx / dist
+        if ny > 0:
+            nx, ny = -nx, -ny                                  # bend the arc upward
+        k = (m[0] + dx / 2 + nx * dist * 0.22, m[1] + dy / 2 + ny * dist * 0.22)
+        arcs.append(f"M{m[0]:.1f},{m[1]:.1f}Q{k[0]:.1f},{k[1]:.1f} {c[0]:.1f},{c[1]:.1f}")
+    json.dump({"scale": round(s, 2), "countries": countries, "arcs": arcs}, open(sys.argv[2], "w"))
+    from collections import Counter
+    print("countries", len(countries), Counter(c["region"] for c in countries), "bytes", sum(len(c["d"]) for c in countries))
+
+
+if __name__ == "__main__":
+    main()
