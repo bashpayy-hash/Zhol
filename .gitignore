@@ -16,6 +16,7 @@ outreach/private/
 
 # HyperFrames working files: snapshots, render cache, edit history (design/final-video/hf)
 design/final-video/hf/.hyperframes/
+design/final-video/prompter/.hyperframes/
 
 # filmed clips of the team for the video: kept out of git (owner footage), a copy sits in outreach/private/tef
 design/final-video/hf/assets/face-*.mp4
