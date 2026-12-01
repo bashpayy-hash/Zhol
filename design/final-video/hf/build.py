@@ -25,13 +25,17 @@ PAPER, INK, RED, ESP, SAGE, MUTED = "#f6f3ea", "#2b211c", "#b3402c", "#3a2b25", 
 SCENES = [
     ("open", 0, 8.6, "face", {"clip": "face-open", "card": "Alikhan, on camera in the office: Sicily"}),
     ("sizes", 8.6, 12.6, "sizes", {}),
-    ("site", 21.2, 11.8, "site", {"shots": [("a", "site3-a-radar.jpg", 0, 3.1, "zhol.live/radar · live today"),
-                                            ("b", "site3-b-list.jpg", 3.1, 1.9, "General strike in Italy · Friday"),
-                                            ("c", "site3-c-strike.jpg", 5.0, 2.0, "From the ministry's strike calendar"),
-                                            ("d", "site3-d-frejus.jpg", 7.0, 2.0, "Read from the operator's own page"),
-                                            ("e", "site3-e-report.jpg", 9.0, 2.8, "Drivers report in their own words")]}),
-    ("brenner", 33.0, 14.6, "brenner", {}),
-    ("offices", 47.6, 4, "offices", {}),
+    # the website, nothing else (owner, 1 Dec 2026: «we want to focus like now on the website… what's the other
+    # features of the website… make it that way»)
+    ("site", 21.2, 30.4, "site", {"shots": [("a", "site4-home.jpg", 0, 3.1, "zhol.live · live today"),
+                                            ("b", "site3-a-radar.jpg", 3.1, 2.5, "Every ban, closure and strike · 8 weeks"),
+                                            ("c", "site3-b-list.jpg", 5.6, 2.8, "General strike in Italy · Friday · 76%"),
+                                            ("d", "site3-c-strike.jpg", 8.4, 3.2, "From the ministry's strike calendar"),
+                                            ("e", "site4-route.jpg", 11.6, 3.7, "Your route only"),
+                                            ("f", "site3-d-frejus.jpg", 15.3, 5.9, "What it costs, and the best plan", (1.32, "55% 30%")),
+                                            ("g", "site4-risk.jpg", 21.2, 2.2, "A risk report for your lanes"),
+                                            ("h", "site4-risk2.jpg", 23.4, 2.6, "What deciding in time would save", (1.15, "40% 20%")),
+                                            ("i", "site3-e-report.jpg", 26.0, 4.4, "Drivers report in their own words")]}),
     ("close", 51.6, 7, "face", {"clip": "face-close", "card": "Alikhan, on camera in the office: the team", "team": True}),
     ("end", 58.6, 1.4, "end", {}),
 ]
@@ -41,9 +45,12 @@ TOTAL = 60
 CUES = [
     (0.3, 8.4, "When I was in Sicily, there was no water. Not somewhere far away: on an island millions of tourists visit."),
     (8.8, 21.0, "Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own."),
-    (21.4, 32.8, "So we built zhol, and it already works: today it shows a general strike in Italy this Friday, reads the operators’ own pages, and lets drivers report what they see."),
-    (33.2, 47.4, "Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows."),
-    (47.7, 51.4, "Every carrier who joins makes the warnings earlier for everyone."),
+    (21.4, 24.2, "So we built zhol, and it already works."),
+    (24.4, 32.7, "It shows every ban, closure and strike for the next eight weeks, and how likely it is: a general strike in Italy this Friday."),
+    (32.9, 36.6, "Pick your route, and you see only what touches it."),
+    (36.7, 42.3, "Each event comes with its cost for a truck and the best plan to avoid it."),
+    (42.5, 47.1, "Your own lanes get a risk report: what deciding in time would save."),
+    (47.3, 51.4, "And drivers tell the radar what they see, in their own words."),
     (51.8, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads."),
 ]
 
@@ -257,8 +264,9 @@ def grow_scene(sid, dur, o):
 def site_scene(sid, dur, o):
     """Real screens of zhol.live in a browser window, cut with a blur swap, each with a short chip saying what it is."""
     shots = o["shots"]
-    imgs = "\n".join(f'        <img id="{sid}-{k}" class="clip shot" data-start="{a}" data-duration="{d:.1f}" src="assets/{src}" alt="">' for k, src, a, d, _ in shots)
-    chips = "\n".join(f'    <p id="{sid}-chip-{k}" class="clip schip" data-start="{a}" data-duration="{d:.1f}">{t}</p>' for k, _, a, d, t in shots)
+    shots = [tuple(x) + ((None,) if len(x) == 5 else ()) for x in shots]
+    imgs = "\n".join(f'        <div id="{sid}-{k}" class="clip shot" data-start="{a}" data-duration="{d:.1f}"><img id="{sid}-{k}-img" src="assets/{src}" alt=""></div>' for k, src, a, d, _, _ in shots)
+    chips = "\n".join(f'    <p id="{sid}-chip-{k}" class="clip schip" data-start="{a}" data-duration="{d:.1f}">{t}</p>' for k, _, a, d, t, _ in shots)
     body = f"""    <div id="{sid}-win">
       <div id="{sid}-bar" data-layout-ignore><i></i><i></i><i></i><p>zhol.live</p></div>
       <div id="{sid}-view">
@@ -272,11 +280,14 @@ def site_scene(sid, dur, o):
     #{sid}-bar i {{ width: 14px; height: 14px; border-radius: 50%; background: #d8cfbe; }}
     #{sid}-bar p {{ margin: 0 auto; transform: translateX(-34px); padding: 5px 30px; border-radius: 999px; background: #fbf9f3; font-size: 20px; font-weight: 700; color: #6b5f55; }}
     #{sid}-view {{ position: relative; width: 1460px; height: 913px; overflow: hidden; }}
-    #{sid}-view .shot {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; object-fit: cover; object-position: top; }}
+    #{sid}-view .shot {{ position: absolute; left: 0; top: 0; width: 1460px; height: 913px; overflow: hidden; }}
+    #{sid}-view .shot img {{ display: block; width: 1460px; height: 913px; object-fit: cover; object-position: top; }}
     .schip {{ position: absolute; left: 140px; top: 46px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px; background: {RED};
       color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 14px 30px -16px rgba(60, 20, 10, .5); }}"""
     script = [whip_in(f"#{sid}-win", 1, 0)]
-    for k, _, a, d, _ in shots:
+    for k, _, a, d, _, zoom in shots:
+        if zoom:
+            script.append(f'    tl.fromTo("#{sid}-{k}-img", {{ scale: 1 }}, {{ scale: {zoom[0]}, duration: {d - 0.6:.1f}, ease: "sine.inOut", transformOrigin: "{zoom[1]}" }}, {a + 0.4:.2f});')
         if a > 0:
             script.append(f'    tl.fromTo("#{sid}-{k}", {{ opacity: 0, filter: "blur(8px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }}, {a});')
         script.append(f'    tl.fromTo("#{sid}-chip-{k}", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {a + 0.15:.2f});')

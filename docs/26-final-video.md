@@ -52,17 +52,15 @@ zhol.live». Отдельного слайда команды нет («прос
 > что-то делается, что-то работает» (владелец, 29 ноября 2026)
 
 **Коротко.** Концепт не объясняем заново — его объясняет колода. Видео: живая проблема (Сицилия) → почему Европа
-(размером с США или Китай, но десятки стран) → что **уже работает** на сайте, на живых примерах → дальше **сеть и
-WhatsApp**. В кадре только Алихан, в начале и в конце. Около 150 слов — минута в бодром темпе; если не укладываетесь — убрать «Not somewhere far away» и «it reads the operators’ own pages».
+(размером с США или Китай, но десятки стран) → что **уже работает** на сайте, функция за функцией (с 1 декабря сеть
+и WhatsApp из видео убраны — это колода). В кадре только Алихан, в начале и в конце. Около 150 слов — минута в бодром темпе; если не укладываетесь — убрать «Not somewhere far away» и «for the next eight weeks».
 
 | Часть | Говорит Алихан | Что будет на экране (делаем позже) |
 |---|---|---|
 | Сицилия, ~9 с | «When I was in Sicily, in *[город]*, there was no water. Not somewhere far away: on an island millions of tourists visit.» | Алихан в кадре |
 | ~~(по желанию)~~ убрано 1 декабря, чтобы уложить объяснение про Европу в минуту | «In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”» | Цитата карточкой с источником: Il Post, 21 Oct 2026 |
 | Европа, ~12 с | «Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own.» (владелец, 1 декабря: «нужно сделать justification… там все unified… same government… они одна страна… а в Европе нужно… помогать») | США, Китай и Европа в одном масштабе по Natural Earth: США и Китай одним цветом, Европа — десятками |
-| Что уже работает, ~12 с | «So we built zhol, and it already works: today it shows a general strike in Italy this Friday, reads the operators’ own pages, and lets drivers report what they see.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
-| Сеть и WhatsApp, ~14 с | «Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
-| Сеть растёт, ~4 с | «Every carrier who joins makes the warnings earlier for everyone.» | Карта: от одного офиса сообщения расходятся ко всё большему числу офисов |
+| Сайт, ~30 с (владелец, 1 декабря: «we want to focus like now on the website… what's the other features of the website… make it that way») | «So we built zhol, and it already works. It shows every ban, closure and strike for the next eight weeks, and how likely it is: a general strike in Italy this Friday. Pick your route, and you see only what touches it. Each event comes with its cost for a truck and the best plan to avoid it. Your own lanes get a risk report: what deciding in time would save. And drivers tell the radar what they see, in their own words.» | Только zhol.live: главная → радар → забастовка (76%, календарь министерства) → маршрут → Фрежюс с ценой и планом (крупно) → отчёт о риске → «In your own words» |
 | Конец, ~7 с | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads.» (владелец, 1 декабря: «в конце… я говорю, me and my team»; «Zhol means road» убрано: «Joel Roads довольно странно») | Алихан в кадре, подписи с тремя именами, zhol.live |
 
 **Конец — без просьбы и без конкретики** (владелец, 29 ноября: «в лоб… give me like a place…»; затем «Просто не
@@ -91,16 +89,14 @@ see you on stage» — это дают личная история с Сицил
   связываем; связь с перевозками даёт строка про Витторию (источник есть на сайте, страница story).
 - **Европа:** континент ≈ 10 млн км², США 9,8, Китай 9,6 — «the size of the US or China» верно; Австралию не называем.
 
-**Видеоряд версии 3 собран (1 декабря 2026; владелец: «можешь уже апдейтать этот [видео]ряд… вот это все нужно
+**Видеоряд версии 4 — сайт (1 декабря 2026). Версия 3 собрана (1 декабря 2026; владелец: «можешь уже апдейтать этот [видео]ряд… вот это все нужно
 скидывать»).** `design/final-video/hf/` (`python3 build.py`, затем render HyperFrames), 60 с:
 
 | Время | Сцена | Что на экране |
 |---|---|---|
 | 0–8,6 | open | Алихан в кадре: Сицилия (пока карточка «FILM THIS») |
 | 8,6–21,2 | sizes | Европа одним цветом рядом с США и Китаем в одном масштабе (Natural Earth, равновеликая проекция; ≈ 9,4 / 9,4 / 9,0 млн км² суши, Европа до Урала); под США и Китаем «one country · one set of rules», затем Европа рассыпается на страны своими цветами — «dozens of countries · dozens of rules» (`design/final-video/build_sizes.py`) |
-| 21,2–33 | site | Пять настоящих экранов zhol.live от 1 декабря: радар → всеобщая забастовка в пятницу 4 декабря (76%, календарь министерства) → Фрежюс «Official page, read by the agent» → «In your own words» с напечатанным отчётом водителя (не отправлен) |
-| 33–47,6 | brenner | Карта Верона — Мюнхен: Бреннер «between Italy and Austria», очередь, WhatsApp водителя, «A second office confirms it», офисы вдоль трассы загораются зелёным |
-| 47,6–51,6 | offices | Офисы по всем нашим маршрутам загораются от Бреннера по Европе |
+| 21,2–51,6 | site | Девять настоящих экранов zhol.live от 1 декабря: главная → радар «every ban, closure and strike · 8 weeks» → всеобщая забастовка в пятницу 4 декабря (76%, календарь министерства) → маршрут «Catania – München via Messina and Brenner» → Фрежюс с ценой и лучшим планом (медленный крупный план) → отчёт о риске «The next four weeks on your lanes» → «€9,338… by deciding in time» (оценка на типичных рейсах) → «In your own words» с напечатанным отчётом водителя (не отправлен) |
 | 51,6–58,6 | close | Алихан в кадре, плашка «Alikhan · Inkara · Tomiris · Oyu team · Bocconi University, Milan» |
 | 58,6–60 | end | zhol и zhol.live |
 

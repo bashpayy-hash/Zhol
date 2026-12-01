@@ -7,7 +7,8 @@
     #site-bar i { width: 14px; height: 14px; border-radius: 50%; background: #d8cfbe; }
     #site-bar p { margin: 0 auto; transform: translateX(-34px); padding: 5px 30px; border-radius: 999px; background: #fbf9f3; font-size: 20px; font-weight: 700; color: #6b5f55; }
     #site-view { position: relative; width: 1460px; height: 913px; overflow: hidden; }
-    #site-view .shot { position: absolute; left: 0; top: 0; width: 1460px; height: 913px; object-fit: cover; object-position: top; }
+    #site-view .shot { position: absolute; left: 0; top: 0; width: 1460px; height: 913px; overflow: hidden; }
+    #site-view .shot img { display: block; width: 1460px; height: 913px; object-fit: cover; object-position: top; }
     .schip { position: absolute; left: 140px; top: 46px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px; background: #b3402c;
       color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 14px 30px -16px rgba(60, 20, 10, .5); }
   </style>
@@ -15,18 +16,26 @@
     <div id="site-win">
       <div id="site-bar" data-layout-ignore><i></i><i></i><i></i><p>zhol.live</p></div>
       <div id="site-view">
-        <img id="site-a" class="clip shot" data-start="0" data-duration="3.1" src="assets/site3-a-radar.jpg" alt="">
-        <img id="site-b" class="clip shot" data-start="3.1" data-duration="1.9" src="assets/site3-b-list.jpg" alt="">
-        <img id="site-c" class="clip shot" data-start="5.0" data-duration="2.0" src="assets/site3-c-strike.jpg" alt="">
-        <img id="site-d" class="clip shot" data-start="7.0" data-duration="2.0" src="assets/site3-d-frejus.jpg" alt="">
-        <img id="site-e" class="clip shot" data-start="9.0" data-duration="2.8" src="assets/site3-e-report.jpg" alt="">
+        <div id="site-a" class="clip shot" data-start="0" data-duration="3.1"><img id="site-a-img" src="assets/site4-home.jpg" alt=""></div>
+        <div id="site-b" class="clip shot" data-start="3.1" data-duration="2.5"><img id="site-b-img" src="assets/site3-a-radar.jpg" alt=""></div>
+        <div id="site-c" class="clip shot" data-start="5.6" data-duration="2.8"><img id="site-c-img" src="assets/site3-b-list.jpg" alt=""></div>
+        <div id="site-d" class="clip shot" data-start="8.4" data-duration="3.2"><img id="site-d-img" src="assets/site3-c-strike.jpg" alt=""></div>
+        <div id="site-e" class="clip shot" data-start="11.6" data-duration="3.7"><img id="site-e-img" src="assets/site4-route.jpg" alt=""></div>
+        <div id="site-f" class="clip shot" data-start="15.3" data-duration="5.9"><img id="site-f-img" src="assets/site3-d-frejus.jpg" alt=""></div>
+        <div id="site-g" class="clip shot" data-start="21.2" data-duration="2.2"><img id="site-g-img" src="assets/site4-risk.jpg" alt=""></div>
+        <div id="site-h" class="clip shot" data-start="23.4" data-duration="2.6"><img id="site-h-img" src="assets/site4-risk2.jpg" alt=""></div>
+        <div id="site-i" class="clip shot" data-start="26.0" data-duration="4.4"><img id="site-i-img" src="assets/site3-e-report.jpg" alt=""></div>
       </div>
     </div>
-    <p id="site-chip-a" class="clip schip" data-start="0" data-duration="3.1">zhol.live/radar · live today</p>
-    <p id="site-chip-b" class="clip schip" data-start="3.1" data-duration="1.9">General strike in Italy · Friday</p>
-    <p id="site-chip-c" class="clip schip" data-start="5.0" data-duration="2.0">From the ministry's strike calendar</p>
-    <p id="site-chip-d" class="clip schip" data-start="7.0" data-duration="2.0">Read from the operator's own page</p>
-    <p id="site-chip-e" class="clip schip" data-start="9.0" data-duration="2.8">Drivers report in their own words</p>
+    <p id="site-chip-a" class="clip schip" data-start="0" data-duration="3.1">zhol.live · live today</p>
+    <p id="site-chip-b" class="clip schip" data-start="3.1" data-duration="2.5">Every ban, closure and strike · 8 weeks</p>
+    <p id="site-chip-c" class="clip schip" data-start="5.6" data-duration="2.8">General strike in Italy · Friday · 76%</p>
+    <p id="site-chip-d" class="clip schip" data-start="8.4" data-duration="3.2">From the ministry's strike calendar</p>
+    <p id="site-chip-e" class="clip schip" data-start="11.6" data-duration="3.7">Your route only</p>
+    <p id="site-chip-f" class="clip schip" data-start="15.3" data-duration="5.9">What it costs, and the best plan</p>
+    <p id="site-chip-g" class="clip schip" data-start="21.2" data-duration="2.2">A risk report for your lanes</p>
+    <p id="site-chip-h" class="clip schip" data-start="23.4" data-duration="2.6">What deciding in time would save</p>
+    <p id="site-chip-i" class="clip schip" data-start="26.0" data-duration="4.4">Drivers report in their own words</p>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -34,14 +43,24 @@
     tl.fromTo("#site-chip-a", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);
     tl.fromTo("#site-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 3.1);
     tl.fromTo("#site-chip-b", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 3.25);
-    tl.fromTo("#site-c", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 5.0);
-    tl.fromTo("#site-chip-c", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 5.15);
-    tl.fromTo("#site-d", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 7.0);
-    tl.fromTo("#site-chip-d", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 7.15);
-    tl.fromTo("#site-e", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 9.0);
-    tl.fromTo("#site-chip-e", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 9.15);
-    tl.fromTo("#site-view", { scale: 1 }, { scale: 1.05, duration: 11.4, ease: "power2.inOut", transformOrigin: "40% 30%" }, 0.2);
-    tl.to("#site-win", { xPercent: -6, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 11.40);
+    tl.fromTo("#site-c", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 5.6);
+    tl.fromTo("#site-chip-c", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 5.75);
+    tl.fromTo("#site-d", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 8.4);
+    tl.fromTo("#site-chip-d", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 8.55);
+    tl.fromTo("#site-e", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 11.6);
+    tl.fromTo("#site-chip-e", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 11.75);
+    tl.fromTo("#site-f-img", { scale: 1 }, { scale: 1.32, duration: 5.3, ease: "sine.inOut", transformOrigin: "55% 30%" }, 15.70);
+    tl.fromTo("#site-f", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 15.3);
+    tl.fromTo("#site-chip-f", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 15.45);
+    tl.fromTo("#site-g", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 21.2);
+    tl.fromTo("#site-chip-g", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 21.35);
+    tl.fromTo("#site-h-img", { scale: 1 }, { scale: 1.15, duration: 2.0, ease: "sine.inOut", transformOrigin: "40% 20%" }, 23.80);
+    tl.fromTo("#site-h", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 23.4);
+    tl.fromTo("#site-chip-h", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 23.55);
+    tl.fromTo("#site-i", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 26.0);
+    tl.fromTo("#site-chip-i", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 26.15);
+    tl.fromTo("#site-view", { scale: 1 }, { scale: 1.05, duration: 30.0, ease: "power2.inOut", transformOrigin: "40% 30%" }, 0.2);
+    tl.to("#site-win", { xPercent: -6, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 30.00);
     window.__timelines["site"] = tl;
   </script>
 </template>

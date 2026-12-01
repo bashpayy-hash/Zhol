@@ -7,17 +7,29 @@ When I was in Sicily, there was no water. Not somewhere far away: on an island m
 Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own.
 
 3
-00:00:21,400 --> 00:00:32,800
-So we built zhol, and it already works: today it shows a general strike in Italy this Friday, reads the operators’ own pages, and lets drivers report what they see.
+00:00:21,400 --> 00:00:24,200
+So we built zhol, and it already works.
 
 4
-00:00:33,200 --> 00:00:47,400
-Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.
+00:00:24,400 --> 00:00:32,700
+It shows every ban, closure and strike for the next eight weeks, and how likely it is: a general strike in Italy this Friday.
 
 5
-00:00:47,700 --> 00:00:51,400
-Every carrier who joins makes the warnings earlier for everyone.
+00:00:32,900 --> 00:00:36,600
+Pick your route, and you see only what touches it.
 
 6
+00:00:36,700 --> 00:00:42,300
+Each event comes with its cost for a truck and the best plan to avoid it.
+
+7
+00:00:42,500 --> 00:00:47,100
+Your own lanes get a risk report: what deciding in time would save.
+
+8
+00:00:47,300 --> 00:00:51,400
+And drivers tell the radar what they see, in their own words.
+
+9
 00:00:51,800 --> 00:00:58,400
 I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads.
