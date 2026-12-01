@@ -188,7 +188,7 @@ def face(sid, dur, o):
     script = f"""    tl.fromTo("#{sid}-cam", {{ scale: 1 }}, {{ scale: 1.04, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);"""
     if o.get("team"):
         body += f"""
-    <div id="{sid}-lt"><p id="{sid}-lt-k">Oyu team · Bocconi University, Milan</p><p id="{sid}-lt-n">Alikhan · Inkara · Tomiris</p><i id="{sid}-lt-line"></i></div>"""
+    <div id="{sid}-lt"><p id="{sid}-lt-k">Oyu team · Bocconi University, Milan</p><p id="{sid}-lt-n">Alikhan · Inkara · Tomiris</p></div>"""
         style += f"""
     #{sid}-lt {{ position: absolute; left: 96px; bottom: 210px; z-index: 10; padding: 18px 26px 20px; border-radius: 22px; background: rgba(246, 243, 234, .94);
       box-shadow: 0 24px 50px -24px rgba(20, 12, 8, .55); }}
@@ -198,7 +198,6 @@ def face(sid, dur, o):
         script += f"""
     tl.fromTo("#{sid}-cam", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 0);
     tl.fromTo("#{sid}-lt", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }}, 0.8);
-    tl.fromTo("#{sid}-lt-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.9, ease: "power2.inOut" }}, 1.2);
     tl.to("#{sid}-lt", {{ y: -12, opacity: 0, duration: 0.6, ease: "power2.inOut" }}, 5.6);
     tl.to("#{sid}-cam", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {dur - 0.5:.2f});"""
     if o.get("name"):
@@ -1066,7 +1065,6 @@ def end_scene(sid, dur, o):
     """The last second and a half: the logo and the site on paper."""
     g_html, g_css = deck_grain(sid, 0.95)
     body = f"""    <div id="{sid}-glow"></div>
-    <div id="{sid}-shine"></div>
 {g_html}
     <div id="{sid}-card" class="clip" data-start="0" data-duration="{dur}">
       <img id="{sid}-logo" src="assets/zhol-logo.png" alt="zhol">
@@ -1081,7 +1079,7 @@ def end_scene(sid, dur, o):
     #{sid}-logo {{ height: 190px; width: auto; }}
     #{sid}-url {{ margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -0.03em; color: {INK}; }}"""
     script = f"""    tl.fromTo("#{sid}-glow", {{ opacity: 0, scale: 0.9 }}, {{ opacity: 1, scale: 1, duration: {dur:.1f}, ease: "sine.out" }}, 0.0);
-    tl.fromTo("#{sid}-shine", {{ x: 0 }}, {{ x: 2600, duration: 1.6, ease: "power2.inOut" }}, 0.35);
+
     tl.fromTo("#{sid}-logo", {{ scale: 0.94 }}, {{ scale: 1, duration: {dur:.1f}, ease: "power2.out" }}, 0.0);
     tl.fromTo("#{sid}-logo", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, 0.0);
     tl.fromTo("#{sid}-url", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, 0.25);"""
@@ -1177,7 +1175,7 @@ def fx_layer(sid):
     cuts = [st for sc, st, d, kind, o in SCENES[1:]]
     dark = [(st + 0.3, st + d - 0.3) for sc, st, d, kind, o in SCENES if kind in ("sizes", "world")]
     body, script = [], []
-    for k, t in enumerate(cuts):
+    for k, t in enumerate([]):   # the warm leaks at the cuts are gone (owner, 1 Dec 2026: «блики… довольно странные»)
         a = max(0.0, t - 0.75)
         body.append(f'    <div id="{sid}-l{k}" class="clip leak" data-start="{a:.2f}" data-duration="1.7"></div>')
         script.append(f'    tl.fromTo("#{sid}-l{k}", {{ x: -900, opacity: 0 }}, {{ x: 900, duration: 1.7, ease: "sine.inOut" }}, {a:.2f});')
@@ -1227,7 +1225,7 @@ def sounds():
     st, d, o = at["world"]
     cues.append(("whoosh-short", st + 2.4, 0.3))
     st, d, o = at["end"]
-    cues.append(("sting", st - 0.05, 0.75))
+    cues.append(("sting", st - 0.05, 0.32))
     lens = {"click": 0.035, "pop": 0.12, "whoosh": 0.9, "whoosh-short": 0.55, "typing": 2.3, "ding": 0.6, "sting": 2.6}
     for k, (name, t, v) in enumerate(cues):
         dur = min(lens[name], TOTAL - t)

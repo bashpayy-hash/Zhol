@@ -16,14 +16,13 @@
   </style>
   <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
     <div id="close-cam"><video id="close-v" class="clip" data-start="0" data-duration="9.3" src="assets/face-close.mp4" playsinline data-has-audio="true"></video></div>
-    <div id="close-lt"><p id="close-lt-k">Oyu team · Bocconi University, Milan</p><p id="close-lt-n">Alikhan · Inkara · Tomiris</p><i id="close-lt-line"></i></div>
+    <div id="close-lt"><p id="close-lt-k">Oyu team · Bocconi University, Milan</p><p id="close-lt-n">Alikhan · Inkara · Tomiris</p></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#close-cam", { scale: 1 }, { scale: 1.04, duration: 9.3, ease: "sine.inOut" }, 0);
     tl.fromTo("#close-cam", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
     tl.fromTo("#close-lt", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.8);
-    tl.fromTo("#close-lt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 1.2);
     tl.to("#close-lt", { y: -12, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 5.6);
     tl.to("#close-cam", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 8.80);
     window.__timelines["close"] = tl;

@@ -76,15 +76,15 @@ def ding():
 
 
 def sting():
+    """restrained (owner, 1 Dec 2026: «в конце звук сделай более сдержанным»): two low notes, soft attack, no shimmer"""
     tt = t(2.6)
     x = np.zeros_like(tt)
-    for k, f in enumerate([293.66, 369.99, 440.0, 587.33]):           # D, F#, A, D: warm and open
-        off = int(0.085 * k * SR)
+    for k, f in enumerate([220.0, 329.63]):                            # A and E, low and calm
+        off = int(0.12 * k * SR)
         u = tt[: len(tt) - off]
-        tone = sum(a * np.sin(2 * math.pi * f * m * u) for m, a in [(1, 1.0), (2, 0.35), (3, 0.12), (4.01, 0.06)])
-        x[off:] += tone * (1 - np.exp(-u / 0.012)) * np.exp(-u / 0.9)
-    shimmer = lowpass(rng.standard_normal(len(tt)), 5000) * np.exp(-tt / 0.5) * 0.04
-    return x + shimmer
+        tone = sum(a * np.sin(2 * math.pi * f * m * u) for m, a in [(1, 1.0), (2, 0.18)])
+        x[off:] += tone * (1 - np.exp(-u / 0.06)) * np.exp(-u / 0.7)
+    return x
 
 
 if __name__ == "__main__":
