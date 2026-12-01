@@ -836,7 +836,7 @@ def brenner_scene(sid, dur, o):
     qx0, qy0 = P(11.5056, 47.0024)
     qx1, qy1 = P(11.3548, 46.4983)
     queue = "\n".join(f'        <circle class="q" cx="{qx0 + (qx1 - qx0) * t:.2f}" cy="{qy0 + (qy1 - qy0) * t:.2f}" r="1.35"/>' for t in [0.05 + 0.055 * k for k in range(8)])
-    labels = [("ITALY", 10.3, 45.95), ("AUSTRIA", 13.35, 47.8), ("GERMANY", 10.6, 48.05), ("SWITZERLAND", 8.9, 46.75)]
+    labels = [("ITALY", 10.3, 45.95), ("AUSTRIA", 13.35, 47.8), ("GERMANY", 10.6, 48.05)] + ([] if o.get("fast") else [("SWITZERLAND", 8.9, 46.75)])
     ctext = "\n".join(f'      <p class="cty" style="left:{px(lo, la)[0]:.0f}px; top:{px(lo, la)[1]:.0f}px">{t}</p>' for t, lo, la in labels)
     body = f"""    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
       <svg id="{sid}-svg" width="1920" height="1080" viewBox="{vx} {vy} {vw:.2f} {vh}" xmlns="http://www.w3.org/2000/svg">
@@ -853,7 +853,7 @@ def brenner_scene(sid, dur, o):
 {ctext}
 {chr(10).join(pins)}
       <div id="{sid}-pass" style="left:{bx:.0f}px; top:{by:.0f}px"><b></b><p class="n">Brenner Pass</p><p class="s">between Italy and Austria</p></div>
-      <div id="{sid}-msg" style="left:{bx + 400:.0f}px; top:{by - 70:.0f}px"><p class="h">Driver · WhatsApp · 06:52</p><p class="t">Queue at the Brenner, about 4 km southbound. Trucks stopped.</p></div>
+      <div id="{sid}-msg" style="left:{bx + 400:.0f}px; top:{by - 70:.0f}px"><p class="h">Driver · WhatsApp · 06:52</p><p class="t">Queue at the Brenner, about 4&nbsp;km southbound. Trucks stopped.</p></div>
       <div id="{sid}-ok" style="left:{blx - 600:.0f}px; top:{bly - 70:.0f}px"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="{SAGE}"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p>A second office confirms it</p></div>
     </div>"""
     style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
@@ -873,7 +873,7 @@ def brenner_scene(sid, dur, o):
     #{sid}-msg {{ position: absolute; width: 560px; padding: 20px 26px 22px; border-radius: 6px 26px 26px 26px; background: #fffdf8; box-shadow: 0 20px 40px -20px rgba(60, 40, 20, .5); transform-origin: left bottom; }}
     #{sid}-msg p {{ margin: 0; }}
     #{sid}-msg .h {{ font-size: 22px; font-weight: 700; color: {SAGE}; }}
-    #{sid}-msg .t {{ margin-top: 6px !important; font-size: 32px; line-height: 1.28; font-weight: 600; color: {INK}; }}
+    #{sid}-msg .t {{ margin-top: 6px !important; font-size: 32px; line-height: 1.28; font-weight: 600; color: {INK}; text-wrap: balance; }}
     #{sid}-ok {{ position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 999px; background: #fffdf8; box-shadow: 0 16px 34px -18px rgba(60, 40, 20, .5); }}
     #{sid}-ok p {{ margin: 0; font-size: 30px; font-weight: 700; color: {INK}; }}"""
     if o.get("chip"):
