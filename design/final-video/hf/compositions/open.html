@@ -10,13 +10,13 @@
     #open-card .s { margin-top: 22px; font-size: 32px; color: #7a6c62; }
   </style>
   <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
-    <div id="open-cam" class="clip" data-start="0" data-duration="7">
+    <div id="open-cam" class="clip" data-start="0" data-duration="8.5">
       <div id="open-card"><p class="k">FILM THIS · YOUR CLIP GOES HERE</p><p class="t">Alikhan, on camera in the office: Sicily</p><p class="s">Face lit by the window, phone at eye level, landscape, 1080p.</p></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#open-cam", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.inOut" }, 3.50);
+    tl.fromTo("#open-cam", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.inOut" }, 4.25);
     window.__timelines["open"] = tl;
   </script>
 </template>

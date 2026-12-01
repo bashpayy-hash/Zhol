@@ -1,35 +1,27 @@
 1
-00:00:00,400 --> 00:00:06,800
-When I was in Sicily, there was no water. [one line: what you saw]
+00:00:00,300 --> 00:00:08,300
+When I was in Sicily, there was no water. Not somewhere far away: on an island millions of tourists visit.
 
 2
-00:00:07,200 --> 00:00:14,800
-Europe is the size of the US or China, but split into dozens of countries with their own rules and strikes.
+00:00:08,600 --> 00:00:14,300
+In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”
 
 3
-00:00:15,200 --> 00:00:19,800
-So my team and I built a radar that sees it coming. It is already live.
+00:00:14,600 --> 00:00:21,300
+Europe is the size of the US or China, but split into dozens of countries, each with its own rules and strikes.
 
 4
-00:00:20,100 --> 00:00:21,900
-Here is what’s next.
+00:00:21,600 --> 00:00:33,800
+So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and drivers and dispatchers can report what they see, in their own words.
 
 5
-00:00:22,200 --> 00:00:28,800
-This winter, I go office by office along the Brenner and Fréjus roads, next to the people who plan the trucks.
+00:00:34,100 --> 00:00:47,300
+Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.
 
 6
-00:00:29,200 --> 00:00:34,800
-By spring, their first warning arrives as one WhatsApp: what is coming, what it costs, and what to do.
+00:00:47,600 --> 00:00:51,300
+Every carrier who joins makes the warnings earlier for everyone.
 
 7
-00:00:35,200 --> 00:00:40,800
-Then Austria, Germany and the rest of Europe, by road, rail and sea.
-
-8
-00:00:41,200 --> 00:00:46,800
-One day, checking zhol before a shipment should feel as normal as checking the weather before a trip.
-
-9
-00:00:47,300 --> 00:00:56,800
-I’m Alikhan, from Kazakhstan, and zhol means road. Give us the stage on the seventeenth, and I’ll show you what’s coming next week.
+00:00:51,600 --> 00:00:58,400
+We are Alikhan, Inkara and Tomiris. Zhol means road, and we look forward to making a difference on Europe’s roads.

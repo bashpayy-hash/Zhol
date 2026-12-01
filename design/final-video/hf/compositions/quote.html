@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
+    #quote-stage { position: absolute; inset: 0; padding: 250px 170px 0; }
+    #quote-stage p { margin: 0; }
+    #quote-k { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #b3402c; color: #fff; font-size: 32px; font-weight: 700; }
+    #quote-q { margin-top: 48px !important; font-size: 124px; line-height: 1.04; font-weight: 900; letter-spacing: -0.04em; color: #2b211c; max-width: 1500px; }
+    #quote-q .w { display: inline-block; }
+    #quote-src { margin-top: 40px !important; font-size: 34px; color: #7a6c62; }
+  </style>
+  <div id="root" data-composition-id="quote" data-width="1920" data-height="1080">
+    <div id="quote-stage" class="clip" data-start="0" data-duration="6">
+      <p id="quote-k">Vittoria market, Sicily · October 2026 · a five-day blockade</p>
+      <p id="quote-q"><span class="w">“Since</span> <span class="w">Friday,</span> <span class="w">not</span> <span class="w">a</span> <span class="w">single</span> <span class="w">crate.”</span> </p>
+      <p id="quote-src">A trader at the market, to Il Post, 21 October 2026</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#quote-k", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.1);
+    tl.fromTo("#quote-q .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out", stagger: 0.12 }, 2.6);
+    tl.fromTo("#quote-src", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 3.6);
+    tl.to("#quote-stage", { xPercent: -100, duration: 0.24, ease: "power3.in" }, 5.76);
+    window.__timelines["quote"] = tl;
+  </script>
+</template>

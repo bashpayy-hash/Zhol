@@ -1,31 +1,20 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ea; font-family: Inter, sans-serif; }
-    #end-cam { position: absolute; inset: 0; }
-    #end-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
-    #end-card { position: absolute; left: 96px; top: 86px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px;
-      padding: 40px 48px 34px; border-radius: 32px; background: rgba(246, 243, 234, .92); }
-    #end-logo { height: 132px; width: auto; }
-    #end-fx { display: flex; gap: 14px; }
-    #end-fx span { padding: 10px 22px; border-radius: 999px; font-size: 30px; font-weight: 700; color: #fff; }
-    #end-fx .r { background: #b3402c; } #end-fx .e { background: #3a2b25; } #end-fx .g { background: #2f6b4a; }
-    #end-url { margin: 0; font-size: 64px; font-weight: 700; letter-spacing: -0.03em; color: #2b211c; }
+    #end-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+    #end-logo { height: 190px; width: auto; }
+    #end-url { margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -0.03em; color: #2b211c; }
   </style>
   <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
-    <div id="end-cam"><img id="end-bg" class="clip" data-start="0" data-duration="3" src="assets/close-vineyard.jpg" alt=""></div>
-    <div id="end-card">
+    <div id="end-card" class="clip" data-start="0" data-duration="1.5">
       <img id="end-logo" src="assets/zhol-logo.png" alt="zhol">
-      <div id="end-fx"><span class="r">Estimates the risk</span><span class="e">Warns in advance</span><span class="g">Updates in real time</span></div>
       <p id="end-url">zhol.live</p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#end-cam", { xPercent: 12, filter: "blur(16px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0);
-    tl.fromTo("#end-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.15);
-    tl.fromTo("#end-logo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.25);
-    tl.fromTo("#end-fx span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out", stagger: 0.1 }, 0.45);
-    tl.fromTo("#end-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.85);
+    tl.fromTo("#end-logo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.05);
+    tl.fromTo("#end-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.3);
     window.__timelines["end"] = tl;
   </script>
 </template>
