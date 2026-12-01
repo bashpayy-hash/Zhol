@@ -32,21 +32,21 @@ SCENES = [
     # the owner's own intro, filmed on 1 Dec 2026 (owner: «я сейчас тебе скину… начало, и тебе надо будет это начало
     # внести… вот такой вот будет introduction»)
     ("open", 0, 9.2, "face", {"clip": "face-open", "card": "Alikhan, on camera: the intro", "name": True}),
-    ("sizes", 9.2, 10.0, "sizes", {}),
+    ("sizes", 9.2, 9.6, "sizes", {}),
     # the website alive, element by element (owner, 1 Dec 2026: «не хватает динамики на сайте… чтобы… элементы там
-    # постепенно появлялись, то хотя бы… процентажи»); what it reads, the assistant, the network to come
-    ("site", 19.2, 29.8, "live", {"shots": [
-        ("home", 0.0, 2.0, "zhol.live · live today"),
-        ("radar", 2.0, 5.0, "What the radar reads"),
-        ("list", 7.0, 5.6, "Every ban, closure and strike · 8 weeks"),
-        ("route", 12.6, 2.2, "Your route only"),
-        ("frejus", 14.8, 3.8, "Its cost and the best plan"),
-        ("risk", 18.6, 3.8, "A risk report for your lanes"),
+    # постепенно появлялись, то хотя бы… процентажи»); what it reads, the assistant, the network to come. Fewer screens,
+    # longer on each (owner, 1 Dec 2026: «что-то слишком быстро получилось»)
+    ("site", 18.8, 30.0, "live", {"shots": [
+        ("radar", 0.0, 6.4, "What the radar reads"),
+        ("list", 6.4, 5.4, "Every ban, closure and strike, with its odds"),
+        ("route", 11.8, 2.2, "Your route only"),
+        ("frejus", 14.0, 4.8, "What it costs, and the best plan"),
+        ("risk", 18.8, 3.6, "A risk report for your lanes"),
         ("report", 22.4, 4.0, "Zholdas, our assistant"),
-        ("network", 26.4, 3.4, "Next · the network")]}),
+        ("network", 26.4, 3.6, "Next · the network")]}),
     # owner, 1 Dec 2026: «in the future… it's possible to expand… to all the world… make some illustrations about it»
-    ("world", 49.0, 2.8, "world", {}),
-    ("close", 51.8, 6.8, "face", {"clip": "face-close", "card": "Alikhan, on camera: the team", "team": True}),
+    ("world", 48.8, 3.2, "world", {}),
+    ("close", 52.0, 6.6, "face", {"clip": "face-close", "card": "Alikhan, on camera: the team", "team": True}),
     ("end", 58.6, 1.4, "end", {}),
 ]
 TOTAL = 60
@@ -56,15 +56,15 @@ CUES = [
     (0.05, 3.1, "This video is mainly going to be about the website"),
     (3.2, 6.3, "that I’ve spent countless hours to build,"),
     (6.4, 9.0, "and it’s kind of working, so here we go."),
-    (9.4, 19.0, "Europe is the size of the US or China. Each of them is one country, with one government. Europe is dozens of countries, each with its own rules."),
-    (19.4, 25.8, "zhol reads the news in four languages every 30 minutes, the operators’ own pages and the strike calendars."),
-    (26.0, 31.6, "It shows every ban, closure and strike for eight weeks, and how likely each is."),
-    (31.8, 37.6, "Pick your route: each road event comes with its cost and the best plan to avoid it."),
-    (37.8, 41.4, "Your lanes get a risk report: what deciding in time saves."),
-    (41.6, 45.4, "Zholdas, our assistant, reads what drivers report in their own words."),
-    (45.6, 48.8, "Next comes the network: offices warning each other."),
-    (49.2, 51.6, "Europe first. Later, the whole world."),
-    (52.0, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads."),
+    (9.4, 18.4, "Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules."),
+    (19.0, 25.4, "zhol reads the news in four languages every 30 minutes, and operators’ pages and strike calendars."),
+    (25.8, 30.6, "It shows every ban, closure and strike ahead, with its odds."),
+    (31.0, 37.4, "Pick your route, and see what each event costs and how to avoid it."),
+    (37.8, 41.0, "Your lanes get their own risk report."),
+    (41.4, 45.0, "Drivers tell Zholdas, our assistant, what they see."),
+    (45.4, 48.6, "Next comes the network: offices warning each other."),
+    (49.0, 51.8, "Europe first. Later, the whole world."),
+    (52.2, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference."),
 ]
 
 
@@ -386,11 +386,11 @@ def live_scene(sid, dur, o):
             t = L["type"]; x, y, w, h = t["box"]
             inner.append(f'<p id="{sid}-{shot}-t" class="typed" style="left:{x}px;top:{y}px;width:{w - 60}px;font-size:{t["size"]}px;'
                          f'font-weight:{t["weight"]};color:{t["color"]};line-height:{t["lh"]}"><span id="{sid}-{shot}-tt"></span><b class="caret"></b></p>')
-        views.append(f'        <div id="{sid}-{shot}" class="clip shot" data-start="{a}" data-duration="{d:.1f}">' + "".join(inner) + '</div>')
+        views.append(f'        <div id="{sid}-{shot}" class="clip shot" data-start="{a}" data-duration="{d + 0.8:.1f}">' + "".join(inner) + '</div>')
 
         # the motion of this screen
         if a > 0:
-            script.append(f'    tl.fromTo("#{sid}-{shot}", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }}, {a:.2f});')
+            script.append(f'    tl.fromTo("#{sid}-{shot}", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "sine.inOut" }}, {a:.2f});')
         t0 = a + (0.2 if a > 0 else 0.5)
         if L.get("backdrop"):
             script.append(f'    tl.fromTo("#{sid}-{shot}-dim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "power2.out" }}, {t0:.2f});')
@@ -399,14 +399,22 @@ def live_scene(sid, dur, o):
         for k, e in enumerate(lv0):
             at = t0 + k * step
             if e["anim"] == "pop":
-                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }}, {at:.2f});')
+                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }}, {at:.2f});')
             elif e["anim"] == "dialog":
-                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, y: 46, scale: 0.97 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }}, {at:.2f});')
+                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, y: 40, scale: 0.97 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }}, {at:.2f});')
             else:
-                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, {at:.2f});')
+                script.append(f'    tl.fromTo("#{sid}-{shot}-e{k}", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }}, {at:.2f});')
         t1 = t0 + len(lv0) * step + 0.25
         for k, e in enumerate(lv1):
-            script.append(f'    tl.fromTo("#{sid}-{shot}-e{100 + k}", {{ opacity: 0, y: 14, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }}, {t1 + k * 0.22:.2f});')
+            script.append(f'    tl.fromTo("#{sid}-{shot}-e{100 + k}", {{ opacity: 0, y: 14, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }}, {t1 + k * 0.3:.2f});')
+        def start_of(box):
+            """when the element that holds this box comes in (+ a beat), so a number never shows before its card"""
+            cx, cy = box[0] + box[2] / 2, box[1] + box[3] / 2
+            for j, e in enumerate(lv0):
+                x, y, w, h = e["box"]
+                if x <= cx <= x + w and y <= cy <= y + h:
+                    return t0 + j * step + 0.3
+            return t0 + 0.3
         tc = t0 + 0.3
         for k, c in enumerate(L["counts"]):
             m = re.match(r"^(\D*)([\d,\.]+)(\D*)$", c["text"])
@@ -416,16 +424,17 @@ def live_scene(sid, dur, o):
             target = float(num.replace(",", ""))
             comma = "true" if "," in num else "false"
             script.append(f'    (() => {{ const o = {{ v: 0 }}, n = document.querySelector("#{sid}-{shot}-n{k}"); '
-                          f'tl.fromTo(o, {{ v: 0 }}, {{ v: {target}, duration: 1.2, ease: "power2.out", onUpdate: () => {{ const r = Math.round(o.v); '
-                          f'n.textContent = "{pre}" + ({comma} ? r.toLocaleString("en-US") : String(r)) + "{suf}"; }} }}, {tc + 0.12 * k:.2f}); }})();')
+                          f'tl.fromTo(o, {{ v: 0 }}, {{ v: {target}, duration: 1.7, ease: "power2.out", onUpdate: () => {{ const r = Math.round(o.v); '
+                          f'n.textContent = "{pre}" + ({comma} ? r.toLocaleString("en-US") : String(r)) + "{suf}"; }} }}, {start_of(c["box"]):.2f}); }})();')
+            script.append(f'    tl.fromTo("#{sid}-{shot}-n{k}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.35, ease: "power2.out" }}, {start_of(c["box"]) - 0.1:.2f});')
         for k, b in enumerate(L["bars"]):
-            script.append(f'    tl.fromTo("#{sid}-{shot}-b{k}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 1.2, ease: "power2.out", transformOrigin: "0% 50%" }}, {tc + 0.12 * k:.2f});')
+            script.append(f'    tl.fromTo("#{sid}-{shot}-b{k}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 1.7, ease: "power2.out", transformOrigin: "0% 50%" }}, {start_of(b["box"]):.2f});')
         for k, _ in enumerate(L["marks"]):
-            script.append(f'    tl.fromTo("#{sid}-{shot}-m{k}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }}, {a + 1.5 + 0.45 * k:.2f});')
+            script.append(f'    tl.fromTo("#{sid}-{shot}-m{k}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.6, ease: "power2.inOut", transformOrigin: "0% 50%" }}, {a + 1.9 + 0.5 * k:.2f});')
         if L.get("type"):
             txt = L["type"]["text"].replace('"', '\\"')
             script.append(f'    (() => {{ const o = {{ v: 0 }}, n = document.querySelector("#{sid}-{shot}-tt"), s = "{txt}"; '
-                          f'tl.fromTo(o, {{ v: 0 }}, {{ v: s.length, duration: 1.9, ease: "none", onUpdate: () => {{ n.textContent = s.slice(0, Math.round(o.v)); }} }}, {a + 1.1:.2f}); }})();')
+                          f'tl.fromTo(o, {{ v: 0 }}, {{ v: s.length, duration: 2.2, ease: "none", onUpdate: () => {{ n.textContent = s.slice(0, Math.round(o.v)); }} }}, {a + 1.1:.2f}); }})();')
 
     # what the radar reads, as it is said (radar shot)
     ra = next(a for sh, a, d, _ in shots if sh == "radar")
@@ -433,10 +442,10 @@ def live_scene(sid, dur, o):
             ("Official strike, ban and dosing calendars", "twice a day"), ("Weather at the Alpine passes and the Messina ferries", "twice a day")]
     rhtml = "".join(f'<li id="{sid}-src{k}"><i></i><span>{t}</span><b>{f}</b></li>' for k, (t, f) in enumerate(rows))
     body.append(f'    <div id="{sid}-reads" class="clip" data-start="{ra}" data-duration="{next(d for sh, a, d, _ in shots if sh == "radar"):.1f}"><p>What the radar reads</p><ul>{rhtml}</ul></div>')
-    script.append(f'    tl.fromTo("#{sid}-reads", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, {ra + 0.6:.2f});')
-    for k, at in enumerate([0.9, 2.2, 3.0, 3.5]):
-        script.append(f'    tl.fromTo("#{sid}-src{k}", {{ opacity: 0, x: 24 }}, {{ opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }}, {ra + at:.2f});')
-    script.append(f'    tl.fromTo("#{sid}-reads li i", {{ scale: 1 }}, {{ scale: 1.35, duration: 0.6, ease: "sine.inOut", repeat: 7, yoyo: true }}, {ra + 1.0:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-reads", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }}, {ra + 1.2:.2f});')
+    for k, at in enumerate([1.6, 3.5, 4.4, 5.0]):
+        script.append(f'    tl.fromTo("#{sid}-src{k}", {{ opacity: 0, x: 24 }}, {{ opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }}, {ra + at:.2f});')
+    script.append(f'    tl.fromTo("#{sid}-reads li i", {{ scale: 1 }}, {{ scale: 1.3, duration: 0.8, ease: "sine.inOut", repeat: 5, yoyo: true }}, {ra + 1.6:.2f});')
 
     # the network to come: one report at the Brenner, a second office confirms, every office on the road knows
     na, nd = next((a, d) for sh, a, d, _ in shots if sh == "network")

@@ -11,37 +11,37 @@ that I’ve spent countless hours to build,
 and it’s kind of working, so here we go.
 
 4
-00:00:09,400 --> 00:00:19,000
-Europe is the size of the US or China. Each of them is one country, with one government. Europe is dozens of countries, each with its own rules.
+00:00:09,400 --> 00:00:18,400
+Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.
 
 5
-00:00:19,400 --> 00:00:25,800
-zhol reads the news in four languages every 30 minutes, the operators’ own pages and the strike calendars.
+00:00:19,000 --> 00:00:25,400
+zhol reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.
 
 6
-00:00:26,000 --> 00:00:31,600
-It shows every ban, closure and strike for eight weeks, and how likely each is.
+00:00:25,800 --> 00:00:30,600
+It shows every ban, closure and strike ahead, with its odds.
 
 7
-00:00:31,800 --> 00:00:37,600
-Pick your route: each road event comes with its cost and the best plan to avoid it.
+00:00:31,000 --> 00:00:37,400
+Pick your route, and see what each event costs and how to avoid it.
 
 8
-00:00:37,800 --> 00:00:41,400
-Your lanes get a risk report: what deciding in time saves.
+00:00:37,800 --> 00:00:41,000
+Your lanes get their own risk report.
 
 9
-00:00:41,600 --> 00:00:45,400
-Zholdas, our assistant, reads what drivers report in their own words.
+00:00:41,400 --> 00:00:45,000
+Drivers tell Zholdas, our assistant, what they see.
 
 10
-00:00:45,600 --> 00:00:48,800
+00:00:45,400 --> 00:00:48,600
 Next comes the network: offices warning each other.
 
 11
-00:00:49,200 --> 00:00:51,600
+00:00:49,000 --> 00:00:51,800
 Europe first. Later, the whole world.
 
 12
-00:00:52,000 --> 00:00:58,400
-I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads.
+00:00:52,200 --> 00:00:58,400
+I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.

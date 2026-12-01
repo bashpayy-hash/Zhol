@@ -55,18 +55,18 @@ zhol.live». Отдельного слайда команды нет («прос
 | Время, с | Сцена | Что говорит Алихан | Что на экране |
 |---|---|---|---|
 | 0–9,2 | интро (снято) | «This video is mainly going to be about the website that I've spent countless hours to build, and it's kind of working, so here we go.» | Алихан в кадре, плашка «Alikhan · zhol · Bocconi University, Milan» |
-| 9,2–19,2 | Европа | «Europe is the size of the US or China. Each of them is one country, with one government. Europe is dozens of countries, each with its own rules.» | США, Китай и Европа в одном масштабе на тёмной карте |
-| 19,2–26 | что читает радар | «zhol reads the news in four languages every 30 minutes, the operators’ own pages and the strike calendars.» | Главная, потом радар; карточка «What the radar reads» с частотой каждого источника |
-| 26–31,8 | радар | «It shows every ban, closure and strike for eight weeks, and how likely each is.» | Карточки событий выходят по очереди, проценты считаются, полосы заполняются |
-| 31,8–37,8 | маршрут, цена, план | «Pick your route: each road event comes with its cost and the best plan to avoid it.» | Маршрут Милан — Мюнхен через Бреннер; окно Фрежюса: 93% считается, строка с ценой и планом выделяется, множители 70% ×2 ×3 = 93% |
-| 37,8–41,6 | отчёт о риске | «Your lanes get a risk report: what deciding in time saves.» | €9 338 считается, плитки выходят |
-| 41,6–45,6 | помощник | «Zholdas, our assistant, reads what drivers report in their own words.» | /report: Жолдас, отчёт водителя печатается |
-| 45,6–49 | сеть (план) | «Next comes the network: offices warning each other.» | Верона — Мюнхен: отчёт у Бреннера, второй офис подтверждает, все офисы узнают |
-| 49–51,8 | весь мир (будущее) | «Europe first. Later, the whole world.» | Карта мира Natural Earth: Европа первой, линии от Милана на все континенты |
-| 51,8–58,6 | финал (снять) | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads.» | Алихан в кадре, плашка с тремя именами |
+| 9,2–18,8 | Европа | «Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.» | США, Китай и Европа в одном масштабе на тёмной карте |
+| 18,8–25,2 | что читает радар | «zhol reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.» | Обложка радара; карточка «What the radar reads» с частотой каждого источника |
+| 25,2–30,6 | радар | «It shows every ban, closure and strike ahead, with its odds.» | Карточки событий выходят по очереди, проценты считаются, полосы заполняются |
+| 30,6–37,6 | маршрут, цена, план | «Pick your route, and see what each event costs and how to avoid it.» | Маршрут Милан — Мюнхен через Бреннер; окно Фрежюса: 93% считается, строка с ценой и планом выделяется, множители 70% ×2 ×3 = 93% |
+| 37,6–41,2 | отчёт о риске | «Your lanes get their own risk report.» | €9 338 считается, плитки выходят |
+| 41,2–45,2 | помощник | «Drivers tell Zholdas, our assistant, what they see.» | /report: Жолдас, отчёт водителя печатается |
+| 45,2–48,8 | сеть (план) | «Next comes the network: offices warning each other.» | Верона — Мюнхен: отчёт у Бреннера, второй офис подтверждает, все офисы узнают |
+| 48,8–52 | весь мир (будущее) | «Europe first. Later, the whole world.» | Карта мира (Natural Earth, проекция Миллера): Европа первой, линии от Милана на все континенты |
+| 52–58,6 | финал (снять) | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference.» | Алихан в кадре, плашка с тремя именами |
 | 58,6–60 | конец | — | zhol и zhol.live |
 
-Около 158 слов. Сборка: `node design/final-video/capture_live.js design/final-video/hf/assets/live` (слои сайта),
+Около 134 слов, спокойный темп (владелец, 1 декабря: «слишком быстро получилось»). Сборка: `node design/final-video/capture_live.js design/final-video/hf/assets/live` (слои сайта),
 `python3 design/final-video/build_world.py <countries-50m.json> design/final-video/hf/assets/world.json`, затем
 `python3 build.py` и render HyperFrames в `design/final-video/hf/`. Интро — `hf/assets/face-open.mp4`, финал —
 `hf/assets/face-close.mp4` (пока карточка «FILM THIS»).

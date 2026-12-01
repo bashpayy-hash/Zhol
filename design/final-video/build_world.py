@@ -3,8 +3,9 @@ it's possible to expand… to all the world… make some illustrations about it�
 
     python3 design/final-video/build_world.py <world-atlas countries-50m.json> design/final-video/hf/assets/world.json
 
-Natural Earth 1:50m (world-atlas 2.0.2, public domain), the same data as the size comparison, in the Equal Earth
-projection. Each country carries a region: eu (Europe, Russia up to 60° E as in build_sizes.py), am, af, as, oc;
+Natural Earth 1:50m (world-atlas 2.0.2, public domain), the same data as the size comparison, in the cylindrical
+projection of Miller (owner, 1 Dec 2026: «карта… чуть сжата, нормально ее расправь»: the equal-area Equal Earth read as
+squeezed; Miller is the shape people know). Each country carries a region: eu (Europe, Russia up to 60° E as in build_sizes.py), am, af, as, oc;
 Antarctica is left out. The lanes are arcs from Milan to cities on every continent, Almaty among them (the team is from
 Kazakhstan). Nothing here is a claim about where zhol works today: the film says «Later, the whole world».
 """
@@ -24,19 +25,17 @@ MILAN = (9.2, 45.5)
 
 
 def ee(lon, lat):
-    lam, phi = math.radians(lon), math.radians(lat)
-    t = math.asin(math.sqrt(3) / 2 * math.sin(phi))
-    x = 2 * math.sqrt(3) * lam * math.cos(t) / (3 * (9 * A4 * t ** 8 + 7 * A3 * t ** 6 + 3 * A2 * t ** 2 + A1))
-    y = A4 * t ** 9 + A3 * t ** 7 + A2 * t ** 3 + A1 * t
-    return x, y
+    """Miller cylindrical: x = λ, y = 1.25 · ln tan(π/4 + 0.4 φ)."""
+    lat = max(-80.0, min(80.0, lat))
+    return math.radians(lon), 1.25 * math.log(math.tan(math.pi / 4 + 0.4 * math.radians(lat)))
 
 
 def main():
     geoms = decode(json.load(open(sys.argv[1])))
-    top, bottom = ee(0, 84)[1], ee(0, -56)[1]
-    s = min(1760 / (2 * ee(180, 0)[0]), 700 / (top - bottom))
+    top, bottom = ee(0, 78)[1], ee(0, -50)[1]
+    s = min(1760 / (2 * ee(180, 0)[0]), 690 / (top - bottom))
     X = lambda x: 960 + x * s
-    Y = lambda y: 95 + (top - y) * s
+    Y = lambda y: 80 + (top - y) * s
 
     def path(rings):
         out = []
@@ -73,9 +72,10 @@ def main():
     for name, polys in geoms.items():
         if name in ("Antarctica", "Fr. S. Antarctic Lands"):
             continue
-        if name == "Russia":   # Europe up to the Urals, the rest in Asia
-            west = [[clip(r, lon_cut(60, "max")) for r in p] for p in polys if min(q[0] for q in p[0]) < 60]
-            east = [[clip(r, lon_cut(60, "min")) for r in p] for p in polys if max(q[0] for q in p[0]) > 60 or min(q[0] for q in p[0]) < -100]
+        if name == "Russia":   # Europe up to the Urals, the rest in Asia; rings wrapped round the antimeridian left out
+            polys = [p for p in polys if max(q[0] for q in p[0]) - min(q[0] for q in p[0]) <= 300]
+            west = [[clip(r, lon_cut(60, "max")) for r in p[:1]] for p in polys if min(q[0] for q in p[0]) < 60]
+            east = [[clip(r, lon_cut(60, "min")) for r in p[:1]] for p in polys if max(q[0] for q in p[0]) > 60]
             countries.append({"name": "Russia (Europe)", "region": "eu", "d": path([r for p in west for r in p if len(r) > 2])})
             countries.append({"name": "Russia (Asia)", "region": "as", "d": path([r for p in east for r in p if len(r) > 2 and min(q[0] for q in r) > -100])})
             continue
