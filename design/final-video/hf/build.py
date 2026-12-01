@@ -21,6 +21,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GSAP = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>'
 PAPER, INK, RED, ESP, SAGE, MUTED = "#f6f3ea", "#2b211c", "#b3402c", "#3a2b25", "#2f6b4a", "#7a6c62"
 
+# a still paper grain over the coloured backgrounds (SVG noise: the same in every render)
+GRAIN = ("url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'>"
+         "<feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter>"
+         "<rect width='100%' height='100%' filter='url(%23n)'/></svg>\")")
+NIGHT, NIGHT2 = "#241b16", "#3b2c24"
+
 # id, start, duration, kind, options
 SCENES = [
     ("open", 0, 8.6, "face", {"clip": "face-open", "card": "Alikhan, on camera in the office: Sicily"}),
@@ -267,15 +273,29 @@ def site_scene(sid, dur, o):
     shots = [tuple(x) + ((None,) if len(x) == 5 else ()) for x in shots]
     imgs = "\n".join(f'        <div id="{sid}-{k}" class="clip shot" data-start="{a}" data-duration="{d:.1f}"><img id="{sid}-{k}-img" src="assets/{src}" alt=""></div>' for k, src, a, d, _, _ in shots)
     chips = "\n".join(f'    <p id="{sid}-chip-{k}" class="clip schip" data-start="{a}" data-duration="{d:.1f}">{t}</p>' for k, _, a, d, t, _ in shots)
-    body = f"""    <div id="{sid}-win">
+    blobs = "\n".join(f'      <div id="{sid}-b{i}" class="blob"></div>' for i in range(4))
+    body = f"""    <div id="{sid}-bg">
+{blobs}
+    </div>
+    <div id="{sid}-grain"></div>
+    <div id="{sid}-in"></div>
+    <div id="{sid}-win">
       <div id="{sid}-bar" data-layout-ignore><i></i><i></i><i></i><p>zhol.live</p></div>
       <div id="{sid}-view">
 {imgs}
       </div>
     </div>
 {chips}"""
-    style = f"""    #{sid}-win {{ position: absolute; left: 230px; top: 92px; width: 1460px; border-radius: 22px; overflow: hidden; background: #fbf9f3;
-      border: 2px solid #e2dbcc; box-shadow: 0 40px 80px -30px rgba(60, 40, 20, .35); }}
+    style = f"""    #{sid}-bg {{ position: absolute; inset: 0; background: #f2eadb; overflow: hidden; }}
+    .blob {{ position: absolute; width: 1250px; height: 1250px; border-radius: 50%; background: radial-gradient(circle closest-side, currentColor 0%, transparent 100%); }}
+    #{sid}-b0 {{ left: -420px; top: -520px; }}
+    #{sid}-b1 {{ right: -460px; bottom: -560px; }}
+    #{sid}-b2 {{ right: -380px; top: -600px; }}
+    #{sid}-b3 {{ left: -480px; bottom: -600px; }}
+    #{sid}-grain {{ position: absolute; inset: 0; background-image: {GRAIN}; opacity: .16; mix-blend-mode: multiply; }}
+    #{sid}-in {{ position: absolute; inset: 0; background: {NIGHT}; }}
+    #{sid}-win {{ position: absolute; left: 230px; top: 74px; width: 1460px; scale: 0.94; transform-origin: 50% 0%; border-radius: 22px; overflow: hidden;
+      background: #fbf9f3; border: 2px solid rgba(226, 219, 204, .9); box-shadow: 0 60px 120px -40px rgba(60, 35, 15, .45), 0 0 0 1px rgba(255, 255, 255, .5); }}
     #{sid}-bar {{ height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #f1ece1; border-bottom: 2px solid #e2dbcc; }}
     #{sid}-bar i {{ width: 14px; height: 14px; border-radius: 50%; background: #d8cfbe; }}
     #{sid}-bar p {{ margin: 0 auto; transform: translateX(-34px); padding: 5px 30px; border-radius: 999px; background: #fbf9f3; font-size: 20px; font-weight: 700; color: #6b5f55; }}
@@ -284,7 +304,18 @@ def site_scene(sid, dur, o):
     #{sid}-view .shot img {{ display: block; width: 1460px; height: 913px; object-fit: cover; object-position: top; }}
     .schip {{ position: absolute; left: 140px; top: 46px; z-index: 20; margin: 0; padding: 12px 26px; border-radius: 999px; background: {RED};
       color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 14px 30px -16px rgba(60, 20, 10, .5); }}"""
-    script = [whip_in(f"#{sid}-win", 1, 0)]
+    # the colours of each part: warm for the radar and the strike, sage and sky for the route, brick for the cost,
+    # green for what deciding in time saves, sky for the drivers
+    phases = [(0, ["#ecc68c", "#e9a083", "#f3d4b3", "#c8d9bc"]), (11.6, ["#a9caa7", "#b5d0d9", "#e8d2a2", "#cfe1c5"]),
+              (15.3, ["#e48b6e", "#f0c38a", "#f1b79d", "#f2d9bc"]), (21.2, ["#9ec8a1", "#c4e0bf", "#ead5a3", "#bfd8dc"]),
+              (26.0, ["#b2cdda", "#bcd5b7", "#ebd2a3", "#f0c5ad"])]
+    script = [f'    tl.set("#{sid}-b{i}", {{ color: "{c}" }}, 0);' for i, c in enumerate(phases[0][1])]
+    for t, cols in phases[1:]:
+        script += [f'    tl.to("#{sid}-b{i}", {{ color: "{c}", duration: 1.4, ease: "sine.inOut" }}, {t - 0.5:.1f});' for i, c in enumerate(cols)]
+    drift = [(220, 140), (-260, -120), (-200, 180), (240, -160)]
+    script += [f'    tl.fromTo("#{sid}-b{i}", {{ x: 0, y: 0, scale: 1 }}, {{ x: {dx}, y: {dy}, scale: {1.12 if i % 2 else 0.92}, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);' for i, (dx, dy) in enumerate(drift)]
+    script.append(f'    tl.fromTo("#{sid}-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.8, ease: "power2.inOut" }}, 0);')
+    script.append(whip_in(f"#{sid}-win", 1, 0.15))
     for k, _, a, d, _, zoom in shots:
         if zoom:
             script.append(f'    tl.fromTo("#{sid}-{k}-img", {{ scale: 1 }}, {{ scale: {zoom[0]}, duration: {d - 0.6:.1f}, ease: "sine.inOut", transformOrigin: "{zoom[1]}" }}, {a + 0.4:.2f});')
@@ -293,6 +324,7 @@ def site_scene(sid, dur, o):
         script.append(f'    tl.fromTo("#{sid}-chip-{k}", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {a + 0.15:.2f});')
     script.append(f'    tl.fromTo("#{sid}-view", {{ scale: 1 }}, {{ scale: 1.05, duration: {dur - 0.4:.1f}, ease: "power2.inOut", transformOrigin: "40% 30%" }}, 0.2);')
     script.append(whip_out(f"#{sid}-win", 1, dur - 0.2))
+    script.append(f'    tl.to("#{sid}-bg, #{sid}-grain", {{ opacity: 0, duration: 0.5, ease: "power2.in" }}, {dur - 0.5:.2f});')
     return scene_file(sid, body, style, "\n".join(script))
 
 
@@ -319,52 +351,77 @@ def quote_scene(sid, dur, o):
 
 
 def sizes_scene(sid, dur, o):
-    """The United States, China and Europe at one scale (assets/sizes.json, Natural Earth, equal-area). The why
-    (owner, 1 Dec 2026: «потому что там все unified… same government… они одна страна… а в Европе нужно… помогать»):
-    the US and China are one country each, with one government and one set of rules; Europe first shows as one shape
-    of the same size, then breaks into its countries, each in its own tone."""
+    """The United States, China and Europe at one scale (assets/sizes.json, Natural Earth, equal-area), on a night map
+    table so this scene stands apart from the paper ones (owner, 1 Dec 2026: «чтобы иногда фоны были поинтереснее»).
+    The why (owner, 1 Dec 2026: «потому что там все unified… same government… они одна страна… а в Европе нужно…
+    помогать»): the US and China are one country each, with one government and one set of rules; Europe first shows as
+    one shape of the same size, then breaks into its countries, each in its own tone. Alaska stands on its own, north-west
+    of the 48 states («граница Аляски… нормально все проясни»)."""
     data = json.load(open(os.path.join(HERE, "assets", "sizes.json")))
-    tones = ["#c98a6e", "#9fb58f", "#d9b27c", "#b8a18c", "#8fae9b", "#e0a98f", "#c9bf86", "#a7896f"]
+    tones = ["#d98f6f", "#a9c497", "#e5bb80", "#c4aa92", "#93bca3", "#eba98b", "#d6cb8c", "#b58f73"]
+    base = "#cbbda6"
     us, cn, eu = data["regions"]
-    eu_paths = "\n".join(f'        <path class="eu" data-t="{tones[i % len(tones)]}" d="{c["d"]}" fill="#b9ad9c"/>' for i, c in enumerate(eu["countries"]))
+    eu_paths = "\n".join(f'        <path class="eu" d="{c["d"]}" fill="{base}"/>' for c in eu["countries"])
     def lab(r, cls, sub):
         return (f'      <div class="lab {cls}" style="left:{r["cx"] - 300:.0f}px"><p class="n">{r["label"]}</p><p class="s">{sub}</p>'
                 f'<p class="a">≈ {r["area_mkm2"]:.1f} M km²</p></div>')
-    body = f"""    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
+    glows = "\n".join(f'      <div id="{sid}-g-{r["id"]}" class="glow" style="left:{r["cx"] - 420:.0f}px"></div>' for r in (us, cn, eu))
+    akx, aky = us["ak_label"]
+    body = f"""    <div id="{sid}-bg"></div>
+    <div id="{sid}-grid"></div>
+    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
+{glows}
       <p id="{sid}-k">Same scale · Natural Earth</p>
       <svg id="{sid}-svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="#fffaf0" stroke-width="1.2" stroke-linejoin="round">
-        <path id="{sid}-us" d="{us["d"]}" fill="#b9ad9c"/>
-        <path id="{sid}-cn" d="{cn["d"]}" fill="#b9ad9c"/>
+        <g stroke="{NIGHT}" stroke-width="1.3" stroke-linejoin="round">
+        <path id="{sid}-us" d="{us["d"]}" fill="{base}"/>
+        <path id="{sid}-ak" d="{us["ak"]}" fill="{base}"/>
+        <path id="{sid}-cn" d="{cn["d"]}" fill="{base}"/>
         <g id="{sid}-eu">
 {eu_paths}
         </g>
         </g>
       </svg>
+      <p id="{sid}-akl" style="left:{akx}px;top:{aky}px">Alaska</p>
 {lab(us, "us", "one country · one set of rules")}
 {lab(cn, "cn", "one country · one set of rules")}
 {lab(eu, "eu", "dozens of countries · dozens of rules")}
-    </div>"""
-    style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
+    </div>
+    <div id="{sid}-grain"></div>
+    <div id="{sid}-in"></div>"""
+    style = f"""    #{sid}-bg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 46%, {NIGHT2} 0%, {NIGHT} 72%, #1b1410 100%); }}
+    #{sid}-grid {{ position: absolute; inset: -96px; background-image: linear-gradient(rgba(246, 243, 234, .055) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(246, 243, 234, .055) 1.5px, transparent 1.5px); background-size: 96px 96px; }}
+    #{sid}-grain {{ position: absolute; inset: 0; background-image: {GRAIN}; opacity: .22; mix-blend-mode: soft-light; pointer-events: none; }}
+    #{sid}-in {{ position: absolute; inset: 0; background: {PAPER}; pointer-events: none; }}
+    #{sid}-cam {{ position: absolute; inset: 0; }}
     #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
-    #{sid}-k {{ position: absolute; left: 110px; top: 110px; margin: 0; padding: 10px 24px; border-radius: 999px; background: {ESP}; color: #fff; font-size: 28px; font-weight: 700; }}
+    .glow {{ position: absolute; top: 90px; width: 840px; height: 840px; border-radius: 50%;
+      background: radial-gradient(circle closest-side, rgba(236, 178, 112, .20) 0%, rgba(236, 178, 112, 0) 100%); }}
+    #{sid}-g-eu {{ background: radial-gradient(circle closest-side, rgba(232, 116, 84, .26) 0%, rgba(232, 116, 84, 0) 100%); }}
+    #{sid}-k {{ position: absolute; left: 0; right: 0; top: 108px; width: max-content; margin: 0 auto; padding: 10px 24px; border-radius: 999px; background: {PAPER}; color: {INK}; font-size: 28px; font-weight: 700; }}
+    #{sid}-akl {{ position: absolute; margin: 0; font-size: 24px; font-weight: 600; color: rgba(246, 243, 234, .6); }}
     .lab {{ position: absolute; top: 712px; width: 600px; text-align: center; }}
     .lab p {{ margin: 0; }}
-    .lab .n {{ font-size: 50px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; }}
-    .lab .s {{ margin-top: 4px; font-size: 28px; font-weight: 700; color: {ESP}; white-space: nowrap; }}
-    .lab .a {{ margin-top: 4px; font-size: 24px; font-weight: 600; color: {MUTED}; }}
-    .lab.eu .n, .lab.eu .s {{ color: {RED}; }}"""
+    .lab .n {{ font-size: 50px; font-weight: 900; letter-spacing: -0.03em; color: {PAPER}; }}
+    .lab .s {{ margin-top: 4px; font-size: 28px; font-weight: 700; color: #e6cb9f; white-space: nowrap; }}
+    .lab .a {{ margin-top: 4px; font-size: 24px; font-weight: 600; color: rgba(246, 243, 234, .6); }}
+    .lab.eu .n, .lab.eu .s {{ color: #f08f6d; }}"""
     n = len(eu["countries"])
     fills = "\n".join(f'    tl.to("#{sid}-svg .eu:nth-of-type({i + 1})", {{ attr: {{ fill: "{tones[i % len(tones)]}" }}, duration: 0.5, ease: "power2.inOut" }}, {9.2 + 1.4 * i / n:.2f});' for i in range(n))
-    script = f"""    tl.fromTo("#{sid}-k", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 0.1);
-    tl.fromTo("#{sid}-eu", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8, ease: "power2.out" }}, 0.3);
-    tl.fromTo("#{sid}-us", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.0);
-    tl.fromTo("#{sid}-cn", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.7);
+    script = f"""    tl.fromTo("#{sid}-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.7, ease: "power2.inOut" }}, 0);
+    tl.fromTo("#{sid}-grid", {{ x: 0, y: 0 }}, {{ x: -48, y: -24, duration: {dur:.1f}, ease: "none" }}, 0);
+    tl.fromTo("#{sid}-k", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 0.3);
+    tl.fromTo("#{sid}-eu, #{sid}-g-eu", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8, ease: "power2.out" }}, 0.4);
+    tl.fromTo("#{sid}-us, #{sid}-ak, #{sid}-g-us", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.0);
+    tl.fromTo("#{sid}-akl", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 2.6);
+    tl.fromTo("#{sid}-cn, #{sid}-g-cn", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.7);
     tl.fromTo("#{sid} .lab .n", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.2 }}, 3.3);
     tl.fromTo("#{sid} .lab .a", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 3.6);
     tl.fromTo("#{sid} .lab.us .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 5.4);
     tl.fromTo("#{sid} .lab.cn .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 5.8);
 {fills}
+    tl.to("#{sid}-g-eu", {{ scale: 1.12, duration: 1.6, ease: "sine.inOut" }}, 9.2);
     tl.fromTo("#{sid} .lab.eu .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 9.6);
     tl.fromTo("#{sid}-cam", {{ scale: 1.03 }}, {{ scale: 1.0, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);
 {whip_out(f"#{sid}-cam", 1, dur - 0.2)}"""
@@ -572,14 +629,18 @@ def chat_scene(sid, dur, o):
 
 def end_scene(sid, dur, o):
     """The last second and a half: the logo and the site on paper."""
-    body = f"""    <div id="{sid}-card" class="clip" data-start="0" data-duration="{dur}">
+    body = f"""    <div id="{sid}-glow"></div>
+    <div id="{sid}-card" class="clip" data-start="0" data-duration="{dur}">
       <img id="{sid}-logo" src="assets/zhol-logo.png" alt="zhol">
       <p id="{sid}-url">zhol.live</p>
     </div>"""
-    style = f"""    #{sid}-card {{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }}
+    style = f"""    #{sid}-glow {{ position: absolute; left: 360px; top: -160px; width: 1200px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle closest-side, rgba(236, 190, 130, .45) 0%, rgba(236, 190, 130, 0) 100%); }}
+    #{sid}-card {{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }}
     #{sid}-logo {{ height: 190px; width: auto; }}
     #{sid}-url {{ margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -0.03em; color: {INK}; }}"""
-    script = f"""    tl.fromTo("#{sid}-logo", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, 0.0);
+    script = f"""    tl.fromTo("#{sid}-glow", {{ opacity: 0, scale: 0.9 }}, {{ opacity: 1, scale: 1, duration: {dur:.1f}, ease: "sine.out" }}, 0.0);
+    tl.fromTo("#{sid}-logo", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, 0.0);
     tl.fromTo("#{sid}-url", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, 0.25);"""
     return scene_file(sid, body, style, script)
 
@@ -617,7 +678,7 @@ def captions(sid):
             n += 1
     style = f"""    #root {{ background: transparent !important; }}
     .grp {{ position: absolute; left: 0; right: 0; bottom: 96px; text-align: center; opacity: 0; }}
-    .grp span {{ display: inline-block; padding: 12px 28px 14px; border-radius: 18px; background: rgba(58, 43, 37, .9);
+    .grp span {{ display: inline-block; padding: 12px 28px 14px; border-radius: 18px; background: rgba(58, 43, 37, .9); box-shadow: 0 0 0 1.5px rgba(246, 243, 234, .16);
       color: {PAPER}; font-size: 46px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }}"""
     return scene_file(sid, "\n".join(items), style, "\n".join(script))
 

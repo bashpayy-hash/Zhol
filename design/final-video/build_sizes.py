@@ -5,8 +5,10 @@
 Source: world-atlas 2.0.2 (Natural Earth 1:50m, public domain), the same data as site/data/europe-map.json. Each region
 is drawn in a Lambert azimuthal equal-area projection around its own centre and at the same km per pixel, so the areas
 compare truly. Europe is the continent up to the Urals (Russia west of 60° E), as in the script («Europe is the size of
-the US or China»: continent ≈ 10 M km², US 9.8, China 9.6). Alaska is drawn as an inset at the same scale. The script
-prints each region's area, to check against those figures.
+the US or China»: continent ≈ 10 M km², US 9.8, China 9.6). The high-Arctic islands (Svalbard, Franz Josef Land, Novaya
+Zemlya) are left out: cut at 60° E, half an island read as a broken strip. Alaska sits on its own to the north-west of the
+48 states, at the same scale, never on top of them (owner, 1 Dec 2026: «граница Аляски… нормально все проясни»). The
+script prints each region's area, to check against those figures.
 """
 import json
 import math
@@ -125,7 +127,7 @@ def main():
                 rings = [r for r in rings if len(r) > 2]
                 if rings:
                     cut.append(rings)
-            polys = [p for p in cut if inside(p, (19, 40, 61, 72))]
+            polys = [p for p in cut if inside(p, (19, 40, 61, 69.5))]
         if polys:
             europe[name] = polys
 
@@ -155,8 +157,9 @@ def main():
     w_us = b48[2] - b48[0] + 0.0
     w = w_us + (bcn[2] - bcn[0]) + (beu[2] - beu[0])
     gap, left, usable_w = 150, 110, 1920 - 220 - 300
-    s = min(usable_w / w, 470 / max(b48[3] - b48[1] + (bak[3] - bak[1]) * 0.55, bcn[3] - bcn[1], beu[3] - beu[1]))
+    ak_gap, top = 34, 205                                       # Alaska above the 48 states; the shapes stay below the pill
     base = 690                                                  # bottom line of the shapes, px
+    s = min(usable_w / w, (base - top - ak_gap) / (b48[3] - b48[1] + bak[3] - bak[1]), (base - top) / max(bcn[3] - bcn[1], beu[3] - beu[1]))
 
     def path(rings_list, dx, dy):
         d = []
@@ -167,13 +170,15 @@ def main():
 
     x = left
     out = {"scale_km_per_px": round(1 / s, 2), "regions": []}
-    # United States: the 48 states, Alaska tucked at the lower left at the same scale
+    # United States: the 48 states on the base line, Alaska on its own above their north-west corner, same scale
     dx, dy = x - b48[0] * s, base - b48[3] * s
     us_d = path(regions["us"]["parts"][0], dx, dy)
-    ak_dx, ak_dy = x - bak[0] * s - 20, base - bak[3] * s + 40
-    us_d += path(regions["us"]["parts"][1], ak_dx - (bak[2] - bak[0]) * s * 0.0, ak_dy)
-    out["regions"].append({"id": "us", "label": "United States", "sub": "one country", "d": us_d, "cx": x + w_us * s / 2,
-                           "area_mkm2": round(regions["us"]["area"] / 1e6, 1)})
+    ak_bottom = base - (b48[3] - b48[1]) * s - ak_gap
+    ak_dx, ak_dy = x - 20 - bak[0] * s, ak_bottom - bak[3] * s
+    ak_d = path(regions["us"]["parts"][1], ak_dx, ak_dy)
+    out["regions"].append({"id": "us", "label": "United States", "sub": "one country", "d": us_d, "ak": ak_d,
+                           "ak_label": [round(x - 20 + (bak[2] - bak[0]) * s + 14), round(ak_bottom - 18)],
+                           "cx": x + w_us * s / 2, "area_mkm2": round(regions["us"]["area"] / 1e6, 1)})
     x += w_us * s + gap
     dx, dy = x - bcn[0] * s, base - bcn[3] * s
     out["regions"].append({"id": "cn", "label": "China", "sub": "one country", "d": path(regions["cn"]["parts"][0], dx, dy),
