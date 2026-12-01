@@ -58,12 +58,12 @@ WhatsApp**. В кадре только Алихан, в начале и в ко�
 | Часть | Говорит Алихан | Что будет на экране (делаем позже) |
 |---|---|---|
 | Сицилия, ~9 с | «When I was in Sicily, in *[город]*, there was no water. Not somewhere far away: on an island millions of tourists visit.» | Алихан в кадре |
-| (по желанию) ~5 с | «In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”» | Цитата карточкой с источником: Il Post, 21 Oct 2026 |
-| Европа, ~8 с | «Europe is the size of the US or China, but split into dozens of countries, each with its own rules and strikes.» | США, Китай и Европа в одном масштабе по Natural Earth: США и Китай одним цветом, Европа — десятками |
-| Что уже работает, ~13 с | «So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and drivers and dispatchers can report what they see, in their own words.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
+| ~~(по желанию)~~ убрано 1 декабря, чтобы уложить объяснение про Европу в минуту | «In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”» | Цитата карточкой с источником: Il Post, 21 Oct 2026 |
+| Европа, ~12 с | «Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own.» (владелец, 1 декабря: «нужно сделать justification… там все unified… same government… они одна страна… а в Европе нужно… помогать») | США, Китай и Европа в одном масштабе по Natural Earth: США и Китай одним цветом, Европа — десятками |
+| Что уже работает, ~12 с | «So we built zhol, and it already works: today it shows a general strike in Italy this Friday, reads the operators’ own pages, and lets drivers report what they see.» | Запись сайта: забастовка на радаре → событие со страницы оператора → окно «Ask Zholdas», в которое пишут отчёт |
 | Сеть и WhatsApp, ~14 с | «Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.» | Карта трассы Бреннер: сообщение водителя → галочка второго офиса → офисы вдоль трассы получают сообщение |
 | Сеть растёт, ~4 с | «Every carrier who joins makes the warnings earlier for everyone.» | Карта: от одного офиса сообщения расходятся ко всё большему числу офисов |
-| Конец, ~7 с | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads. Zhol means road.» (владелец, 1 декабря: «в конце… я говорю, me and my team») | Алихан в кадре, подписи с тремя именами, zhol.live |
+| Конец, ~7 с | «I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads.» (владелец, 1 декабря: «в конце… я говорю, me and my team»; «Zhol means road» убрано: «Joel Roads довольно странно») | Алихан в кадре, подписи с тремя именами, zhol.live |
 
 **Конец — без просьбы и без конкретики** (владелец, 29 ноября: «в лоб… give me like a place…»; затем «Просто не
 говори сейчас специально things, just say like we look forward to… make some difference»): называем всю команду и
@@ -96,14 +96,13 @@ see you on stage» — это дают личная история с Сицил
 
 | Время | Сцена | Что на экране |
 |---|---|---|
-| 0–8,5 | open | Алихан в кадре: Сицилия (пока карточка «FILM THIS») |
-| 8,5–14,5 | quote | «Since Friday, not a single crate.» — рынок Виттории, Il Post, 21.10.2026 |
-| 14,5–21,5 | sizes | США, Китай и Европа в одном масштабе (Natural Earth, равновеликая проекция; ≈ 9,4 / 9,4 / 9,0 млн км² суши; Европа до Урала, каждая страна своим цветом) — `design/final-video/build_sizes.py` |
-| 21,5–34 | site | Пять настоящих экранов zhol.live от 1 декабря: радар → всеобщая забастовка в пятницу 4 декабря (76%, календарь министерства) → Фрежюс «Official page, read by the agent» → «In your own words» с напечатанным отчётом водителя (не отправлен) |
-| 34–47,5 | brenner | Карта Верона — Мюнхен: Бреннер «between Italy and Austria», очередь, WhatsApp водителя, «A second office confirms it», офисы вдоль трассы загораются зелёным |
-| 47,5–51,5 | offices | Офисы по всем нашим маршрутам загораются от Бреннера по Европе |
-| 51,5–58,5 | close | Алихан в кадре, плашка «Alikhan · Inkara · Tomiris · Oyu team · Bocconi University, Milan» |
-| 58,5–60 | end | zhol и zhol.live |
+| 0–8,6 | open | Алихан в кадре: Сицилия (пока карточка «FILM THIS») |
+| 8,6–21,2 | sizes | Европа одним цветом рядом с США и Китаем в одном масштабе (Natural Earth, равновеликая проекция; ≈ 9,4 / 9,4 / 9,0 млн км² суши, Европа до Урала); под США и Китаем «one country · one set of rules», затем Европа рассыпается на страны своими цветами — «dozens of countries · dozens of rules» (`design/final-video/build_sizes.py`) |
+| 21,2–33 | site | Пять настоящих экранов zhol.live от 1 декабря: радар → всеобщая забастовка в пятницу 4 декабря (76%, календарь министерства) → Фрежюс «Official page, read by the agent» → «In your own words» с напечатанным отчётом водителя (не отправлен) |
+| 33–47,6 | brenner | Карта Верона — Мюнхен: Бреннер «between Italy and Austria», очередь, WhatsApp водителя, «A second office confirms it», офисы вдоль трассы загораются зелёным |
+| 47,6–51,6 | offices | Офисы по всем нашим маршрутам загораются от Бреннера по Европе |
+| 51,6–58,6 | close | Алихан в кадре, плашка «Alikhan · Inkara · Tomiris · Oyu team · Bocconi University, Milan» |
+| 58,6–60 | end | zhol и zhol.live |
 
 **Движение плавное** (владелец, 1 декабря: «анимации под конец… более плавные… еще более плавности»): без отскоков, переходы — мягкое растворение со сдвигом, офисы и подписи проявляются медленно, ролик кончается растворением в логотип.
 

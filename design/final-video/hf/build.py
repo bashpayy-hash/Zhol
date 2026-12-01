@@ -23,30 +23,28 @@ PAPER, INK, RED, ESP, SAGE, MUTED = "#f6f3ea", "#2b211c", "#b3402c", "#3a2b25", 
 
 # id, start, duration, kind, options
 SCENES = [
-    ("open", 0, 8.5, "face", {"clip": "face-open", "card": "Alikhan, on camera in the office: Sicily"}),
-    ("quote", 8.5, 6, "quote", {}),
-    ("sizes", 14.5, 7, "sizes", {}),
-    ("site", 21.5, 12.5, "site", {"shots": [("a", "site3-a-radar.jpg", 0, 3.0, "zhol.live/radar · live today"),
-                                            ("b", "site3-b-list.jpg", 3.0, 2.0, "General strike in Italy · Friday"),
-                                            ("c", "site3-c-strike.jpg", 5.0, 2.2, "From the ministry's strike calendar"),
-                                            ("d", "site3-d-frejus.jpg", 7.2, 2.1, "Read from the operator's own page"),
-                                            ("e", "site3-e-report.jpg", 9.3, 3.2, "Drivers report in their own words")]}),
-    ("brenner", 34, 13.5, "brenner", {}),
-    ("offices", 47.5, 4, "offices", {}),
-    ("close", 51.5, 7, "face", {"clip": "face-close", "card": "Alikhan, on camera in the office: the team", "team": True}),
-    ("end", 58.5, 1.5, "end", {}),
+    ("open", 0, 8.6, "face", {"clip": "face-open", "card": "Alikhan, on camera in the office: Sicily"}),
+    ("sizes", 8.6, 12.6, "sizes", {}),
+    ("site", 21.2, 11.8, "site", {"shots": [("a", "site3-a-radar.jpg", 0, 3.1, "zhol.live/radar · live today"),
+                                            ("b", "site3-b-list.jpg", 3.1, 1.9, "General strike in Italy · Friday"),
+                                            ("c", "site3-c-strike.jpg", 5.0, 2.0, "From the ministry's strike calendar"),
+                                            ("d", "site3-d-frejus.jpg", 7.0, 2.0, "Read from the operator's own page"),
+                                            ("e", "site3-e-report.jpg", 9.0, 2.8, "Drivers report in their own words")]}),
+    ("brenner", 33.0, 14.6, "brenner", {}),
+    ("offices", 47.6, 4, "offices", {}),
+    ("close", 51.6, 7, "face", {"clip": "face-close", "card": "Alikhan, on camera in the office: the team", "team": True}),
+    ("end", 58.6, 1.4, "end", {}),
 ]
 TOTAL = 60
 
 # the spoken lines with their planned time; once the voice is recorded the groups follow the real speech
 CUES = [
-    (0.3, 8.3, "When I was in Sicily, there was no water. Not somewhere far away: on an island millions of tourists visit."),
-    (8.6, 14.3, "In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”"),
-    (14.6, 21.3, "Europe is the size of the US or China, but split into dozens of countries, each with its own rules and strikes."),
-    (21.6, 33.8, "So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and drivers and dispatchers can report what they see, in their own words."),
-    (34.1, 47.3, "Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows."),
-    (47.6, 51.3, "Every carrier who joins makes the warnings earlier for everyone."),
-    (51.6, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads. Zhol means road."),
+    (0.3, 8.4, "When I was in Sicily, there was no water. Not somewhere far away: on an island millions of tourists visit."),
+    (8.8, 21.0, "Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own."),
+    (21.4, 32.8, "So we built zhol, and it already works: today it shows a general strike in Italy this Friday, reads the operators’ own pages, and lets drivers report what they see."),
+    (33.2, 47.4, "Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows."),
+    (47.7, 51.4, "Every carrier who joins makes the warnings earlier for everyone."),
+    (51.8, 58.4, "I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads."),
 ]
 
 
@@ -310,45 +308,54 @@ def quote_scene(sid, dur, o):
 
 
 def sizes_scene(sid, dur, o):
-    """The United States, China and Europe at one scale (assets/sizes.json, Natural Earth, equal-area): two countries
-    in one colour each, then Europe snapping in country by country, each in its own tone."""
+    """The United States, China and Europe at one scale (assets/sizes.json, Natural Earth, equal-area). The why
+    (owner, 1 Dec 2026: «потому что там все unified… same government… они одна страна… а в Европе нужно… помогать»):
+    the US and China are one country each, with one government and one set of rules; Europe first shows as one shape
+    of the same size, then breaks into its countries, each in its own tone."""
     data = json.load(open(os.path.join(HERE, "assets", "sizes.json")))
     tones = ["#c98a6e", "#9fb58f", "#d9b27c", "#b8a18c", "#8fae9b", "#e0a98f", "#c9bf86", "#a7896f"]
     us, cn, eu = data["regions"]
-    eu_paths = "\n".join(f'        <path class="eu" d="{c["d"]}" fill="{tones[i % len(tones)]}"/>' for i, c in enumerate(eu["countries"]))
-    def lab(r, cls):
-        sub = "one country" if r["id"] != "eu" else "dozens of countries"
-        return f'      <div class="lab {cls}" style="left:{r["cx"] - 260:.0f}px"><p class="n">{r["label"]}</p><p class="s">{sub} · ≈ {r["area_mkm2"]:.1f} M km²</p></div>'
+    eu_paths = "\n".join(f'        <path class="eu" data-t="{tones[i % len(tones)]}" d="{c["d"]}" fill="#b9ad9c"/>' for i, c in enumerate(eu["countries"]))
+    def lab(r, cls, sub):
+        return (f'      <div class="lab {cls}" style="left:{r["cx"] - 300:.0f}px"><p class="n">{r["label"]}</p><p class="s">{sub}</p>'
+                f'<p class="a">≈ {r["area_mkm2"]:.1f} M km²</p></div>')
     body = f"""    <div id="{sid}-cam" class="clip" data-start="0" data-duration="{dur}">
       <p id="{sid}-k">Same scale · Natural Earth</p>
       <svg id="{sid}-svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
         <g stroke="#fffaf0" stroke-width="1.2" stroke-linejoin="round">
         <path id="{sid}-us" d="{us["d"]}" fill="#b9ad9c"/>
         <path id="{sid}-cn" d="{cn["d"]}" fill="#b9ad9c"/>
+        <g id="{sid}-eu">
 {eu_paths}
         </g>
+        </g>
       </svg>
-{lab(us, "us")}
-{lab(cn, "cn")}
-{lab(eu, "eu")}
+{lab(us, "us", "one country · one set of rules")}
+{lab(cn, "cn", "one country · one set of rules")}
+{lab(eu, "eu", "dozens of countries · dozens of rules")}
     </div>"""
     style = f"""    #{sid}-cam {{ position: absolute; inset: 0; }}
     #{sid}-svg {{ position: absolute; left: 0; top: 0; }}
     #{sid}-k {{ position: absolute; left: 110px; top: 110px; margin: 0; padding: 10px 24px; border-radius: 999px; background: {ESP}; color: #fff; font-size: 28px; font-weight: 700; }}
-    .lab {{ position: absolute; top: 718px; width: 520px; text-align: center; }}
+    .lab {{ position: absolute; top: 712px; width: 600px; text-align: center; }}
     .lab p {{ margin: 0; }}
     .lab .n {{ font-size: 50px; font-weight: 900; letter-spacing: -0.03em; color: {INK}; }}
-    .lab .s {{ margin-top: 4px; font-size: 28px; font-weight: 600; color: {MUTED}; }}
-    .lab.eu .n {{ color: {RED}; }}"""
+    .lab .s {{ margin-top: 4px; font-size: 28px; font-weight: 700; color: {ESP}; white-space: nowrap; }}
+    .lab .a {{ margin-top: 4px; font-size: 24px; font-weight: 600; color: {MUTED}; }}
+    .lab.eu .n, .lab.eu .s {{ color: {RED}; }}"""
     n = len(eu["countries"])
-    script = f"""    tl.fromTo("#{sid}-k", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.1);
-    tl.fromTo("#{sid}-us", {{ opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 1.4);
-    tl.fromTo("#{sid} .lab.us", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }}, 1.55);
-    tl.fromTo("#{sid}-cn", {{ opacity: 0, scale: 0.94, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.3);
-    tl.fromTo("#{sid} .lab.cn", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }}, 2.45);
-    tl.fromTo("#{sid}-svg .eu", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "power2.out", stagger: {1.6 / n:.3f} }}, 3.3);
-    tl.fromTo("#{sid} .lab.eu", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }}, 4.4);
-    tl.fromTo("#{sid}-cam", {{ scale: 1.04 }}, {{ scale: 1.0, duration: {dur - 0.4:.1f}, ease: "power2.inOut" }}, 0);
+    fills = "\n".join(f'    tl.to("#{sid}-svg .eu:nth-of-type({i + 1})", {{ attr: {{ fill: "{tones[i % len(tones)]}" }}, duration: 0.5, ease: "power2.inOut" }}, {9.2 + 1.4 * i / n:.2f});' for i in range(n))
+    script = f"""    tl.fromTo("#{sid}-k", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 0.1);
+    tl.fromTo("#{sid}-eu", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8, ease: "power2.out" }}, 0.3);
+    tl.fromTo("#{sid}-us", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.0);
+    tl.fromTo("#{sid}-cn", {{ opacity: 0, scale: 0.96, transformOrigin: "50% 100%" }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }}, 2.7);
+    tl.fromTo("#{sid} .lab .n", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.2 }}, 3.3);
+    tl.fromTo("#{sid} .lab .a", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 3.6);
+    tl.fromTo("#{sid} .lab.us .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 5.4);
+    tl.fromTo("#{sid} .lab.cn .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 5.8);
+{fills}
+    tl.fromTo("#{sid} .lab.eu .s", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 9.6);
+    tl.fromTo("#{sid}-cam", {{ scale: 1.03 }}, {{ scale: 1.0, duration: {dur:.1f}, ease: "sine.inOut" }}, 0);
 {whip_out(f"#{sid}-cam", 1, dur - 0.2)}"""
     return scene_file(sid, body, style, script)
 
@@ -428,21 +435,22 @@ def brenner_scene(sid, dur, o):
     #{sid}-msg .t {{ margin-top: 6px !important; font-size: 32px; line-height: 1.28; font-weight: 600; color: {INK}; }}
     #{sid}-ok {{ position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 999px; background: #fffdf8; box-shadow: 0 16px 34px -18px rgba(60, 40, 20, .5); }}
     #{sid}-ok p {{ margin: 0; font-size: 30px; font-weight: 700; color: {INK}; }}"""
+    k = dur / 13.5                      # the beats were set for 13.5 s; the line now takes a little longer
     lines = [whip_in(f"#{sid}-cam", 1, 0),
              f'    tl.to("#{sid}-road", {{ strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }}, 0.3);',
              f'    tl.fromTo("#{sid} .office", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.12 }}, 0.7);',
              f'    tl.fromTo("#{sid} .cty", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 0.4);',
-             f'    tl.fromTo("#{sid}-pass", {{ scale: 0.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }}, 1.7);',
-             f'    tl.fromTo("#{sid}-c-IT", {{ attr: {{ fill: "#ead9bd" }} }}, {{ attr: {{ fill: "#e3c39f" }}, duration: 0.4 }}, 3.2);',
-             f'    tl.fromTo("#{sid}-c-AT", {{ attr: {{ fill: "#d9e2cf" }} }}, {{ attr: {{ fill: "#c3d4b6" }}, duration: 0.4 }}, 3.6);',
-             f'    tl.fromTo("#{sid}-svg .q", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.3 }}, 4.6);',
-             f'    tl.fromTo("#{sid}-msg", {{ scale: 0.92, y: 14, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, 8.3);',
-             f'    tl.to("#{sid}-o{bol} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, 9.8);',
-             f'    tl.fromTo("#{sid}-ok", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }}, 9.8);',
-             f'    tl.fromTo("#{sid}-ring", {{ attr: {{ r: 2 }}, opacity: 1 }}, {{ attr: {{ r: 70 }}, opacity: 0, duration: 2.4, ease: "sine.out" }}, 11.0);']
-    for k, i in enumerate(by_dist):
-        lines.append(f'    tl.to("#{sid}-o{i} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, {11.1 + 0.2 * k:.2f});')
-    lines.append(f'    tl.to("#{sid}-ok", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, 11.6);')
+             f'    tl.fromTo("#{sid}-pass", {{ scale: 0.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }}, {1.7 * k:.2f});',
+             f'    tl.fromTo("#{sid}-c-IT", {{ attr: {{ fill: "#ead9bd" }} }}, {{ attr: {{ fill: "#e3c39f" }}, duration: 0.4 }}, {3.2 * k:.2f});',
+             f'    tl.fromTo("#{sid}-c-AT", {{ attr: {{ fill: "#d9e2cf" }} }}, {{ attr: {{ fill: "#c3d4b6" }}, duration: 0.4 }}, {3.6 * k:.2f});',
+             f'    tl.fromTo("#{sid}-svg .q", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.3 }}, {4.6 * k:.2f});',
+             f'    tl.fromTo("#{sid}-msg", {{ scale: 0.92, y: 14, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {8.3 * k:.2f});',
+             f'    tl.to("#{sid}-o{bol} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, {9.8 * k:.2f});',
+             f'    tl.fromTo("#{sid}-ok", {{ x: -30, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }}, {9.8 * k:.2f});',
+             f'    tl.fromTo("#{sid}-ring", {{ attr: {{ r: 2 }}, opacity: 1 }}, {{ attr: {{ r: 70 }}, opacity: 0, duration: 2.4, ease: "sine.out" }}, {11.0 * k:.2f});']
+    for j, i in enumerate(by_dist):
+        lines.append(f'    tl.to("#{sid}-o{i} i", {{ backgroundColor: "{SAGE}", duration: 0.5, ease: "power2.inOut" }}, {(11.1 + 0.2 * j) * k:.2f});')
+    lines.append(f'    tl.to("#{sid}-ok", {{ opacity: 0, duration: 0.5, ease: "power2.inOut" }}, {11.6 * k:.2f});')
     lines.append(whip_out(f"#{sid}-cam", 1, dur - 0.2))
     return scene_file(sid, body, style, "\n".join(lines))
 

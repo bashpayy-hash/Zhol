@@ -1,27 +1,23 @@
 1
-00:00:00,300 --> 00:00:08,300
+00:00:00,300 --> 00:00:08,400
 When I was in Sicily, there was no water. Not somewhere far away: on an island millions of tourists visit.
 
 2
-00:00:08,600 --> 00:00:14,300
-In October, a five-day blockade emptied the market in Vittoria. A trader said: “Since Friday, not a single crate.”
+00:00:08,800 --> 00:00:21,000
+Europe is the size of the US or China. But each of them is one country, with one government and one set of rules. Europe is dozens of countries, each with its own.
 
 3
-00:00:14,600 --> 00:00:21,300
-Europe is the size of the US or China, but split into dozens of countries, each with its own rules and strikes.
+00:00:21,400 --> 00:00:32,800
+So we built zhol, and it already works: today it shows a general strike in Italy this Friday, reads the operators’ own pages, and lets drivers report what they see.
 
 4
-00:00:21,600 --> 00:00:33,800
-So we built zhol, and it already works: today it shows a general strike in Italy this Friday, it reads the operators’ own pages, and drivers and dispatchers can report what they see, in their own words.
-
-5
-00:00:34,100 --> 00:00:47,300
+00:00:33,200 --> 00:00:47,400
 Next comes the network. A driver stuck at the Brenner Pass between Italy and Austria, one of the busiest crossings in the Alps, sends one WhatsApp; once a second office confirms it, every office on that road knows.
 
-6
-00:00:47,600 --> 00:00:51,300
+5
+00:00:47,700 --> 00:00:51,400
 Every carrier who joins makes the warnings earlier for everyone.
 
-7
-00:00:51,600 --> 00:00:58,400
-I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads. Zhol means road.
+6
+00:00:51,800 --> 00:00:58,400
+I’m Alikhan. Me and my team, Inkara and Tomiris, look forward to making a difference on Europe’s roads.

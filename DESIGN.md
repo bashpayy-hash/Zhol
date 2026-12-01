@@ -7,6 +7,20 @@
 
 ## Решения
 
+### 1 декабря 2026 · Видео: почему Европа «размером с США или Китай», без «Zhol means road»
+
+> «Joel Roads довольно странно. Еще нужно сделать justification, типа, почему мы говорим то, что Европа same size as
+> China or US… потому что там все unified, like, same government… они одна страна. Вот, а в Европе нужно как-то
+> помогать.»
+
+- **Строка про Европу:** «Europe is the size of the US or China. But each of them is one country, with one government
+  and one set of rules. Europe is dozens of countries, each with its own.» На экране: Европа сначала одним цветом
+  рядом с США и Китаем, под ними «one country · one set of rules», потом Европа рассыпается на страны — «dozens of
+  countries · dozens of rules».
+- **Конец:** «…look forward to making a difference on Europe’s roads.» «Zhol means road» убрано — на слух «Joel Roads».
+- **Чтобы уложиться в минуту:** убрана необязательная строка про Витторию, строка про сайт короче («…and lets drivers
+  report what they see»). Всего 149 слов.
+
 ### 1 декабря 2026 · Видео: плавнее к концу и «me and my team»
 
 > «анимации под конец… нужны, чтобы были более плавные… еще более плавности анимация. И в конце… я говорю, me and my
