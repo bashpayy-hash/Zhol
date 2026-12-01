@@ -11,53 +11,49 @@ that I’ve spent countless hours to build,
 and it’s kind of working, so here we go.
 
 4
-00:00:09,400 --> 00:00:16,000
-When I was in Sicily, there was no water, on an island millions of tourists visit.
+00:00:09,400 --> 00:00:20,800
+Europe is as big as the US or China. Each of them has one government. Europe has dozens, big and small, each with its own rules, strikes and protests.
 
 5
-00:00:16,600 --> 00:00:26,000
-Europe is as big as the US or China. Each of them has one government. Europe has dozens, each with its own rules.
-
-6
-00:00:26,600 --> 00:00:28,200
+00:00:21,400 --> 00:00:23,000
 So we built zhol.
 
-7
-00:00:28,600 --> 00:00:35,000
+6
+00:00:23,400 --> 00:00:29,800
 It reads the news in four languages every 30 minutes, and operators’ pages and strike calendars.
 
-8
-00:00:35,400 --> 00:00:40,800
+7
+00:00:30,200 --> 00:00:35,600
 It shows every ban, closure and strike ahead, with its odds.
 
-9
-00:00:41,200 --> 00:00:47,800
+8
+00:00:36,000 --> 00:00:42,600
 Pick your route, and see what each event costs and how to avoid it.
 
-10
-00:00:48,200 --> 00:00:51,600
+9
+00:00:43,000 --> 00:00:46,400
 Your lanes get their own risk report.
 
-11
-00:00:52,000 --> 00:00:55,400
+10
+00:00:46,800 --> 00:00:50,200
 Drivers tell Zholdas, our assistant, what they see.
 
-12
-00:00:55,800 --> 00:00:58,600
+11
+00:00:50,600 --> 00:00:53,400
 Next comes the network: offices warning each other.
 
-13
-00:00:59,000 --> 00:01:01,800
+12
+00:00:53,800 --> 00:00:56,600
 Europe first. Later, the whole world.
 
-14
-00:01:02,100 --> 00:01:05,500
+13
+00:00:56,900 --> 00:01:00,300
 And at the end of the day, I feel like it boils down to one question:
 
-15
-00:01:05,900 --> 00:01:08,600
+14
+00:01:00,700 --> 00:01:03,400
 if your team actually thinks they’re gonna make a difference.
 
-16
-00:01:08,900 --> 00:01:10,900
-I think, yeah, we’re good.
+15
+00:01:03,700 --> 00:01:05,600
+I think, yeah, we could.

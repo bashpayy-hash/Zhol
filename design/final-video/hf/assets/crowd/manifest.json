@@ -1,0 +1,57 @@
+{
+ "what": "Zholdas for each big country of Europe, for the video's Europe scene (owner, 1 Dec 2026: «смоделируй туда жолдасов, которые под each nationality, major nationality в Европе… стереотипные… в Германии… прецель… пиво, во Франции… багет, в Англии… English breakfast, doing something… очень плавно, классно анимировать»). Each stands on a small round collectible-figure base, so he is never a bare cut-out.",
+ "settings": {
+  "model": "gpt_image_2_6",
+  "quality": "high",
+  "resolution": "2k",
+  "aspect_ratio": "4:5",
+  "background": "transparent",
+  "medias": "both references (design/mascot/) as image_references: 2a20bb83-5d2d-4aa3-be59-3efd48133274, 619e25b1-eeb6-4f66-831e-99b84ccde4b5"
+ },
+ "prompt_pattern": "the reference character with his proportions in words (very big round head about half of his height, small torso, very short arms to the hips, very short legs, no elbows or knees), on a small round base of <base>, holding <what>; soft warm daylight, realistic photo of a plush toy, felt with stitching, transparent background, no text, flags or logos",
+ "processing": "alpha trimmed, scaled to 25 % (one scale for all, so they keep their sizes against each other), shown at half that size",
+ "figures": {
+  "de": {
+   "higgsfield_image_job": "cd83f6d1-13d7-4497-aac9-4aeca7f46468",
+   "holds": "a big pretzel and a beer stein, raised",
+   "base": "felt cobblestones",
+   "file": "design/final-video/hf/assets/crowd/de.png"
+  },
+  "fr": {
+   "higgsfield_image_job": "4537e67e-8e46-43d3-9023-966a43814164",
+   "holds": "a long baguette under one arm, nibbling it, a croissant bag",
+   "base": "pale felt pavement",
+   "file": "design/final-video/hf/assets/crowd/fr.png"
+  },
+  "uk": {
+   "higgsfield_image_job": "85bd36f3-cd21-42b6-b7dd-2100e4f459da",
+   "holds": "a full English breakfast on a plate and a cup of tea",
+   "base": "green felt lawn",
+   "file": "design/final-video/hf/assets/crowd/uk.png"
+  },
+  "it": {
+   "higgsfield_image_job": "205d9a38-534b-44da-8767-6209a9a272f1",
+   "holds": "a pizza margherita on a wooden peel",
+   "base": "terracotta felt tiles",
+   "file": "design/final-video/hf/assets/crowd/it.png"
+  },
+  "es": {
+   "higgsfield_image_job": "3f9e5afa-ecb4-4470-91dc-da260480b513",
+   "holds": "a paella pan, steaming",
+   "base": "ochre felt tiles",
+   "file": "design/final-video/hf/assets/crowd/es.png"
+  },
+  "nl": {
+   "higgsfield_image_job": "0ca972ed-1166-4c06-bfb8-43a54749e9f7",
+   "holds": "a bunch of tulips, tiny clogs at his feet",
+   "base": "red felt bricks",
+   "file": "design/final-video/hf/assets/crowd/nl.png"
+  },
+  "pl": {
+   "higgsfield_image_job": "64aee670-93b4-44e9-9e11-aaf1a5b85601",
+   "holds": "a plate of pierogi",
+   "base": "wooden felt planks",
+   "file": "design/final-video/hf/assets/crowd/pl.png"
+  }
+ }
+}
