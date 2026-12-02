@@ -1,8 +1,8 @@
 {
  "date": "2026-12-02",
- "built_at": "2026-12-02T05:19+01:00",
+ "built_at": "2026-12-02T14:19+01:00",
  "reader": "heuristic",
- "articles_read": 749,
+ "articles_read": 683,
  "items": [
   {
    "key": "ban|AT,IT|2026-12-08",
@@ -170,21 +170,6 @@
    "decide_h": null
   },
   {
-   "key": "weather|tauern|2026-12-12",
-   "id": "9ad560de38",
-   "group": "forecast",
-   "kind": "weather",
-   "title": "Snow at the Tauern tunnel",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "p": 0.208,
-   "stage": null,
-   "basis": "forecast",
-   "first_published": null,
-   "outlets": 1,
-   "decide_h": 9.4
-  },
-  {
    "key": "strike|IT|2026-12-04|all",
    "id": "st-all-2026-12-04",
    "group": "news",
@@ -245,17 +230,17 @@
    "decide_h": 7.5
   },
   {
-   "key": "closure|frejus|2026-11-30",
-   "id": "d-sftrf-frejus-closure-frejus-2026-11-30-2026-12-04",
+   "key": "closure|frejus|2026-12-02",
+   "id": "d-sftrf-frejus-closure-frejus-2026-12-02-2026-12-04",
    "group": "official",
    "kind": "closure",
-   "title": "Fréjus road tunnel closed nightly in both directions.",
-   "start": "2026-11-30",
+   "title": "Night closures of the Fréjus tunnel in both directions.",
+   "start": "2026-12-02",
    "end": "2026-12-04",
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": 6.2
   },
@@ -264,13 +249,13 @@
    "id": "d-sftrf-frejus-closure-frejus-2026-12-10-2026-12-11",
    "group": "official",
    "kind": "closure",
-   "title": "Fréjus road tunnel closed overnight in both directions.",
+   "title": "Night closure of the Fréjus tunnel in both directions.",
    "start": "2026-12-10",
    "end": "2026-12-11",
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": 6.2
   },
@@ -285,7 +270,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -300,7 +285,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -315,7 +300,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -330,7 +315,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -345,7 +330,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -360,7 +345,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -375,7 +360,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -390,7 +375,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -405,7 +390,7 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
@@ -420,16 +405,16 @@
    "p": 0.933,
    "stage": "announced",
    "basis": "document",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 1,
    "decide_h": null
   },
   {
-   "key": "closure|FR-Provence-Alpes-Côte d'Azur,IT-Liguria|2026-11-26",
-   "id": "d-trenitalia-info-closure-it-liguria-fr-provence-alpes-c-te-d-azur-2026-11-26-2026-12-06",
+   "key": "closure|ventimiglia|2026-11-26",
+   "id": "d-trenitalia-info-closure-ventimiglia-2026-11-26-2026-12-06",
    "group": "official",
    "kind": "closure",
-   "title": "Rail traffic suspended between Ventimiglia and Breil sur Roya due to storm damage.",
+   "title": "Ventimiglia - Cuneo line suspended between Ventimiglia and Breil sur Roya due to storm damage.",
    "start": "2026-11-26",
    "end": "2026-12-06",
    "p": 0.995,
@@ -440,17 +425,32 @@
    "decide_h": null
   },
   {
+   "key": "closure|IT|undated",
+   "id": "d1d5137439",
+   "group": "news",
+   "kind": "closure",
+   "title": "Possible closure in Italy",
+   "start": null,
+   "end": null,
+   "p": 0.297,
+   "stage": "threat",
+   "basis": "news",
+   "first_published": "2026-11-15",
+   "outlets": 5,
+   "decide_h": null
+  },
+  {
    "key": "blockade|FR|undated",
-   "id": "d8dd3cdd9f",
+   "id": "ebe9b3c48d",
    "group": "news",
    "kind": "blockade",
    "title": "Possible blockade in France",
    "start": null,
    "end": null,
-   "p": 0.361,
+   "p": 0.253,
    "stage": "threat",
    "basis": "news",
-   "first_published": "2026-12-01",
+   "first_published": "2026-12-02",
    "outlets": 5,
    "decide_h": null
   },
@@ -468,21 +468,6 @@
    "first_published": "2026-11-28",
    "outlets": 1,
    "decide_h": null
-  },
-  {
-   "key": "strike|FR|2026-12-24",
-   "id": "f0d710434d",
-   "group": "news",
-   "kind": "strike",
-   "title": "Possible strike in France",
-   "start": "2026-12-24",
-   "end": "2026-12-24",
-   "p": 0.082,
-   "stage": "tension",
-   "basis": "news",
-   "first_published": "2026-11-18",
-   "outlets": 1,
-   "decide_h": 9.7
   }
  ]
 }
