@@ -34,6 +34,13 @@
   "start": "2026-11-26",
   "title": "A40 motorway closed overnight between Archamps and Annemasse for bridge works."
  },
+ "closure|FR-Auvergne-Rhône-Alpes|2026-11-30": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-02",
+  "start": "2026-11-30",
+  "title": "A40 motorway night closure between Bonneville and Cluses towards Chamonix."
+ },
  "closure|IT-Lazio|2026-11-14": {
   "happened": true,
   "how": "ongoing",
