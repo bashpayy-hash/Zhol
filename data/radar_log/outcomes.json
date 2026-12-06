@@ -97,6 +97,34 @@
   "start": "2026-11-28",
   "title": "Fréjus tunnel closed France to Italy for 45 minutes."
  },
+ "closure|frejus|2026-11-30": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-06",
+  "start": "2026-11-30",
+  "title": "Fréjus road tunnel closed nightly in both directions."
+ },
+ "closure|frejus|2026-12-02": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-06",
+  "start": "2026-12-02",
+  "title": "Night closures of the Fréjus tunnel in both directions."
+ },
+ "closure|frejus|2026-12-04": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-06",
+  "start": "2026-12-04",
+  "title": "Short evening closure of the Fréjus tunnel towards Italy."
+ },
+ "closure|frejus|2026-12-05": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-06",
+  "start": "2026-12-05",
+  "title": "Short morning closure of the Fréjus tunnel towards Italy."
+ },
  "closure|montblanc|2026-11-16": {
   "happened": null,
   "how": "open",
@@ -236,6 +264,21 @@
   "source": "https://scioperi.mit.gov.it/mit2/public/scioperi",
   "start": "2026-11-27",
   "title": "Air transport strike in Italy"
+ },
+ "strike|IT|2026-12-04|all": {
+  "happened": true,
+  "how": "ministry",
+  "resolved_on": "2026-12-06",
+  "source": "https://scioperi.mit.gov.it/mit2/public/scioperi",
+  "start": "2026-12-04",
+  "title": "General strike in Italy"
+ },
+ "strike|NL|2026-12-04": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-06",
+  "start": "2026-12-04",
+  "title": "Strike in Netherlands"
  },
  "strike|brenner|2026-11-20": {
   "happened": null,
