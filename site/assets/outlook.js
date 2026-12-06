@@ -69,7 +69,7 @@
 
   // the events in the order the list shows them, so the card can page through them
   let shown = [];
-  const keepHash = x => { try { history.replaceState(null, "", "#rd-" + encodeURIComponent(x.id)); } catch (e) { /* file:// */ } };
+  const keepHash = x => { unfold(x.id); try { history.replaceState(null, "", "#rd-" + encodeURIComponent(x.id)); } catch (e) { /* file:// */ } };
   const dropHash = () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* file:// */ } };
   function explain(it, from) {
     if (!window.ZholExplain) return false;
@@ -133,6 +133,32 @@
     return d.toISOString().slice(0, 10);
   }
 
+  // the fold under the first event of a series: "3 more closures this week, same place"
+  function foldLabel(f) {
+    const n = f.n, dosing = f.first.kind === "dosing";
+    if (!IT) return n + " more " + (dosing ? (n === 1 ? "dosing day" : "dosing days") : (n === 1 ? "closure" : "closures")) + " this week, same place";
+    return "Ancora " + n + " " + (dosing ? (n === 1 ? "giorno di dosaggio" : "giorni di dosaggio") : (n === 1 ? "chiusura" : "chiusure")) + " questa settimana, stesso luogo";
+  }
+  function addToFold(f, it, r) {
+    if (!f.inner) {
+      const wrap = el("div", "rd-fold"), btn = el("button", "rd-more"), inner = el("div", "rd-fold-in");
+      btn.type = "button"; btn.setAttribute("aria-expanded", "false"); inner.hidden = true;
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", String(open)); inner.hidden = !open;
+        btn.textContent = open ? T("Show fewer", "Mostra meno") : foldLabel(f);
+      });
+      wrap.append(btn, inner); f.row.after(wrap); f.inner = inner; f.btn = btn;
+    }
+    f.inner.append(r); f.n++;
+    f.btn.textContent = foldLabel(f);
+  }
+  // an event inside a fold opens its fold first (map, #rd- links, paging in the explained card)
+  function unfold(id) {
+    const r = $("rd-" + id), w = r && r.closest(".rd-fold");
+    if (w) { const b = w.querySelector(".rd-more"); if (b.getAttribute("aria-expanded") !== "true") b.click(); }
+  }
+
   function render() {
     const list = $("rd-list"); list.textContent = "";
     const items = data.items.filter(i => (filter === "all" || i.group === filter) && onRoute(i));
@@ -144,21 +170,29 @@
       list.append(el("h3", "rd-week", T("In the last hours", "Nelle ultime ore")));
       const g = el("div", "rd-group"); live.forEach(it => g.append(row(it))); list.append(g);
     }
-    let current = null, box = null;
+    // the same works at the same place come back night after night (12 Fréjus closures in eight weeks): the first of each
+    // week stays in the list, the others of that week fold under it (mobile critique, 6 Dec 2026)
+    const series = it => (it.kind === "closure" || it.kind === "dosing") && it.where ? [it.kind, it.where, it.basis].join("|") : null;
+    let current = null, box = null, firsts = {};
     dated.forEach(it => {
       const wk = weekKey(from(it));
       if (wk !== current) {
-        current = wk;
+        current = wk; firsts = {};
         list.append(el("h3", "rd-week", T("Week of ", "Settimana del ") + fmt(wk, { day: "numeric", month: "long" })));
         box = el("div", "rd-group"); list.append(box);
       }
-      box.append(row(it));
+      const s = series(it), r = row(it);
+      if (s && firsts[s]) { addToFold(firsts[s], it, r); return; }
+      box.append(r);
+      if (s) firsts[s] = { row: r, n: 0, first: it };
     });
     if (undated.length) {
       list.append(el("h3", "rd-week", T("Tensions without a date yet", "Tensioni ancora senza data")));
       const g = el("div", "rd-group"); undated.forEach(it => g.append(row(it))); list.append(g);
     }
-    shown = live.concat(dated, undated);
+    // in the order the list shows them, folded ones right after the first of their series
+    const byId = {}; items.forEach(i => { byId["rd-" + i.id] = i; });
+    shown = [...list.querySelectorAll(".rd-row")].map(x => byId[x.id]).filter(Boolean);
     if (!items.length) list.append(el("p", "small muted", route ? T("Nothing on this route in this category in the next eight weeks.", "Niente su questa tratta in questa categoria nelle prossime otto settimane.")
       : T("Nothing in this category in the next eight weeks.", "Niente in questa categoria nelle prossime otto settimane.")));
   }
@@ -220,6 +254,7 @@
     if (!data) return;
     const it = data.items.find(i => i.id === id); if (!it) return;
     if (filter !== "all") { filter = "all"; document.querySelectorAll(".rd-tools .seg button").forEach(x => x.setAttribute("aria-selected", String(x.dataset.f === "all"))); render(); }
+    unfold(id);
     const r = $("rd-" + id);
     if (explain(it, from || r)) return;
     if (!r) return;                                                   // no explain.js: the old way, the row in the list

@@ -33,8 +33,9 @@
   function inHours(s) {
     const h = (Date.parse(s) - Date.now()) / 36e5;
     if (h < 1) return T("in less than an hour", "tra meno di un’ora");
-    if (h < 36) return T("in " + Math.round(h) + " h", "tra " + Math.round(h) + " ore");
-    return T("in " + Math.round(h / 24) + " days", "tra " + Math.round(h / 24) + " giorni");
+    // no line break inside "17 h" or "3 days" on a phone (mobile critique, 6 Dec 2026)
+    if (h < 36) return T("in " + Math.round(h) + " h", "tra " + Math.round(h) + " ore");
+    return T("in " + Math.round(h / 24) + " days", "tra " + Math.round(h / 24) + " giorni");
   }
   const WHY = { before_new_departure: T("the truck has to be ready for the new departure", "il camion va preparato per la nuova partenza"),
                 before_departure: T("after that the truck has left", "dopo il camion è partito"),
@@ -215,9 +216,13 @@
     const ol = $(".rc-list"); ol.textContent = "";
     now.slice(0, 2).forEach(it => ol.append(row(it, true)));
     const rest = list.filter(i => i !== next);
-    rest.slice(0, showAll ? rest.length : FIRST).forEach(it => ol.append(row(it)));
+    // the short list shows different events, not the same tunnel three nights running (mobile critique, 6 Dec 2026)
+    const series = it => (it.kind === "closure" || it.kind === "dosing") && it.where ? [it.kind, it.where, it.basis].join("|") : it.id;
+    const seen = new Set();
+    const pick = showAll ? rest : rest.filter(it => { const s = series(it); if (seen.has(s)) return false; seen.add(s); return true; }).slice(0, FIRST);
+    pick.forEach(it => ol.append(row(it)));
     const more = $(".rc-more");
-    more.hidden = showAll || rest.length <= FIRST;
+    more.hidden = showAll || rest.length <= pick.length;
     more.textContent = T("Show all " + list.length + " events", "Mostra tutti i " + list.length + " eventi");
     $(".rc-hint").hidden = !rest.length;
     if (!list.length && !now.length) ol.append(el("li", "rc-empty small muted", T("Nothing on this route in the next eight weeks.", "Niente su questa tratta nelle prossime otto settimane.")));
