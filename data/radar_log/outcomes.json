@@ -41,6 +41,13 @@
   "start": "2026-11-30",
   "title": "A40 motorway night closure between Bonneville and Cluses towards Chamonix."
  },
+ "closure|FR-Provence-Alpes-Côte d'Azur,IT-Liguria,IT-Piemonte|2026-11-26": {
+  "happened": true,
+  "how": "ongoing",
+  "resolved_on": "2026-12-07",
+  "start": "2026-11-26",
+  "title": "Rail traffic suspended between Ventimiglia and Breil sur Roya due to storm damage."
+ },
  "closure|IT-Lazio|2026-11-14": {
   "happened": true,
   "how": "ongoing",
@@ -161,6 +168,13 @@
   "resolved_on": "2026-11-26",
   "start": "2026-11-24",
   "title": "Mont Blanc tunnel fully closed overnight for maintenance."
+ },
+ "closure|ventimiglia|2026-11-26": {
+  "happened": true,
+  "how": "ongoing",
+  "resolved_on": "2026-12-07",
+  "start": "2026-11-26",
+  "title": "Ventimiglia - Cuneo line suspended between Ventimiglia and Breil sur Roya due to storm damage."
  },
  "dosing|kufstein|2026-11-18": {
   "happened": null,
