@@ -449,6 +449,49 @@
    "alternatives_not_used": {
     "878c1e16-d347-4631-82f5-d5fc0a19163b": "the same scene with fewer hills and no trees: the world ended sooner on the right"
    }
+  },
+  {
+   "name": "survey-road",
+   "files": [
+    "survey-road-1200.webp",
+    "survey-road-700.webp"
+   ],
+   "where": "the survey card at the end of the home page (/ and /it/), instead of a photo-real Alpine pass (owner, 8 Dec 2026: «иллюстрация, которая реальная, она не должна быть реальной… в стиле Жол»). The Workshop 3 look: a plush toy photographed in a felt miniature, real light and depth. The card is the page's ask, so he may look at the viewer",
+   "higgsfield_image_job": "c69403e1-154e-4915-ba3d-24c181a58e58",
+   "prompt": "A real photograph of a handmade plush toy inside a large handcrafted miniature diorama, shot with a real camera: low golden sunlight from the left, long soft shadows, real atmospheric haze between the mountain ridges, shallow depth of field. Everything is wool felt and needle-felted wool with visible fine stitching. Muted natural palette: warm stone, ochre and dry sage slopes, cream snow, brick red accents, pale warm cream sky. Not a children's book: no paper sky, no sewn clouds, no candy colours.\n\nThe character is the exact same plush toy as in the reference images (Zholdas): cream cotton body, rounded-square face, tiny embroidered black dot eyes, small pink cheeks, mitten hands without fingers, brick-red felt trucker cap with a cream front panel, sage-green felt safety vest with two cream reflective stripes and a brass zipper, sand suede boots. Toy proportions exactly as in the references: head about half of his height, small body, short mitten arms reaching only to the hips, short legs, no elbows or knees.\n\nScene: a winding Alpine pass road at sunset seen from a roadside bend. Zholdas sits on a flat felt boulder at the edge of the road, left of centre, a clipboard with a blank paper form (empty tick boxes, blank lines, no writing) resting on his lap; he ticks a box with a short pencil and glances at a small cream truck that is passing him on the road. Full figure, about a third of the image height. The road curves away into the valley with a small stone arch bridge over a felt stream, a few pine trees, a second truck far away on the bend, a thin railway line with a short freight train crossing the valley floor, snowy peaks glowing in the low sun. Road and meadow run out past the left, right and bottom edges. No text, no letters, no numbers, no logos anywhere.",
+   "settings": {
+    "model": "gpt_image_2_6",
+    "quality": "high",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "medias": "both references as image_references"
+   },
+   "processing": "1200x896 and 700x523, WebP q80; the card crops it with object-fit: cover",
+   "alternatives_not_used": {
+    "415b30c4-1ce9-4dcd-9aa6-d06c3199981d": "standing at a dry-stone parapet over the hairpins, ticking the form on the wall: fewer stories in the picture"
+   }
+  },
+  {
+   "name": "finale-ferry",
+   "files": [
+    "finale-ferry-1600.webp",
+    "finale-ferry-900.webp"
+   ],
+   "where": "the finale of the home page (/ and /it/), across the page under the survey card, instead of the felt motorway exit (owner, 8 Dec 2026: «слишком зеленая, слишком детская… it needs more of complexity of an illustration that's gonna capture some attention… but still in our style»). Road, rail and sea in one harbour; the last picture of the page",
+   "higgsfield_image_job": "5d9c26c9-19c8-4b50-aaca-f91b55f83c7f",
+   "prompt": "A wide panoramic real photograph of a large, richly detailed handcrafted miniature diorama with a handmade plush toy in it: low warm winter-afternoon sun from the left, long soft shadows, real depth, shallow depth of field toward the far mountains. Everything is wool felt and needle-felted wool with visible fine stitching. Muted natural palette: cream snow, warm stone, ochre and dry sage, terracotta roofs, deep teal sea, brick red accents; very little bright green. Not a children's book: no sewn cartoon clouds, no candy colours, no outlines.\n\nThe place where the Alps meet the sea, with all the ways freight moves in one view. From the left edge a motorway comes down a snowy mountain slope in a long curve, with a few trucks moving freely; a stone railway viaduct crosses a gorge with a freight train of containers; in the middle a small harbour with a stone quay, a gantry crane over a few stacked containers and a ferry with its stern ramp lowered onto the quay; trucks roll aboard; a small lighthouse at the harbour mouth; a little town of terracotta roofs with warm lit windows climbs the hill; on the right the railway runs along the shore and out of the right edge. Many small details reward a closer look: a seagull on a bollard, coiled ropes, a stack of pallets, wheel tracks in the snow.\n\n(the identity paragraph, as above, with: short mitten arms that reach only to the hips) Zholdas stands on the quay just right of centre, near the bottom, next to the ferry ramp, guiding the next truck aboard with a glowing orange marshalling wand in each mitten held at shoulder height; he is turned toward the truck and watching it, smiling. He is about a quarter of the image height.\n\nThe road, the quay, the railway and the water run out past the left, right and bottom edges; nothing ends inside the frame. Keep the important action in the middle band. The top of the image is empty and transparent: the scene ends at the top in the natural silhouette of the snowy mountain ridge and hills, no sky. No text, no letters, no numbers, no logos anywhere.",
+   "settings": {
+    "model": "gpt_image_2_6",
+    "quality": "high",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "background": "transparent",
+    "medias": "both references as image_references"
+   },
+   "processing": "1600x686 and 900x386, WebP q80, alpha q90; the transparent top ends in the mountain ridge, the bottom meets the footer",
+   "alternatives_not_used": {
+    "627410d9-adf0-49c4-b012-b9e63c1c0b25": "the same harbour with an opaque pale sky: it would have needed a fade into the page"
+   }
   }
  ]
 }

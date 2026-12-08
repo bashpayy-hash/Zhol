@@ -83,3 +83,23 @@ def test_site_shows_one_year_and_no_margin():
            for f in files if banned.search(f.read_text(encoding="utf-8"))}
     assert not bad, f"margin or a three-year horizon is back on the public site: {bad}"
     assert not (ROOT / "site" / "data" / "finplan.json").exists(), "the financial model belongs in docs/, not on the public site"
+
+
+def test_public_pdfs_show_no_margin_no_round_and_one_year():
+    """Owner, 8 Dec 2026: «И margin ты же убрал, да? Вот, убери». The decks people download from zhol.live/d/ follow the
+    same rules as the pages: no gross margin, no amount to raise, no plan past the first 12 months."""
+    import shutil
+    import subprocess
+
+    import pytest
+    if not shutil.which("pdftotext"):
+        pytest.skip("pdftotext is not installed")
+    banned = re.compile(r"gross margin|margine lordo|bruttomarge|year 3\b|year three|terzo anno|to raise|break-even|"
+                        r"€155k|\b2029\b|36-month", re.I)
+    bad = {}
+    for f in sorted((ROOT / "site" / "d").glob("*.pdf")):
+        text = " ".join(subprocess.run(["pdftotext", str(f), "-"], capture_output=True, text=True).stdout.split())
+        hits = sorted({m.group(0).lower() for m in banned.finditer(text)})
+        if hits:
+            bad[f.name] = hits
+    assert not bad, f"a public PDF shows margin, a round or a horizon past a year: {bad}"
