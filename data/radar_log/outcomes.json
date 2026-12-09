@@ -6,6 +6,13 @@
   "start": "2026-11-23",
   "title": "Rail traffic suspended between Cisterna and Campoleone on the Rome-Naples via Formia line after a person was hit."
  },
+ "ban|AT,IT|2026-12-08": {
+  "happened": true,
+  "how": "law",
+  "resolved_on": "2026-12-09",
+  "start": "2026-12-08",
+  "title": "Holiday truck bans: Immaculate Conception"
+ },
  "closure|FR-Auvergne-Rhône-Alpes|2026-11-16": {
   "happened": null,
   "how": "open",
@@ -322,6 +329,13 @@
   "start": "2026-11-26",
   "title": "Snow at the Brenner Pass"
  },
+ "weather|brenner|2026-12-08": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-09",
+  "start": "2026-12-08",
+  "title": "Snow at the Brenner Pass"
+ },
  "weather|frejus|2026-11-23": {
   "happened": null,
   "how": "open",
@@ -446,6 +460,13 @@
   "how": "open",
   "resolved_on": "2026-11-25",
   "start": "2026-11-24",
+  "title": "Snow at the Tauern tunnel"
+ },
+ "weather|tauern|2026-12-08": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-09",
+  "start": "2026-12-08",
   "title": "Snow at the Tauern tunnel"
  }
 }
