@@ -139,6 +139,13 @@
   "start": "2026-12-05",
   "title": "Short morning closure of the Fréjus tunnel towards Italy."
  },
+ "closure|frejus|2026-12-07": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-10",
+  "start": "2026-12-07",
+  "title": "Fréjus tunnel evening closures towards Italy."
+ },
  "closure|montblanc|2026-11-16": {
   "happened": null,
   "how": "open",
@@ -197,6 +204,13 @@
   "start": "2026-11-25",
   "title": "Truck dosing at Kufstein, southbound"
  },
+ "dosing|kufstein|2026-12-09": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-10",
+  "start": "2026-12-09",
+  "title": "Truck dosing at Kufstein, southbound"
+ },
  "other|IT-Lombardia,IT-Veneto|2026-11-22": {
   "happened": true,
   "how": "ongoing",
@@ -224,6 +238,13 @@
   "resolved_on": "2026-11-19",
   "start": "2026-11-18",
   "title": "Queue at Mont Blanc tunnel towards Italy due to a broken-down vehicle."
+ },
+ "queue|montblanc|2026-12-09": {
+  "happened": true,
+  "how": "ongoing",
+  "resolved_on": "2026-12-10",
+  "start": "2026-12-09",
+  "title": "30-minute wait at the French toll of the Mont Blanc tunnel."
  },
  "strike|ES|2026-11-17": {
   "happened": null,
@@ -343,6 +364,20 @@
   "start": "2026-11-23",
   "title": "Snow at the Fréjus road tunnel"
  },
+ "weather|frejus|2026-12-09": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-10",
+  "start": "2026-12-09",
+  "title": "Snow at the Fréjus road tunnel"
+ },
+ "weather|gotthard|2026-12-09": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-10",
+  "start": "2026-12-09",
+  "title": "Snow at the Gotthard road tunnel"
+ },
  "weather|karawanken|2026-11-26": {
   "happened": null,
   "how": "open",
@@ -427,6 +462,13 @@
   "start": "2026-11-23",
   "title": "Snow at the Mont Blanc tunnel"
  },
+ "weather|montblanc|2026-12-09": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-10",
+  "start": "2026-12-09",
+  "title": "Snow at the Mont Blanc tunnel"
+ },
  "weather|san_bernardino|2026-11-25": {
   "happened": null,
   "how": "open",
@@ -467,6 +509,13 @@
   "how": "open",
   "resolved_on": "2026-12-09",
   "start": "2026-12-08",
+  "title": "Snow at the Tauern tunnel"
+ },
+ "weather|tauern|2026-12-09": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-10",
+  "start": "2026-12-09",
   "title": "Snow at the Tauern tunnel"
  }
 }
