@@ -146,6 +146,13 @@
   "start": "2026-12-07",
   "title": "Fréjus tunnel evening closures towards Italy."
  },
+ "closure|frejus|2026-12-08": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-11",
+  "start": "2026-12-08",
+  "title": "Fréjus tunnel morning closures towards Italy."
+ },
  "closure|montblanc|2026-11-16": {
   "happened": null,
   "how": "open",
@@ -441,6 +448,20 @@
   "start": "2026-11-28",
   "title": "Strong wind on the Strait of Messina"
  },
+ "weather|messina_strait|2026-12-09": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-11",
+  "start": "2026-12-09",
+  "title": "Strong wind on the Strait of Messina"
+ },
+ "weather|messina_strait|2026-12-10": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-11",
+  "start": "2026-12-10",
+  "title": "Strong wind on the Strait of Messina"
+ },
  "weather|montblanc|2026-11-18": {
   "happened": null,
   "how": "open",
@@ -495,6 +516,13 @@
   "how": "open",
   "resolved_on": "2026-11-27",
   "start": "2026-11-26",
+  "title": "Snow at Tarvisio"
+ },
+ "weather|tarvisio|2026-12-10": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-11",
+  "start": "2026-12-10",
   "title": "Snow at Tarvisio"
  },
  "weather|tauern|2026-11-24": {
