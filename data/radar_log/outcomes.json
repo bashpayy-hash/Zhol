@@ -1,4 +1,11 @@
 {
+ "accident|IT-Lazio,IT-Toscana|2026-12-11": {
+  "happened": true,
+  "how": "ongoing",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-11",
+  "title": "Rail traffic suspended between Civitavecchia and Grosseto on the Rome-Pisa line after a fire brigade intervention on a train."
+ },
  "accident|IT-Lazio|2026-11-23": {
   "happened": true,
   "how": "ongoing",
@@ -47,6 +54,13 @@
   "resolved_on": "2026-12-02",
   "start": "2026-11-30",
   "title": "A40 motorway night closure between Bonneville and Cluses towards Chamonix."
+ },
+ "closure|FR-Auvergne-Rhône-Alpes|2026-12-10": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-10",
+  "title": "A40 motorway closed overnight towards Chamonix between junctions 11 and 13."
  },
  "closure|FR-Provence-Alpes-Côte d'Azur,IT-Liguria,IT-Piemonte|2026-11-26": {
   "happened": true,
@@ -152,6 +166,20 @@
   "resolved_on": "2026-12-11",
   "start": "2026-12-08",
   "title": "Fréjus tunnel morning closures towards Italy."
+ },
+ "closure|frejus|2026-12-10": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-10",
+  "title": "Fréjus tunnel closed overnight in both directions."
+ },
+ "closure|frejus|2026-12-11": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-11",
+  "title": "Fréjus road tunnel closed France to Italy for marking works."
  },
  "closure|montblanc|2026-11-16": {
   "happened": null,
@@ -364,6 +392,20 @@
   "start": "2026-12-08",
   "title": "Snow at the Brenner Pass"
  },
+ "weather|brenner|2026-12-10": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-10",
+  "title": "Snow at the Brenner Pass"
+ },
+ "weather|brenner|2026-12-11": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-11",
+  "title": "Snow at the Brenner Pass"
+ },
  "weather|frejus|2026-11-23": {
   "happened": null,
   "how": "open",
@@ -376,6 +418,13 @@
   "how": "open",
   "resolved_on": "2026-12-10",
   "start": "2026-12-09",
+  "title": "Snow at the Fréjus road tunnel"
+ },
+ "weather|frejus|2026-12-11": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-11",
   "title": "Snow at the Fréjus road tunnel"
  },
  "weather|gotthard|2026-12-09": {
@@ -490,6 +539,20 @@
   "start": "2026-12-09",
   "title": "Snow at the Mont Blanc tunnel"
  },
+ "weather|montblanc|2026-12-10": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-10",
+  "title": "Snow at the Mont Blanc tunnel"
+ },
+ "weather|montblanc|2026-12-11": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-11",
+  "title": "Snow at the Mont Blanc tunnel"
+ },
  "weather|san_bernardino|2026-11-25": {
   "happened": null,
   "how": "open",
@@ -544,6 +607,13 @@
   "how": "open",
   "resolved_on": "2026-12-10",
   "start": "2026-12-09",
+  "title": "Snow at the Tauern tunnel"
+ },
+ "weather|tauern|2026-12-11": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-12",
+  "start": "2026-12-11",
   "title": "Snow at the Tauern tunnel"
  }
 }
