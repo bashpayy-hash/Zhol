@@ -1,8 +1,8 @@
 {
  "date": "2026-12-13",
- "built_at": "2026-12-13T05:16+01:00",
+ "built_at": "2026-12-13T14:16+01:00",
  "reader": "heuristic",
- "articles_read": 602,
+ "articles_read": 709,
  "items": [
   {
    "key": "ban|AT,CH,DE,FR,IT,PL,SI|2026-12-25",
@@ -185,6 +185,21 @@
    "decide_h": null
   },
   {
+   "key": "weather|frejus|2026-12-22",
+   "id": "9b9b9f7739",
+   "group": "forecast",
+   "kind": "weather",
+   "title": "Snow at the Fréjus road tunnel",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "p": 0.344,
+   "stage": null,
+   "basis": "forecast",
+   "first_published": null,
+   "outlets": 1,
+   "decide_h": 6.2
+  },
+  {
    "key": "weather|montblanc|2026-12-13",
    "id": "419dd16863",
    "group": "forecast",
@@ -192,7 +207,7 @@
    "title": "Snow at the Mont Blanc tunnel",
    "start": "2026-12-13",
    "end": "2026-12-13",
-   "p": 0.228,
+   "p": 0.23,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
@@ -207,12 +222,27 @@
    "title": "Snow at the Mont Blanc tunnel",
    "start": "2026-12-20",
    "end": "2026-12-20",
-   "p": 0.531,
+   "p": 0.543,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
    "outlets": 1,
    "decide_h": null
+  },
+  {
+   "key": "weather|montblanc|2026-12-22",
+   "id": "a7a159c3e3",
+   "group": "forecast",
+   "kind": "weather",
+   "title": "Snow at the Mont Blanc tunnel",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "p": 0.249,
+   "stage": null,
+   "basis": "forecast",
+   "first_published": null,
+   "outlets": 1,
+   "decide_h": 5.9
   },
   {
    "key": "weather|san_bernardino|2026-12-18",
@@ -222,7 +252,7 @@
    "title": "Snow at the San Bernardino tunnel",
    "start": "2026-12-18",
    "end": "2026-12-19",
-   "p": 0.703,
+   "p": 0.702,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
@@ -365,6 +395,36 @@
    "decide_h": null
   },
   {
+   "key": "strike|IT|2026-12-02",
+   "id": "47deb8c342",
+   "group": "news",
+   "kind": "strike",
+   "title": "Strike in Italy",
+   "start": "2026-12-02",
+   "end": "2026-12-20",
+   "p": 0.903,
+   "stage": "announced",
+   "basis": "news",
+   "first_published": "2026-12-03",
+   "outlets": 5,
+   "decide_h": 7.5
+  },
+  {
+   "key": "strike|FR|undated",
+   "id": "31a534e91e",
+   "group": "news",
+   "kind": "strike",
+   "title": "Possible strike in France",
+   "start": null,
+   "end": null,
+   "p": 0.361,
+   "stage": "threat",
+   "basis": "news",
+   "first_published": "2026-12-04",
+   "outlets": 5,
+   "decide_h": null
+  },
+  {
    "key": "closure|brenner|undated",
    "id": "33b66983e0",
    "group": "news",
@@ -377,6 +437,21 @@
    "basis": "news",
    "first_published": "2026-11-26",
    "outlets": 3,
+   "decide_h": null
+  },
+  {
+   "key": "strike|IT|undated",
+   "id": "65398f1aa3",
+   "group": "news",
+   "kind": "strike",
+   "title": "Possible port or ferry strike in Italy",
+   "start": null,
+   "end": null,
+   "p": 0.22,
+   "stage": "threat",
+   "basis": "news",
+   "first_published": "2026-11-18",
+   "outlets": 2,
    "decide_h": null
   },
   {
@@ -395,21 +470,6 @@
    "decide_h": null
   },
   {
-   "key": "strike|IT|2026-12-02",
-   "id": "faf4dda319",
-   "group": "news",
-   "kind": "strike",
-   "title": "Possible strike in Italy",
-   "start": "2026-12-02",
-   "end": "2026-12-20",
-   "p": 0.161,
-   "stage": "tension",
-   "basis": "news",
-   "first_published": "2026-11-24",
-   "outlets": 5,
-   "decide_h": 7.5
-  },
-  {
    "key": "strike|FR|2026-12-11",
    "id": "e027a76c12",
    "group": "news",
@@ -423,21 +483,6 @@
    "first_published": "2026-12-11",
    "outlets": 1,
    "decide_h": 9.7
-  },
-  {
-   "key": "protest|IT|2026-11-12",
-   "id": "52f7c8f0a5",
-   "group": "news",
-   "kind": "protest",
-   "title": "Possible protest in Italy",
-   "start": "2026-11-12",
-   "end": "2026-12-20",
-   "p": 0.113,
-   "stage": "tension",
-   "basis": "news",
-   "first_published": "2026-12-11",
-   "outlets": 1,
-   "decide_h": 7.5
   },
   {
    "key": "strike|ES|2026-12-20",
