@@ -181,6 +181,13 @@
   "start": "2026-12-11",
   "title": "Fréjus road tunnel closed France to Italy for marking works."
  },
+ "closure|frejus|2026-12-12": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-13",
+  "start": "2026-12-12",
+  "title": "Fréjus road tunnel closed France to Italy in the early morning."
+ },
  "closure|montblanc|2026-11-16": {
   "happened": null,
   "how": "open",
@@ -252,6 +259,13 @@
   "resolved_on": "2026-11-23",
   "start": "2026-11-22",
   "title": "Rail traffic slowed by a technical fault between Brescia and Sommacampagna."
+ },
+ "other|IT|2026-08-31": {
+  "happened": true,
+  "how": "ongoing",
+  "resolved_on": "2026-12-13",
+  "start": "2026-08-31",
+  "title": "Service changes for works on the Pescara–Ancona line"
  },
  "other|IT|2026-11-23": {
   "happened": true,
@@ -609,11 +623,25 @@
   "start": "2026-12-09",
   "title": "Snow at the Tauern tunnel"
  },
+ "weather|tauern|2026-12-10": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-13",
+  "start": "2026-12-10",
+  "title": "Snow at the Tauern tunnel"
+ },
  "weather|tauern|2026-12-11": {
   "happened": null,
   "how": "open",
   "resolved_on": "2026-12-12",
   "start": "2026-12-11",
+  "title": "Snow at the Tauern tunnel"
+ },
+ "weather|tauern|2026-12-12": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-13",
+  "start": "2026-12-12",
   "title": "Snow at the Tauern tunnel"
  }
 }
