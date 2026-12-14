@@ -567,6 +567,13 @@
   "start": "2026-12-11",
   "title": "Snow at the Mont Blanc tunnel"
  },
+ "weather|montblanc|2026-12-13": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-14",
+  "start": "2026-12-13",
+  "title": "Snow at the Mont Blanc tunnel"
+ },
  "weather|san_bernardino|2026-11-25": {
   "happened": null,
   "how": "open",
