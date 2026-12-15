@@ -364,6 +364,14 @@
   "start": "2026-12-04",
   "title": "General strike in Italy"
  },
+ "strike|IT|2026-12-14|air": {
+  "happened": true,
+  "how": "ministry",
+  "resolved_on": "2026-12-15",
+  "source": "https://scioperi.mit.gov.it/mit2/public/scioperi",
+  "start": "2026-12-14",
+  "title": "Air transport strike in Italy"
+ },
  "strike|NL|2026-12-04": {
   "happened": null,
   "how": "open",
@@ -418,6 +426,13 @@
   "how": "open",
   "resolved_on": "2026-12-12",
   "start": "2026-12-11",
+  "title": "Snow at the Brenner Pass"
+ },
+ "weather|brenner|2026-12-14": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-15",
+  "start": "2026-12-14",
   "title": "Snow at the Brenner Pass"
  },
  "weather|frejus|2026-11-23": {
@@ -572,6 +587,13 @@
   "how": "open",
   "resolved_on": "2026-12-14",
   "start": "2026-12-13",
+  "title": "Snow at the Mont Blanc tunnel"
+ },
+ "weather|montblanc|2026-12-14": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-15",
+  "start": "2026-12-14",
   "title": "Snow at the Mont Blanc tunnel"
  },
  "weather|san_bernardino|2026-11-25": {
