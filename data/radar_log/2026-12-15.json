@@ -1,8 +1,8 @@
 {
  "date": "2026-12-15",
- "built_at": "2026-12-15T05:17+01:00",
+ "built_at": "2026-12-15T14:16+01:00",
  "reader": "heuristic",
- "articles_read": 714,
+ "articles_read": 618,
  "items": [
   {
    "key": "ban|AT,CH,DE,FR,IT,PL,SI|2026-12-25",
@@ -185,29 +185,14 @@
    "decide_h": null
   },
   {
-   "key": "weather|montblanc|2026-12-20",
-   "id": "59773806d4",
+   "key": "weather|montblanc|2026-12-22",
+   "id": "a7a159c3e3",
    "group": "forecast",
    "kind": "weather",
    "title": "Snow at the Mont Blanc tunnel",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "p": 0.252,
-   "stage": null,
-   "basis": "forecast",
-   "first_published": null,
-   "outlets": 1,
-   "decide_h": null
-  },
-  {
-   "key": "weather|montblanc|2026-12-23",
-   "id": "e94f321cb5",
-   "group": "forecast",
-   "kind": "weather",
-   "title": "Snow at the Mont Blanc tunnel",
-   "start": "2026-12-23",
-   "end": "2026-12-23",
-   "p": 0.256,
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "p": 0.388,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
@@ -222,7 +207,7 @@
    "title": "Snow at the San Bernardino tunnel",
    "start": "2026-12-19",
    "end": "2026-12-20",
-   "p": 0.733,
+   "p": 0.692,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
@@ -230,29 +215,29 @@
    "decide_h": 8.5
   },
   {
-   "key": "weather|tauern|2026-12-22",
-   "id": "e91bd09beb",
+   "key": "weather|messina_strait|2026-12-19",
+   "id": "42d1222c79",
    "group": "forecast",
    "kind": "weather",
-   "title": "Snow at the Tauern tunnel",
-   "start": "2026-12-22",
-   "end": "2026-12-22",
-   "p": 0.263,
+   "title": "Strong wind on the Strait of Messina",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "p": 0.47,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
    "outlets": 1,
-   "decide_h": 9.4
+   "decide_h": 7.5
   },
   {
-   "key": "weather|messina_strait|2026-12-18",
-   "id": "694cb5a88b",
+   "key": "weather|messina_strait|2026-12-23",
+   "id": "3f3c6417ae",
    "group": "forecast",
    "kind": "weather",
    "title": "Strong wind on the Strait of Messina",
-   "start": "2026-12-18",
-   "end": "2026-12-19",
-   "p": 0.265,
+   "start": "2026-12-23",
+   "end": "2026-12-24",
+   "p": 0.281,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
@@ -315,7 +300,7 @@
    "p": 0.995,
    "stage": "ongoing",
    "basis": "document",
-   "first_published": "2026-12-14",
+   "first_published": "2026-12-15",
    "outlets": 1,
    "decide_h": 5.9
   },
@@ -395,6 +380,21 @@
    "decide_h": null
   },
   {
+   "key": "strike|IT|undated",
+   "id": "78f2200e80",
+   "group": "news",
+   "kind": "strike",
+   "title": "Possible port or ferry strike in Italy",
+   "start": null,
+   "end": null,
+   "p": 0.297,
+   "stage": "threat",
+   "basis": "news",
+   "first_published": "2026-11-18",
+   "outlets": 3,
+   "decide_h": null
+  },
+  {
    "key": "closure|brenner|undated",
    "id": "33b66983e0",
    "group": "news",
@@ -425,21 +425,6 @@
    "decide_h": null
   },
   {
-   "key": "strike|IT|undated",
-   "id": "65398f1aa3",
-   "group": "news",
-   "kind": "strike",
-   "title": "Possible port or ferry strike in Italy",
-   "start": null,
-   "end": null,
-   "p": 0.22,
-   "stage": "threat",
-   "basis": "news",
-   "first_published": "2026-11-18",
-   "outlets": 2,
-   "decide_h": null
-  },
-  {
    "key": "closure|IT|undated",
    "id": "89fb54c2cd",
    "group": "news",
@@ -450,8 +435,8 @@
    "p": 0.165,
    "stage": "threat",
    "basis": "news",
-   "first_published": "2026-11-15",
-   "outlets": 4,
+   "first_published": "2026-11-16",
+   "outlets": 3,
    "decide_h": null
   },
   {
@@ -466,23 +451,8 @@
    "stage": "tension",
    "basis": "news",
    "first_published": "2026-11-24",
-   "outlets": 3,
+   "outlets": 4,
    "decide_h": 7.5
-  },
-  {
-   "key": "strike|ES|2026-12-20",
-   "id": "8a1c8e6ebb",
-   "group": "news",
-   "kind": "strike",
-   "title": "Possible strike in Spain",
-   "start": "2026-12-20",
-   "end": "2026-12-24",
-   "p": 0.082,
-   "stage": "tension",
-   "basis": "news",
-   "first_published": "2026-11-24",
-   "outlets": 1,
-   "decide_h": null
   }
  ]
 }
