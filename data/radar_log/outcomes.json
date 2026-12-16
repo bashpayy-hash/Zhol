@@ -309,6 +309,13 @@
   "start": "2026-11-17",
   "title": "Possible port or ferry strike in France"
  },
+ "strike|IT-Sardegna|2026-12-14|rail": {
+  "happened": null,
+  "how": "ministry_pending",
+  "resolved_on": "2026-12-16",
+  "start": "2026-12-14",
+  "title": "Rail strike"
+ },
  "strike|IT|2026-11-20": {
   "happened": null,
   "how": "open",
@@ -538,6 +545,13 @@
   "how": "open",
   "resolved_on": "2026-12-11",
   "start": "2026-12-10",
+  "title": "Strong wind on the Strait of Messina"
+ },
+ "weather|messina_strait|2026-12-15": {
+  "happened": null,
+  "how": "open",
+  "resolved_on": "2026-12-16",
+  "start": "2026-12-15",
   "title": "Strong wind on the Strait of Messina"
  },
  "weather|montblanc|2026-11-18": {
