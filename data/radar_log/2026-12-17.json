@@ -1,8 +1,8 @@
 {
  "date": "2026-12-17",
- "built_at": "2026-12-17T05:17+01:00",
+ "built_at": "2026-12-17T14:16+01:00",
  "reader": "heuristic",
- "articles_read": 751,
+ "articles_read": 683,
  "items": [
   {
    "key": "ban|AT,CH,DE,FR,IT,PL,SI|2026-12-25",
@@ -200,14 +200,14 @@
    "decide_h": null
   },
   {
-   "key": "weather|montblanc|2026-12-27",
-   "id": "ff407254b5",
+   "key": "weather|brenner|2026-12-20",
+   "id": "78059e7f95",
    "group": "forecast",
    "kind": "weather",
-   "title": "Snow at the Mont Blanc tunnel",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "p": 0.353,
+   "title": "Snow at the Brenner Pass",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "p": 0.484,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
@@ -215,19 +215,19 @@
    "decide_h": null
   },
   {
-   "key": "weather|gotthard|2026-12-27",
-   "id": "8a56b0ccb3",
+   "key": "weather|montblanc|2026-12-22",
+   "id": "a7a159c3e3",
    "group": "forecast",
    "kind": "weather",
-   "title": "Snow at the Gotthard road tunnel",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "p": 0.24,
+   "title": "Snow at the Mont Blanc tunnel",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "p": 0.235,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
    "outlets": 1,
-   "decide_h": null
+   "decide_h": 5.9
   },
   {
    "key": "weather|san_bernardino|2026-12-18",
@@ -237,7 +237,7 @@
    "title": "Snow at the San Bernardino tunnel",
    "start": "2026-12-18",
    "end": "2026-12-19",
-   "p": 0.895,
+   "p": 0.933,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
@@ -245,19 +245,19 @@
    "decide_h": 8.5
   },
   {
-   "key": "weather|tauern|2026-12-28",
-   "id": "1c8a7ea102",
+   "key": "weather|tauern|2026-12-25",
+   "id": "67a75480cc",
    "group": "forecast",
    "kind": "weather",
    "title": "Snow at the Tauern tunnel",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "p": 0.208,
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "p": 0.277,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
    "outlets": 1,
-   "decide_h": null
+   "decide_h": 13.4
   },
   {
    "key": "weather|messina_strait|2026-12-19",
@@ -267,27 +267,12 @@
    "title": "Strong wind on the Strait of Messina",
    "start": "2026-12-19",
    "end": "2026-12-21",
-   "p": 0.679,
+   "p": 0.657,
    "stage": null,
    "basis": "forecast",
    "first_published": null,
    "outlets": 1,
    "decide_h": 7.5
-  },
-  {
-   "key": "weather|messina_strait|2026-12-28",
-   "id": "cf052112f4",
-   "group": "forecast",
-   "kind": "weather",
-   "title": "Strong wind on the Strait of Messina",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "p": 0.271,
-   "stage": null,
-   "basis": "forecast",
-   "first_published": null,
-   "outlets": 1,
-   "decide_h": null
   },
   {
    "key": "strike|IT|2026-12-16|rail",
@@ -327,12 +312,27 @@
    "title": "Mont Blanc tunnel closed every night for maintenance.",
    "start": "2026-12-14",
    "end": "2026-12-18",
+   "p": 0.933,
+   "stage": "announced",
+   "basis": "document",
+   "first_published": "2026-12-17",
+   "outlets": 1,
+   "decide_h": 5.9
+  },
+  {
+   "key": "other|IT|2026-12-17",
+   "id": "d-trenitalia-info-other-it-2026-12-17-2026-12-17",
+   "group": "news",
+   "kind": "other",
+   "title": "Rail traffic suspended between Mesagne and Brindisi due to copper cable theft.",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
    "p": 0.995,
    "stage": "ongoing",
    "basis": "document",
-   "first_published": "2026-12-16",
+   "first_published": "2026-12-17",
    "outlets": 1,
-   "decide_h": 5.9
+   "decide_h": null
   },
   {
    "key": "strike|FR|2026-12-09",
@@ -380,21 +380,6 @@
    "decide_h": null
   },
   {
-   "key": "blockade|FR|undated",
-   "id": "fd620aaba1",
-   "group": "news",
-   "kind": "blockade",
-   "title": "Possible blockade in France",
-   "start": null,
-   "end": null,
-   "p": 0.253,
-   "stage": "threat",
-   "basis": "news",
-   "first_published": "2026-12-04",
-   "outlets": 5,
-   "decide_h": null
-  },
-  {
    "key": "strike|ES|undated",
    "id": "850b351b86",
    "group": "news",
@@ -438,36 +423,6 @@
    "first_published": "2026-11-24",
    "outlets": 5,
    "decide_h": 7.5
-  },
-  {
-   "key": "strike|IT|2026-12-20",
-   "id": "797350a158",
-   "group": "news",
-   "kind": "strike",
-   "title": "Possible air transport strike in Italy",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "p": 0.113,
-   "stage": "tension",
-   "basis": "news",
-   "first_published": "2026-12-07",
-   "outlets": 1,
-   "decide_h": null
-  },
-  {
-   "key": "strike|ES|2026-12-20",
-   "id": "8a1c8e6ebb",
-   "group": "news",
-   "kind": "strike",
-   "title": "Possible strike in Spain",
-   "start": "2026-12-20",
-   "end": "2026-12-24",
-   "p": 0.082,
-   "stage": "tension",
-   "basis": "news",
-   "first_published": "2026-11-24",
-   "outlets": 1,
-   "decide_h": null
   }
  ]
 }
