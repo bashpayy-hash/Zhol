@@ -69,6 +69,13 @@
   "start": "2026-11-26",
   "title": "Rail traffic suspended between Ventimiglia and Breil sur Roya due to storm damage."
  },
+ "closure|IT-Emilia-Romagna|2026-12-16": {
+  "happened": true,
+  "how": "ongoing",
+  "resolved_on": "2026-12-17",
+  "start": "2026-12-16",
+  "title": "Milan-Bologna high-speed line suspended between Campegine and Reggio Emilia for judicial investigations."
+ },
  "closure|IT-Lazio|2026-11-14": {
   "happened": true,
   "how": "ongoing",
@@ -312,7 +319,7 @@
  "strike|IT-Sardegna|2026-12-14|rail": {
   "happened": null,
   "how": "ministry_pending",
-  "resolved_on": "2026-12-16",
+  "resolved_on": "2026-12-17",
   "start": "2026-12-14",
   "title": "Rail strike"
  },
