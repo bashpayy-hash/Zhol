@@ -281,6 +281,13 @@
   "start": "2026-11-23",
   "title": "Rail traffic suspended between Bari and Bitetto on the Bari-Taranto line due to a technical fault."
  },
+ "other|IT|2026-12-17": {
+  "happened": true,
+  "how": "ongoing",
+  "resolved_on": "2026-12-18",
+  "start": "2026-12-17",
+  "title": "Rail traffic suspended between Mesagne and Brindisi due to copper cable theft."
+ },
  "other|frejus|2026-11-16": {
   "happened": null,
   "how": "open",
@@ -319,7 +326,7 @@
  "strike|IT-Sardegna|2026-12-14|rail": {
   "happened": null,
   "how": "ministry_pending",
-  "resolved_on": "2026-12-17",
+  "resolved_on": "2026-12-18",
   "start": "2026-12-14",
   "title": "Rail strike"
  },
@@ -385,6 +392,13 @@
   "source": "https://scioperi.mit.gov.it/mit2/public/scioperi",
   "start": "2026-12-14",
   "title": "Air transport strike in Italy"
+ },
+ "strike|IT|2026-12-16|rail": {
+  "happened": null,
+  "how": "ministry_pending",
+  "resolved_on": "2026-12-18",
+  "start": "2026-12-16",
+  "title": "Rail strike in Italy"
  },
  "strike|NL|2026-12-04": {
   "happened": null,
