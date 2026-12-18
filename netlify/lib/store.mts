@@ -98,6 +98,11 @@ export { siteUrl };
 export const wire = () => store("zhol-wire");
 export const wireState = () => wire().get("state", { type: "json" }) as Promise<WireState | null>;
 
+/** The owner stopped the project on 18 Dec 2026 («прекращай… Мы не прошли проект»; «Выключить чтение»): the site
+ *  no longer reads the news (refreshWire) or the official pages (refreshDocs) on its own. What was read stays as it is.
+ *  Set to false to switch reading back on. */
+export const READING_PAUSED = true;
+
 let readerCache: { at: number; data: Reader } | null = null;
 async function reader(req?: Request): Promise<Reader> {
   if (readerCache && Date.now() - readerCache.at < 6 * 36e5) return readerCache.data;
@@ -116,6 +121,7 @@ const getText = async (url: string) => {
 /** Read the sources once and keep the result. Returns the state it wrote, or the one in place if it is still fresh. */
 export async function refreshWire(req?: Request, force = false): Promise<WireState | null> {
   const prev = await wireState();
+  if (READING_PAUSED) return prev;
   if (!force && prev && prev.v === WIRE && Date.now() - Date.parse(prev.at) < EVERY_MIN * 6e4) return prev;
   const [R, P] = await Promise.all([reader(req), places(req)]);
   const next = await sweep(R, P, prev, getText);
@@ -164,7 +170,7 @@ export async function docStates(): Promise<DocState[]> {
 /** Look at the page that has waited longest, if any has waited long enough. Returns its new state or null.
  *  onlyNew: only a page this version of the agent has never read (right after a deploy, without waiting for the hour). */
 export async function refreshDocs(req?: Request, force = false, onlyNew = false): Promise<DocState | null> {
-  if (!aiLive()) return null;
+  if (READING_PAUSED || !aiLive()) return null;
   const [R, P, states] = await Promise.all([reader(req), places(req), docStates()]);
   const by = new Map(states.map(d => [d.id, d]));
   const due = (R.documents || []).map(d => ({ d, at: by.get(d.id) ? Date.parse(by.get(d.id)!.read_at) : 0 }))
